@@ -13,7 +13,7 @@
       <header class="bg-white/95 shadow-2xl rounded-2xl p-8 mb-8 text-center">
         <h1 class="text-4xl font-bold text-indigo-700 mb-2">GitHub Projects</h1>
         <p class="text-gray-600 max-w-3xl mx-auto">
-          Selected GitHub repositories for research software, solar-physics modeling, astronomy applications, and outreach activities. Use the button below to add a new project card with a GitHub link.
+          Selected public GitHub repositories covering research software, solar-physics modelling, astronomy applications, and outreach activities. Use the button below to add a new project card.
         </p>
 
         <nav class="flex justify-center flex-wrap gap-x-6 gap-y-2 font-semibold text-sm mt-6">
@@ -82,9 +82,15 @@
     const defaultProjects = [
       {
         title: "NucNetPy",
-        description: "A Python implementation of NucNet Tools for nuclear-reaction networks and single-zone nucleosynthesis calculations using JINA XML data.",
+        description: "A pure-Python nuclear reaction-network package that reproduces the main scientific workflows of the original C/C++ NucNet Tools ecosystem using a Python-native interface and JINA XML data.",
         link: "https://github.com/mtalafha90/NucNetPy",
         tag: "Nuclear Astrophysics"
+      },
+      {
+        title: "PINNS_WSO_SFT",
+        description: "Physics-informed neural-network and source-informed surface flux transport framework for reconstructing, validating, and forecasting large-scale solar surface magnetic-field evolution across Solar Cycles 21–25.",
+        link: "https://github.com/mtalafha90/PINNS_WSO_SFT",
+        tag: "PINNs / Solar Physics"
       },
       {
         title: "PINNs_WSO",
@@ -93,27 +99,9 @@
         tag: "PINNs / Solar Physics"
       },
       {
-        title: "SO-PHI-SDO-HMI",
-        description: "Tools for comparing and merging Solar Orbiter PHI and SDO/HMI observations to study large-scale solar magnetic-field measurements.",
-        link: "https://github.com/mtalafha90/SO-PHI-SDO-HMI",
-        tag: "Solar Observations"
-      },
-      {
-        title: "YU_WinterSchool_2026",
-        description: "Website and materials for the 2026 Yarmouk University Winter School, including event information and participant resources.",
-        link: "https://github.com/mtalafha90/YU_WinterSchool_2026",
-        tag: "Education / Outreach"
-      },
-      {
-        title: "Binary_Workshop_2026",
-        description: "Website and organizational resources for the 2026 workshop on binary and multiple stellar systems, eclipsing binaries, and transiting exoplanets.",
-        link: "https://github.com/mtalafha90/Binary_Workshop_2026",
-        tag: "Workshop / Astronomy"
-      },
-      {
-        title: "Incorporation Nonlinearities in Algebraic Model",
-        description: "Research code for incorporating nonlinear solar-cycle effects into an algebraic model of magnetic-field evolution and cycle modulation.",
-        link: "https://github.com/mtalafha90/Incorporation-Nonlinearities-in-Algebric-Model",
+        title: "Algebraic_Nonlin_SFT",
+        description: "Python implementation of an algebraic approach to investigate nonlinear suppression effects in the solar dynamo — simulating polar-field buildup through synthetic active-region emergence with tilt quenching (TQ), latitude quenching (LQ), and related nonlinearities.",
+        link: "https://github.com/mtalafha90/Algebraic_Nonlin_SFT",
         tag: "Solar Cycle Modeling"
       },
       {
@@ -121,6 +109,36 @@
         description: "Surface flux transport modeling tools for simulating the evolution of the Sun’s large-scale photospheric magnetic field.",
         link: "https://github.com/mtalafha90/SFT",
         tag: "Surface Flux Transport"
+      },
+      {
+        title: "SO-PHI-SDO-HMI",
+        description: "Baseline workflow for comparing and combining Solar Orbiter/PHI-FDT and SDO/HMI line-of-sight magnetograms and estimating an approximate Carrington-style axial dipole proxy.",
+        link: "https://github.com/mtalafha90/SO-PHI-SDO-HMI",
+        tag: "Solar Observations"
+      },
+      {
+        title: "Sharjah_Criterion",
+        description: "Data-driven lunar crescent visibility project built around a two-step empirical criterion derived from historical crescent-sighting reports.",
+        link: "https://github.com/mtalafha90/Sharjah_Criterion",
+        tag: "Lunar Astronomy"
+      },
+      {
+        title: "Segmentation",
+        description: "Jupyter notebook applying k-means clustering to segment and analyse sunspot images from solar observational data.",
+        link: "https://github.com/mtalafha90/Segmentation",
+        tag: "Image Processing / Solar"
+      },
+      {
+        title: "YU_WinterSchool_2026",
+        description: "Hands-on Jupyter notebooks for an undergraduate winter school on space measurements of the Sun — covering solar magnetic field observations, instrument effects, measurement bias, and time-series models of the solar cycle.",
+        link: "https://github.com/mtalafha90/YU_WinterSchool_2026",
+        tag: "Education / Outreach"
+      },
+      {
+        title: "Binary_Workshop_2026",
+        description: "Materials and organisational resources for the 2026 workshop on binary and multiple stellar systems, eclipsing binaries, and transiting exoplanets.",
+        link: "https://github.com/mtalafha90/Binary_Workshop_2026",
+        tag: "Workshop / Astronomy"
       }
     ];
 
