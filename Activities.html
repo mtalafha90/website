@@ -3,10 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Conferences, workshops, schools, and professional service of Dr. Mohammed H. Talafha." />
+  <meta name="description" content="Conferences, organised workshops, schools, research visits, awards and professional service of Dr Mohammed H. Talafha." />
   <title>Activities | Dr. Mohammed H. Talafha</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style type="text/tailwindcss">
+    .item { @apply bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition; }
+    .meta { @apply text-sm text-gray-600 mt-1; }
+    .talk-title { @apply text-sm italic text-gray-700 mt-1; }
+    .badge-talk { @apply text-xs font-semibold px-2 py-0.5 rounded-full whitespace-nowrap bg-indigo-100 text-indigo-700; }
+    .badge-poster { @apply text-xs font-semibold px-2 py-0.5 rounded-full whitespace-nowrap bg-emerald-100 text-emerald-700; }
+    .badge-online { @apply text-xs font-semibold px-2 py-0.5 rounded-full whitespace-nowrap bg-sky-100 text-sky-700; }
+    .badge-attended { @apply text-xs font-semibold px-2 py-0.5 rounded-full whitespace-nowrap bg-gray-200 text-gray-700; }
+    .badge-award { @apply text-xs font-semibold px-2 py-0.5 rounded-full whitespace-nowrap bg-yellow-100 text-yellow-800 border border-yellow-300; }
+    .doc-link { @apply text-xs font-semibold text-indigo-600 hover:underline; }
+  </style>
 </head>
 
 <body class="bg-gray-100 text-gray-800">
@@ -15,7 +26,7 @@
 
       <div class="text-center space-y-2">
         <h1 class="text-4xl font-bold text-indigo-700">Activities</h1>
-        <p class="text-gray-600">Conferences, workshops, schools, and professional service.</p>
+        <p class="text-gray-600">Conferences, workshops, schools, research visits and professional service.</p>
         <div class="pt-2">
           <nav class="flex justify-center flex-wrap gap-x-6 gap-y-2 font-semibold text-sm">
             <a href="index.html" class="text-gray-700 hover:text-indigo-600 hover:underline transition-colors">Home</a>
@@ -32,17 +43,179 @@
 
       <section class="space-y-4">
         <h2 class="text-2xl font-semibold text-indigo-600 flex items-center gap-2">
-          <i class="fas fa-chalkboard text-indigo-500"></i> Organized Workshops &amp; Schools
+          <i class="fas fa-chalkboard text-indigo-500"></i> Organised Workshops &amp; Schools
         </h2>
-        <div class="grid gap-4">
-          <div class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-            <h3 class="font-bold">Third Binary and Multiple Stellar Systems Workshop: Eclipsing Binaries and Transiting Exoplanets</h3>
-            <p class="text-sm text-gray-600 mt-1"><i class="fas fa-calendar-alt text-indigo-400 mr-1"></i>5–7 Feb 2026 · SAASST, Sharjah (in collaboration with the Department of Applied Physics and Astronomy, University of Sharjah)</p>
+        <div class="space-y-3">
+          <div class="item">
+            <h3 class="font-bold">World Space Week UAE – Rocket Revolution: Predicting Rocket Launch Delays</h3>
+            <p class="meta"><i class="fas fa-calendar-alt text-indigo-400 mr-1"></i>4–8 Oct 2026 · Sharjah Space and Astronomy Hub, University of Sharjah, UAE</p>
           </div>
-          <div class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
+          <div class="item">
             <h3 class="font-bold">Second Winter School in Physics: Space Measurements</h3>
-            <p class="text-sm text-gray-600 mt-1"><i class="fas fa-calendar-alt text-indigo-400 mr-1"></i>15–16 Feb 2026 · Department of Physics, Yarmouk University, Irbid, Jordan</p>
+            <p class="meta"><i class="fas fa-calendar-alt text-indigo-400 mr-1"></i>15–16 Feb 2026 · Department of Physics, Yarmouk University, Irbid, Jordan</p>
           </div>
+          <div class="item">
+            <h3 class="font-bold">Third Binary and Multiple Stellar Systems Workshop: Eclipsing Binaries and Transiting Exoplanets</h3>
+            <p class="meta"><i class="fas fa-calendar-alt text-indigo-400 mr-1"></i>5–7 Feb 2026 · SAASST, Sharjah, with the Department of Applied Physics and Astronomy, University of Sharjah, UAE</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-2xl font-semibold text-indigo-600 flex items-center gap-2">
+          <i class="fas fa-microphone text-indigo-500"></i> Conferences &amp; Presentations
+        </h2>
+        <p class="text-sm text-gray-600">Talks and posters, most recent first.</p>
+        <div class="space-y-3">
+
+          <div class="item">
+            <div class="flex flex-wrap items-center gap-2"><span class="badge-talk">Talk</span><h3 class="font-bold">National Space Sciences Conference (NSSC 2026)</h3></div>
+            <p class="talk-title">“Data-Constrained Modelling of Solar Surface Magnetic Field Using Physics-Informed Neural Networks”</p>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>4–5 Nov 2026 · UAE University, Al Ain, UAE</p>
+          </div>
+
+          <div class="item">
+            <div class="flex flex-wrap items-center gap-2"><span class="badge-poster">Poster</span><h3 class="font-bold">SCIGLOBE2026: Fifty Years of Excellence – Converging Sciences for a Sustainable Future</h3></div>
+            <p class="talk-title">“Constraining nonlinearities and stochasticity in solar cycle iterative maps using surface plasma simulations”</p>
+            <p class="meta"><i class="fas fa-calendar-alt text-indigo-400 mr-1"></i>14–15 Oct 2026</p>
+          </div>
+
+          <div class="item">
+            <div class="flex flex-wrap items-center gap-2"><span class="badge-online">Online talk</span><h3 class="font-bold">Indus Symposium of Heliophysics Advancements (ISHA2026)</h3></div>
+            <p class="talk-title">“Modelling Solar Magnetic Field Evolution with Physics-Informed Neural Networks and WSO Synoptic Maps”</p>
+            <p class="meta"><i class="fas fa-calendar-alt text-indigo-400 mr-1"></i>8–10 Apr 2026</p>
+          </div>
+
+          <div class="item">
+            <div class="flex flex-wrap items-center gap-2"><span class="badge-talk">Talk</span><h3 class="font-bold">Second Sharjah International Conference on Mathematical Sciences (SICMS26)</h3></div>
+            <p class="talk-title">“Modelling Solar Magnetic Field Evolution with Physics-Informed Neural Networks and WSO Synoptic Maps”</p>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>14–15 Jan 2026 · Sharjah, UAE</p>
+          </div>
+
+          <div class="item">
+            <div class="flex flex-wrap items-center gap-2"><span class="badge-talk">Talk</span><h3 class="font-bold">7th Middle East and Africa Regional IAU Meeting (MEARIM7)</h3></div>
+            <p class="talk-title">“Modelling Solar Magnetic Field Evolution with Physics-Informed Neural Networks and WSO Synoptic Maps”</p>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>11–13 Nov 2025 · Amman, Jordan</p>
+          </div>
+
+          <div class="item">
+            <div class="flex flex-wrap items-center gap-2"><span class="badge-poster">Poster</span><h3 class="font-bold">17th European Solar Physics Meeting (ESPM-17)</h3></div>
+            <p class="talk-title">“Effects of surface inflows toward active regions on the solar cycle modulation”</p>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>9–13 Sep 2024 · Turin, Italy</p>
+          </div>
+
+          <div class="item">
+            <div class="flex flex-wrap items-center gap-2"><span class="badge-talk">Talk</span><h3 class="font-bold">Solar MHD 2024</h3></div>
+            <p class="talk-title">“Effects of surface inflows toward active regions on the solar cycle modulation”</p>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>2–5 Sep 2024 · Tenerife, Spain</p>
+          </div>
+
+          <div class="item">
+            <div class="flex flex-wrap items-center gap-2"><span class="badge-poster">Poster</span><h3 class="font-bold">19th European Space Weather Week (ESWW 2023)</h3></div>
+            <p class="talk-title">“The effects of the surface inflows on quenching the solar cycles”</p>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>20–24 Nov 2023 · Toulouse, France</p>
+          </div>
+
+          <div class="item">
+            <div class="flex flex-wrap items-center gap-2"><span class="badge-online">Online talk</span><h3 class="font-bold">14th Arabic Conference of the Arab Union for Astronomy and Space Sciences</h3></div>
+            <p class="talk-title">“The effects of the surface inflows on quenching of solar cycles”</p>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>13–16 Nov 2023 · University of Sharjah, UAE</p>
+          </div>
+
+          <div class="item">
+            <div class="flex flex-wrap items-center gap-2"><span class="badge-poster">Poster</span><h3 class="font-bold">Wigner 121 Scientific Symposium: Heritage and Future</h3></div>
+            <p class="talk-title">“Effect of active region inflows on polar field buildup”</p>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>18–20 Sep 2023 · Budapest, Hungary</p>
+          </div>
+
+          <div class="item">
+            <div class="flex flex-wrap items-center gap-2"><span class="badge-talk">Talk</span><h3 class="font-bold">ISSI Team Meeting</h3></div>
+            <p class="talk-title">“Effect of active region inflows on polar field buildup”</p>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>10–14 Jul 2023 · Bern, Switzerland</p>
+          </div>
+
+          <div class="item">
+            <div class="flex flex-wrap items-center gap-2"><span class="badge-talk">Talk</span><h3 class="font-bold">Europlanet Research Infrastructure Meeting (ERIM 2023) and EPEC Annual Week</h3></div>
+            <p class="talk-title">“The solar activity cycle and its effects on planets” (with Andrea Opitz)</p>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>19–23 Jun 2023 · Bratislava, Slovakia</p>
+          </div>
+
+          <div class="item">
+            <div class="flex flex-wrap items-center gap-2"><span class="badge-talk">Talk</span><h3 class="font-bold">SOLARNET Conference: The Many Scales of the Magnetic Sun</h3></div>
+            <p class="talk-title">“The effects of the surface inflows on quenching of solar cycles”</p>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>8–12 May 2023 · Potsdam, Germany</p>
+          </div>
+
+          <div class="item">
+            <div class="flex flex-wrap items-center gap-2"><span class="badge-talk">Talk</span><h3 class="font-bold">International Symposium 2022: Space Exploration – Moon and Beyond</h3></div>
+            <p class="talk-title">“Nonlinearities and free parameter dependence in models of the solar cycle”</p>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>2–4 Nov 2022 · Al al-Bayt University, Al-Mafraq, Jordan</p>
+          </div>
+
+          <div class="item">
+            <div class="flex flex-wrap items-center gap-2"><span class="badge-attended">Attended</span><h3 class="font-bold">IIA-50: Advances in Observation and Modelling of Solar Magnetism and Variability</h3></div>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>1–4 Mar 2021 · Indian Institute of Astrophysics, Bengaluru, India (virtual)</p>
+          </div>
+
+          <div class="item">
+            <div class="flex flex-wrap items-center gap-2"><span class="badge-online">Online talk</span><h3 class="font-bold">Fifth Middle East and Africa Regional IAU Meeting (MEARIM V 2020)</h3></div>
+            <p class="talk-title">“Optimization of surface flux transport models for the solar polar magnetic field” (with K. Petrovay)</p>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>10–12 Nov 2020 · Amman, Jordan</p>
+          </div>
+
+          <div class="item">
+            <div class="flex flex-wrap items-center gap-2"><span class="badge-poster">Poster</span><h3 class="font-bold">Hinode-13 / IPELS 2019</h3></div>
+            <p class="talk-title">“Optimization of surface flux transport models for the solar polar magnetic field”</p>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>2–6 Sep 2019 · Tokyo, Japan</p>
+          </div>
+
+          <div class="item">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="badge-poster">Poster</span>
+              <h3 class="font-bold">2nd China–Europe Solar Physics Meeting (CESPM 2019)</h3>
+              <span class="badge-award"><i class="fas fa-award mr-1"></i>Outstanding Student Poster Award</span>
+            </div>
+            <p class="talk-title">“Global dipole moment study using optimized (SFT) model”</p>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>6–10 May 2019 · Hvar, Croatia</p>
+          </div>
+
+          <div class="item">
+            <div class="flex flex-wrap items-center gap-2"><span class="badge-talk">Talk</span><h3 class="font-bold">Solar Helicities in Theory and Observations (NORDITA)</h3></div>
+            <p class="talk-title">“Optimization of surface flux transport models for the solar polar magnetic field” (with K. Petrovay)</p>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>4–8 Mar 2019 · Stockholm, Sweden ·
+              <a href="https://www.nordita.org/docs/agenda/helicity2019/slides-helicity2019-talafha.pdf" target="_blank" rel="noopener" class="doc-link">Slides</a></p>
+          </div>
+
+          <div class="item">
+            <div class="flex flex-wrap items-center gap-2"><span class="badge-poster">Poster</span><h3 class="font-bold">MHD Days and GdRI Dynamo Meeting</h3></div>
+            <p class="talk-title">“Global dipole moment study using optimized (SFT) model”</p>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>26–28 Nov 2018 · Helmholtz-Zentrum Dresden-Rossendorf, Dresden, Germany</p>
+          </div>
+
+          <div class="item">
+            <div class="flex flex-wrap items-center gap-2"><span class="badge-poster">Poster</span><h3 class="font-bold">HINODE-12: The Many Suns</h3></div>
+            <p class="talk-title">“Optimization of surface flux transport models for the solar polar magnetic field” (with K. Petrovay)</p>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>10–13 Sep 2018 · Granada, Spain ·
+              <a href="http://spg.iaa.es/hinode12/hinode12_poster_mohammed_ta.pdf" target="_blank" rel="noopener" class="doc-link">Poster</a></p>
+          </div>
+
+          <div class="item">
+            <div class="flex flex-wrap items-center gap-2"><span class="badge-poster">Poster</span><h3 class="font-bold">XXX IAU General Assembly</h3></div>
+            <p class="talk-title">“Astronomy Education in Jordan” (with N. Suleiman, V. Tóth and M. Al-Wardat)</p>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>20–31 Aug 2018 · Vienna, Austria</p>
+          </div>
+
+          <div class="item">
+            <div class="flex flex-wrap items-center gap-2"><span class="badge-attended">Attended</span><h3 class="font-bold">15th European Solar Physics Meeting</h3></div>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>4–8 Sep 2017 · Budapest, Hungary</p>
+          </div>
+
+          <div class="item">
+            <div class="flex flex-wrap items-center gap-2"><span class="badge-poster">Poster</span><h3 class="font-bold">Yarmouk University</h3></div>
+            <p class="talk-title">“An Open Source Package for the Study of Abundance of Elements in Stars” (with N. M. Ershaidat, M. A. Al-Wardat and K. M. Abumurad)</p>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>18 Mar 2017 · Irbid, Jordan</p>
+          </div>
+
         </div>
       </section>
 
@@ -51,93 +224,55 @@
           <i class="fas fa-school text-indigo-500"></i> Attended Schools
         </h2>
         <ul class="space-y-3">
-          <li class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-            <h3 class="font-bold">Fourth Azarquiel School in Astrophysics</h3>
-            <p class="text-sm text-gray-600 mt-1"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>11–16 Jun 2017 · Syracuse, Italy · Oral contribution</p>
+          <li class="item">
+            <h3 class="font-bold">2025 Winter School for Astrostatistics: Statistical Methods and Machine Learning Applications in Astronomy</h3>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>10–14 Nov 2025 · Sharjah Astronomy and Space Hub, University of Sharjah, UAE</p>
           </li>
-          <li class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-            <h3 class="font-bold">Advanced Topics in MHD (Summer School)</h3>
-            <p class="text-sm text-gray-600 mt-1"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>11–16 Jun 2018 · Udine, Italy</p>
-          </li>
-          <li class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-            <h3 class="font-bold">Neutrino Physics School</h3>
-            <p class="text-sm text-gray-600 mt-1"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>5–8 Nov 2018 · ATOMKI, Debrecen, Hungary</p>
-          </li>
-          <li class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-            <h3 class="font-bold">SOLARNET School for Solar Observers: A Week Above the Clouds</h3>
-            <p class="text-sm text-gray-600 mt-1"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>5–9 Aug 2019 · El Teide Observatory, Tenerife, Spain</p>
-          </li>
-          <li class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-            <h3 class="font-bold">XXXI Canary Islands Winter School for Astrophysics</h3>
-            <p class="text-sm text-gray-600 mt-1"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>19–28 Nov 2019 · Tenerife, Spain</p>
-          </li>
-          <li class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
+          <li class="item">
             <h3 class="font-bold">International Petra School of Physics 11</h3>
-            <p class="text-sm text-gray-600 mt-1"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>14–17 Oct 2025 · University of Jordan, Amman, Jordan</p>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>14–17 Oct 2025 · University of Jordan, Amman, Jordan</p>
+          </li>
+          <li class="item">
+            <h3 class="font-bold">XXXI Canary Islands Winter School of Astrophysics</h3>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>19–28 Nov 2019 · San Cristóbal de La Laguna, Tenerife, Spain</p>
+          </li>
+          <li class="item">
+            <h3 class="font-bold">SOLARNET School for Solar Observers: A Week Above the Clouds</h3>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>5–9 Aug 2019 · El Teide Observatory, Tenerife, Spain</p>
+          </li>
+          <li class="item">
+            <h3 class="font-bold">Neutrino Physics School</h3>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>5–8 Nov 2018 · ATOMKI, Debrecen, Hungary</p>
+          </li>
+          <li class="item">
+            <h3 class="font-bold">Advanced Topics in MHD (Summer School)</h3>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>11–16 Jun 2018 · Udine, Italy</p>
+          </li>
+          <li class="item">
+            <h3 class="font-bold">Fourth Azarquiel School in Astrophysics: A Bridge Between East and West</h3>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>11–16 Jun 2017 · Portopalo di Capo Passero, Syracuse, Italy · Oral contribution</p>
           </li>
         </ul>
       </section>
 
       <section class="space-y-4">
         <h2 class="text-2xl font-semibold text-indigo-600 flex items-center gap-2">
-          <i class="fas fa-microphone text-indigo-500"></i> Conferences &amp; Presentations
+          <i class="fas fa-plane-departure text-indigo-500"></i> Research Visits
         </h2>
-        <p class="text-sm text-gray-600">Selected participation and contributions (oral / poster / virtual).</p>
-        <div class="space-y-3">
-          <div class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-            <h3 class="font-bold">15th European Solar Physics Meeting</h3>
-            <p class="text-sm text-gray-600 mt-1"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>4–8 Sep 2017 · Budapest, Hungary</p>
-          </div>
-          <div class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-            <h3 class="font-bold">XXX IAU General Assembly</h3>
-            <p class="text-sm text-gray-600 mt-1"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>20–31 Aug 2018 · Vienna, Austria · Poster contribution</p>
-          </div>
-          <div class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-            <h3 class="font-bold">HINODE-12: The Many Suns</h3>
-            <p class="text-sm text-gray-600 mt-1"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>10–13 Sep 2018 · Granada, Spain · Poster</p>
-          </div>
-          <div class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-            <h3 class="font-bold">Solar Helicities in Theory and Observations (NORDITA)</h3>
-            <p class="text-sm text-gray-600 mt-1"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>4–8 Mar 2019 · Stockholm, Sweden · Oral contribution</p>
-          </div>
-          <div class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-            <h3 class="font-bold">2nd China-Europe Solar Physics Meeting (CESPM 2019)</h3>
-            <p class="text-sm text-gray-600 mt-1">
-              <i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>6–10 May 2019 · Hvar, Croatia · Poster
-              <span class="ml-2 text-xs font-semibold bg-yellow-100 text-yellow-800 border border-yellow-300 px-2 py-0.5 rounded-full">
-                <i class="fas fa-award mr-1"></i>Outstanding Student Poster Award
-              </span>
-            </p>
-          </div>
-          <div class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-            <h3 class="font-bold">Hinode-19 / IPELS 2019</h3>
-            <p class="text-sm text-gray-600 mt-1"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>2–6 Sep 2019 · Tokyo, Japan · Poster</p>
-          </div>
-          <div class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-            <h3 class="font-bold">SOLARNET Conference: The Many Scales of the Magnetic Sun</h3>
-            <p class="text-sm text-gray-600 mt-1"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>8–12 May 2023 · Potsdam, Germany · Oral contribution</p>
-          </div>
-          <div class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-            <h3 class="font-bold">European Space Weather Week (ESWW 2023)</h3>
-            <p class="text-sm text-gray-600 mt-1"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>20–24 Nov 2023 · Toulouse, France · Poster contribution</p>
-          </div>
-          <div class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-            <h3 class="font-bold">Solar MHD 2024</h3>
-            <p class="text-sm text-gray-600 mt-1"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>2–5 Sep 2024 · Tenerife, Spain · Oral contribution</p>
-          </div>
-          <div class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-            <h3 class="font-bold">European Solar Physics Meeting (ESPM-17)</h3>
-            <p class="text-sm text-gray-600 mt-1"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>9–13 Sep 2024 · Turin, Italy · Poster contribution</p>
-          </div>
-          <div class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-            <h3 class="font-bold">MEARIM7</h3>
-            <p class="text-sm text-gray-600 mt-1"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>11–13 Nov 2025 · Amman, Jordan · Oral contribution</p>
-          </div>
-          <div class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-            <h3 class="font-bold">Second Sharjah International Conference on Mathematical Sciences (SICMS26)</h3>
-            <p class="text-sm text-gray-600 mt-1"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>14–15 Jan 2026 · Sharjah, UAE · Oral contribution</p>
-          </div>
-        </div>
+        <ul class="space-y-3">
+          <li class="item">
+            <h3 class="font-bold">ISSI team: What determines the dynamo effectivity of solar active regions?</h3>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>July 2023 · International Space Science Institute, Bern, Switzerland · Young researcher</p>
+          </li>
+          <li class="item">
+            <h3 class="font-bold">Nonlinearities in solar cycle models</h3>
+            <p class="meta"><i class="fas fa-calendar-alt text-indigo-400 mr-1"></i>Jan–Mar 2022 · With Roman Brajša · SOLARNET Virtual Mentoring Mobility Programme</p>
+          </li>
+          <li class="item">
+            <h3 class="font-bold">Discontinuous Galerkin method for a 2D surface flux transport model on a cubed sphere</h3>
+            <p class="meta"><i class="fas fa-map-marker-alt text-indigo-400 mr-1"></i>24 Sep – 10 Nov 2019 · With Holger Homann · Laboratoire Lagrange, Observatoire de la Côte d'Azur, Nice, France</p>
+          </li>
+        </ul>
       </section>
 
       <section class="space-y-4">
@@ -145,13 +280,22 @@
           <i class="fas fa-handshake text-indigo-500"></i> Professional Service
         </h2>
         <div class="grid gap-4">
-          <div class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
+          <div class="item">
             <h3 class="font-bold flex items-center gap-2"><i class="fas fa-search text-indigo-400"></i> Peer Review</h3>
-            <p class="text-sm text-gray-600 mt-1">Astrophysics and Space Science · Journal of Space Weather and Space Climate · Jordan Journal of Physics</p>
+            <ul class="list-disc pl-5 mt-2 space-y-1 text-sm text-gray-600">
+              <li><em>The Astrophysical Journal</em> (2026)</li>
+              <li><em>Journal of Space Weather and Space Climate</em> (2024)</li>
+              <li><em>Astrophysics and Space Science</em> (2023)</li>
+              <li><em>Jordan Journal of Physics</em> (2023, 2025, 2026)</li>
+            </ul>
           </div>
-          <div class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
+          <div class="item">
             <h3 class="font-bold flex items-center gap-2"><i class="fas fa-users text-indigo-400"></i> Memberships</h3>
-            <p class="text-sm text-gray-600 mt-1">Junior Member, IAU (since Jun 2024) · Public body, Hungarian Academy of Science (since Sep 2024)</p>
+            <ul class="list-disc pl-5 mt-2 space-y-1 text-sm text-gray-600">
+              <li>Junior Member, <a href="https://iauarchive.eso.org/administration/membership/individual/21537/" target="_blank" rel="noopener" class="text-indigo-600 hover:underline">International Astronomical Union (IAU)</a>, since June 2024</li>
+              <li>Member, <a href="https://auass.com/" target="_blank" rel="noopener" class="text-indigo-600 hover:underline">Arab Union for Astronomy and Space Sciences (AUASS)</a></li>
+              <li>Public body member, Hungarian Academy of Sciences, since September 2024</li>
+            </ul>
           </div>
         </div>
       </section>

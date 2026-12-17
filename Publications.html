@@ -3,136 +3,212 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Published research papers, conference proceedings, theses, and other works by Dr. Mohammed H. Talafha." />
+  <meta name="description" content="Journal articles, submitted manuscripts, conference contributions and theses by Dr Mohammed H. Talafha." />
   <title>Publications | Dr. Mohammed H. Talafha</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style type="text/tailwindcss">
+    .pub-card { @apply bg-gray-50 border border-gray-200 p-5 rounded-xl shadow-sm hover:shadow-md transition; }
+    .pub-year { @apply text-xs font-bold bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0; }
+    .pub-authors { @apply font-semibold text-gray-800; }
+    .pub-title { @apply italic text-gray-700 mt-1; }
+    .pub-venue { @apply text-sm text-indigo-600 mt-1; }
+    .pub-link { @apply inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 border border-indigo-200 bg-white px-2 py-1 rounded-lg mt-2 hover:bg-indigo-50; }
+  </style>
 </head>
 <body class="bg-gray-100 text-gray-800">
 
   <div class="min-h-screen flex items-center justify-center p-6">
     <div class="bg-white shadow-2xl rounded-2xl p-8 max-w-4xl w-full space-y-8">
 
-      <div class="text-center">
-        <h1 class="text-4xl font-bold text-indigo-700 mb-2">Publications</h1>
-        <p class="text-gray-600">Research papers, conference proceedings, theses, and other works.</p>
+      <div class="text-center space-y-3">
+        <h1 class="text-4xl font-bold text-indigo-700">Publications</h1>
+        <p class="text-gray-600">Journal articles, submitted manuscripts, conference contributions and theses.</p>
+        <div class="flex flex-wrap justify-center gap-2 pt-1">
+          <a href="https://scholar.google.com/citations?user=68b4W24AAAAJ" target="_blank" rel="noopener" class="pub-link"><i class="fa-brands fa-google-scholar"></i> Google Scholar</a>
+          <a href="https://orcid.org/0000-0003-4671-1759" target="_blank" rel="noopener" class="pub-link"><i class="fa-brands fa-orcid"></i> ORCID</a>
+        </div>
       </div>
 
-      <!-- Research Papers -->
+      <!-- Journal articles -->
       <section class="space-y-4">
         <h2 class="text-2xl font-semibold text-indigo-600 flex items-center gap-2">
-          <i class="fas fa-file-alt text-indigo-500"></i> Research Papers
+          <i class="fas fa-file-alt text-indigo-500"></i> Journal Articles
         </h2>
         <div class="space-y-3">
 
-          <div class="bg-gray-50 border border-gray-200 p-5 rounded-xl shadow-sm hover:shadow-md transition">
-            <div class="flex items-start gap-3">
-              <span class="text-xs font-bold bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0">2026</span>
-              <div>
-                <p class="font-semibold text-gray-800">Alhosani, M., Talafha, M. H., &amp; Al-Wardat, M. A.</p>
-                <p class="italic text-gray-700 mt-1">Narrowing the Solar Dynamo Parameter Space Through Nonlinear Surface Flux Transport Feedbacks</p>
-                <p class="text-sm text-indigo-600 mt-1">Astronomy &amp; Astrophysics, 710, A400</p>
-              </div>
+          <div class="pub-card"><div class="flex items-start gap-3">
+            <span class="pub-year">2026</span>
+            <div>
+              <p class="pub-authors">Alhosani, M., Talafha, M. H., &amp; Al-Wardat, M. A.</p>
+              <p class="pub-title">Narrowing the solar surface flux transport parameter space through nonlinear feedbacks</p>
+              <p class="pub-venue">Astronomy &amp; Astrophysics, 710, A400</p>
+              <a href="https://doi.org/10.1051/0004-6361/202658877" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link"></i> DOI</a>
             </div>
-          </div>
+          </div></div>
 
-          <div class="bg-gray-50 border border-gray-200 p-5 rounded-xl shadow-sm hover:shadow-md transition">
-            <div class="flex items-start gap-3">
-              <span class="text-xs font-bold bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0">2026</span>
-              <div>
-                <p class="font-semibold text-gray-800">Athalathil, J. J., Talafha, M. H., &amp; Vaidya, B.</p>
-                <p class="italic text-gray-700 mt-1">Investigating Nonlinear Quenching Effects on Polar Field Buildup in the Sun Using Physics-informed Neural Networks</p>
-                <p class="text-sm text-indigo-600 mt-1">The Astrophysical Journal, 1000(1), 79</p>
-              </div>
+          <div class="pub-card"><div class="flex items-start gap-3">
+            <span class="pub-year">2026</span>
+            <div>
+              <p class="pub-authors">Alkhajeh, M. A., Al-Wardat, M. A., Kasawneh, A. M., &amp; Talafha, M. H.</p>
+              <p class="pub-title">Abundance calculations of neon isotopes in the Sun during its whole predicted life</p>
+              <p class="pub-venue">Jordan Journal of Physics, 19(1), 97–109</p>
             </div>
-          </div>
+          </div></div>
 
-          <div class="bg-gray-50 border border-gray-200 p-5 rounded-xl shadow-sm hover:shadow-md transition">
-            <div class="flex items-start gap-3">
-              <span class="text-xs font-bold bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0">2025</span>
-              <div>
-                <p class="font-semibold text-gray-800">Talafha, M. H.</p>
-                <p class="italic text-gray-700 mt-1">Modelling the Solar Cycle Nonlinearities into the Algebraic Approach</p>
-                <p class="text-sm text-indigo-600 mt-1">Solar Physics, 300, 157</p>
-              </div>
+          <div class="pub-card"><div class="flex items-start gap-3">
+            <span class="pub-year">2026</span>
+            <div>
+              <p class="pub-authors">Athalathil, J. J., Talafha, M. H., &amp; Vaidya, B.</p>
+              <p class="pub-title">Investigating Nonlinear Quenching Effects on Polar Field Buildup in the Sun Using Physics-informed Neural Networks</p>
+              <p class="pub-venue">The Astrophysical Journal, 1000(1), 79</p>
+              <a href="https://doi.org/10.3847/1538-4357/ae469c" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link"></i> DOI</a>
             </div>
-          </div>
+          </div></div>
 
-          <div class="bg-gray-50 border border-gray-200 p-5 rounded-xl shadow-sm hover:shadow-md transition">
-            <div class="flex items-start gap-3">
-              <span class="text-xs font-bold bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0">2025</span>
-              <div>
-                <p class="font-semibold text-gray-800">Talafha, M. H., Petrovay, K., &amp; Opitz, A.</p>
-                <p class="italic text-gray-700 mt-1">Effect of Nonlinear Surface Inflows into Activity Belts on Solar Cycle Modulation</p>
-                <p class="text-sm text-indigo-600 mt-1">Solar Physics, 300, 1</p>
-              </div>
+          <div class="pub-card"><div class="flex items-start gap-3">
+            <span class="pub-year">2025</span>
+            <div>
+              <p class="pub-authors">Talafha, M. H.</p>
+              <p class="pub-title">Modelling the Solar Cycle Nonlinearities into the Algebraic Approach</p>
+              <p class="pub-venue">Solar Physics, 300, 157</p>
+              <a href="https://doi.org/10.1007/s11207-025-02574-1" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link"></i> DOI</a>
             </div>
-          </div>
+          </div></div>
 
-          <div class="bg-gray-50 border border-gray-200 p-5 rounded-xl shadow-sm hover:shadow-md transition">
-            <div class="flex items-start gap-3">
-              <span class="text-xs font-bold bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0">2022</span>
-              <div>
-                <p class="font-semibold text-gray-800">Talafha, M., Nagy, M., Lemerle, A., &amp; Petrovay, K.</p>
-                <p class="italic text-gray-700 mt-1">Role of observable nonlinearities in solar cycle modulation</p>
-                <p class="text-sm text-indigo-600 mt-1">Astronomy &amp; Astrophysics, 660, A92</p>
-              </div>
+          <div class="pub-card"><div class="flex items-start gap-3">
+            <span class="pub-year">2025</span>
+            <div>
+              <p class="pub-authors">Talafha, M. H., Petrovay, K., &amp; Opitz, A.</p>
+              <p class="pub-title">Effect of Nonlinear Surface Inflows into Activity Belts on Solar Cycle Modulation</p>
+              <p class="pub-venue">Solar Physics, 300, 57</p>
+              <a href="https://doi.org/10.1007/s11207-025-02466-4" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link"></i> DOI</a>
             </div>
-          </div>
+          </div></div>
 
-          <div class="bg-gray-50 border border-gray-200 p-5 rounded-xl shadow-sm hover:shadow-md transition">
-            <div class="flex items-start gap-3">
-              <span class="text-xs font-bold bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0">2022</span>
-              <div>
-                <p class="font-semibold text-gray-800">Suleiman, N., Noboriguchi, A., Toba, Y., Balázs, L. G., Burgarella, D., Kovács, T., Marton, G., Talafha, M., Frey, S., &amp; Tóth, L. V.</p>
-                <p class="italic text-gray-700 mt-1">The statistical properties of 28 IR-bright dust-obscured galaxies and SED modelling using CIGALE</p>
-                <p class="text-sm text-indigo-600 mt-1">Publications of the Astronomical Society of Japan, 74(5), 1157–1185</p>
-              </div>
+          <div class="pub-card"><div class="flex items-start gap-3">
+            <span class="pub-year">2022</span>
+            <div>
+              <p class="pub-authors">Suleiman, N., Noboriguchi, A., Toba, Y., Balázs, L. G., Burgarella, D., Kovács, T., Marton, G., Talafha, M., Frey, S., &amp; Tóth, L. V.</p>
+              <p class="pub-title">The statistical properties of 28 IR-bright dust-obscured galaxies and SED modelling using CIGALE</p>
+              <p class="pub-venue">Publications of the Astronomical Society of Japan, 74(5), 1157–1185</p>
+              <a href="https://doi.org/10.1093/pasj/psac061" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link"></i> DOI</a>
             </div>
-          </div>
+          </div></div>
 
-          <div class="bg-gray-50 border border-gray-200 p-5 rounded-xl shadow-sm hover:shadow-md transition">
-            <div class="flex items-start gap-3">
-              <span class="text-xs font-bold bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0">2019</span>
-              <div>
-                <p class="font-semibold text-gray-800">Petrovay, K., &amp; Talafha, M.</p>
-                <p class="italic text-gray-700 mt-1">Optimization of surface flux transport models for the solar polar magnetic field</p>
-                <p class="text-sm text-indigo-600 mt-1">Astronomy &amp; Astrophysics, 632, A87</p>
-              </div>
+          <div class="pub-card"><div class="flex items-start gap-3">
+            <span class="pub-year">2022</span>
+            <div>
+              <p class="pub-authors">Talafha, M., Nagy, M., Lemerle, A., &amp; Petrovay, K.</p>
+              <p class="pub-title">Role of observable nonlinearities in solar cycle modulation</p>
+              <p class="pub-venue">Astronomy &amp; Astrophysics, 660, A92</p>
+              <a href="https://doi.org/10.1051/0004-6361/202142572" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link"></i> DOI</a>
             </div>
-          </div>
+          </div></div>
+
+          <div class="pub-card"><div class="flex items-start gap-3">
+            <span class="pub-year">2019</span>
+            <div>
+              <p class="pub-authors">Petrovay, K., &amp; Talafha, M.</p>
+              <p class="pub-title">Optimization of surface flux transport models for the solar polar magnetic field</p>
+              <p class="pub-venue">Astronomy &amp; Astrophysics, 632, A87</p>
+              <a href="https://doi.org/10.1051/0004-6361/201936099" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link"></i> DOI</a>
+            </div>
+          </div></div>
+
+          <div class="pub-card"><div class="flex items-start gap-3">
+            <span class="pub-year">2018</span>
+            <div>
+              <p class="pub-authors">Talafha, M., Al-Wardat, M., &amp; Ershaidat, N.</p>
+              <p class="pub-title">A Study of the Abundance of Low-Z Elements in the Sun During its Whole Predicted Life</p>
+              <p class="pub-venue">Astrophysical Bulletin, 73(2), 235–240</p>
+              <a href="https://doi.org/10.1134/S1990341318020098" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link"></i> DOI</a>
+            </div>
+          </div></div>
 
         </div>
       </section>
 
-      <!-- Conference Papers -->
+      <!-- Submitted manuscripts -->
       <section class="space-y-4">
         <h2 class="text-2xl font-semibold text-indigo-600 flex items-center gap-2">
-          <i class="fas fa-users text-indigo-500"></i> Conference Papers
+          <i class="fas fa-hourglass-half text-indigo-500"></i> Submitted Manuscripts
+        </h2>
+        <p class="text-sm text-gray-600">These manuscripts are under peer review and are not yet published.</p>
+        <div class="space-y-3">
+
+          <div class="pub-card"><div class="flex items-start gap-3">
+            <span class="pub-year">2026</span>
+            <div>
+              <p class="pub-authors">Talafha, M. H.</p>
+              <p class="pub-title">When Stronger Cycles Build Weaker Polar Fields: An Adjoint Response Theory for Surface Flux Transport</p>
+              <p class="pub-venue">Submitted to Solar Physics, August 2026</p>
+            </div>
+          </div></div>
+
+          <div class="pub-card"><div class="flex items-start gap-3">
+            <span class="pub-year">2026</span>
+            <div>
+              <p class="pub-authors">Al-Wardat, M. A., Talafha, M. H., &amp; Alshamsi, S. N.</p>
+              <p class="pub-title">PySVOrbit: A Python Package for Combined Spectroscopic and Visual Orbit Fitting for Binary Stars</p>
+              <p class="pub-venue">Submitted to Astronomy and Computing, July 2026</p>
+            </div>
+          </div></div>
+
+          <div class="pub-card"><div class="flex items-start gap-3">
+            <span class="pub-year">2026</span>
+            <div>
+              <p class="pub-authors">Talafha, M. H., &amp; Athalathil, J. J.</p>
+              <p class="pub-title">Data-Constrained Modelling of Solar Surface Magnetic Field Using Physics-Informed Neural Networks</p>
+              <p class="pub-venue">Submitted to Astronomy &amp; Astrophysics, July 2026 (under review)</p>
+            </div>
+          </div></div>
+
+          <div class="pub-card"><div class="flex items-start gap-3">
+            <span class="pub-year">2026</span>
+            <div>
+              <p class="pub-authors">Talafha, M. H., Al-Wardat, M. A., &amp; Al-Naimiy, H. M. K.</p>
+              <p class="pub-title">Sharjah criterion for lunar crescent visibility</p>
+              <p class="pub-venue">Submitted to Astronomy and Computing, June 2026</p>
+            </div>
+          </div></div>
+
+        </div>
+      </section>
+
+      <!-- Conference proceedings -->
+      <section class="space-y-4">
+        <h2 class="text-2xl font-semibold text-indigo-600 flex items-center gap-2">
+          <i class="fas fa-users text-indigo-500"></i> Conference Proceedings
         </h2>
         <div class="space-y-3">
 
-          <div class="bg-gray-50 border border-gray-200 p-5 rounded-xl shadow-sm hover:shadow-md transition">
-            <div class="flex items-start gap-3">
-              <span class="text-xs font-bold bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0">2025</span>
-              <div>
-                <p class="font-semibold text-gray-800">Alkhajeh, M. A., Talafha, M. H., &amp; Al-Wardat, M. A.</p>
-                <p class="italic text-gray-700 mt-1">Abundance Calculations of Neon Isotopes in the Sun During its Whole Predicted Life</p>
-                <p class="text-sm text-indigo-600 mt-1">Proceedings of the Graduate Students Research Conference (UAE GSRC 2025), American University of Sharjah, 12 April 2025, Sharjah, UAE</p>
-              </div>
+          <div class="pub-card"><div class="flex items-start gap-3">
+            <span class="pub-year">2025</span>
+            <div>
+              <p class="pub-authors">Alkhajeh, M. A., Talafha, M. H., &amp; Al-Wardat, M. A.</p>
+              <p class="pub-title">Abundance Calculations of Neon Isotopes in the Sun During its Whole Predicted Life</p>
+              <p class="pub-venue">Proceedings of the Graduate Students Research Conference (UAE GSRC 2025), American University of Sharjah, 12 April 2025, Sharjah, UAE</p>
             </div>
-          </div>
+          </div></div>
 
-          <div class="bg-gray-50 border border-gray-200 p-5 rounded-xl shadow-sm hover:shadow-md transition">
-            <div class="flex items-start gap-3">
-              <span class="text-xs font-bold bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0">2025</span>
-              <div>
-                <p class="font-semibold text-gray-800">Abushattal, A. A., Azzam, A. A., Al-Wardat, M. A., Widyan, H., Mardini, M., Taani, A., &amp; Talafha, M. H.</p>
-                <p class="italic text-gray-700 mt-1">Advancements in Astronomy and Space Sciences in Jordan: Contributions from Experts and Astrophysical Institutions</p>
-                <p class="text-sm text-indigo-600 mt-1">Proceedings of the 14th Arabic Conference of the Arab Union for Astronomy and Space Sciences (AUASS-CONF23), 13–16 November 2023, Sharjah, UAE</p>
-              </div>
+          <div class="pub-card"><div class="flex items-start gap-3">
+            <span class="pub-year">2025</span>
+            <div>
+              <p class="pub-authors">Abushattal, A. A., Azzam, A. A., Al-Wardat, M. A., Widyan, H., Mardini, M., Taani, A., &amp; Talafha, M. H.</p>
+              <p class="pub-title">Advancements in Astronomy and Space Sciences in Jordan: Contributions from Experts and Astrophysical Institutions</p>
+              <p class="pub-venue">Proceedings of the 14th Arabic Conference of the Arab Union for Astronomy and Space Sciences (AUASS-CONF23), 13–16 November 2023, Sharjah, UAE</p>
             </div>
-          </div>
+          </div></div>
+
+          <div class="pub-card"><div class="flex items-start gap-3">
+            <span class="pub-year">2018</span>
+            <div>
+              <p class="pub-authors">Suleiman, N., Tóth, L. V., Al-Wardat, M., &amp; Talafha, M.</p>
+              <p class="pub-title">Astronomy education in Jordan</p>
+              <p class="pub-venue">Proceedings of the International Astronomical Union: XXX IAU General Assembly</p>
+            </div>
+          </div></div>
 
         </div>
       </section>
@@ -144,27 +220,25 @@
         </h2>
         <div class="space-y-3">
 
-          <div class="bg-gray-50 border border-gray-200 p-5 rounded-xl shadow-sm hover:shadow-md transition">
-            <div class="flex items-start gap-3">
-              <span class="text-xs font-bold bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0">2022</span>
-              <div>
-                <p class="font-semibold text-gray-800">Talafha, M. H.</p>
-                <p class="italic text-gray-700 mt-1">Nonlinearities and stochastic perturbations in dynamo models</p>
-                <p class="text-sm text-indigo-600 mt-1">Ph.D. Thesis · Eötvös Loránd University</p>
-              </div>
+          <div class="pub-card"><div class="flex items-start gap-3">
+            <span class="pub-year">2022</span>
+            <div>
+              <p class="pub-authors">Talafha, M. H.</p>
+              <p class="pub-title">Nonlinearities and stochastic perturbations in dynamo models</p>
+              <p class="pub-venue">PhD thesis · Eötvös Loránd University · degree awarded 5 December 2022</p>
+              <a href="https://doi.org/10.15476/ELTE.2022.004" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link"></i> DOI</a>
             </div>
-          </div>
+          </div></div>
 
-          <div class="bg-gray-50 border border-gray-200 p-5 rounded-xl shadow-sm hover:shadow-md transition">
-            <div class="flex items-start gap-3">
-              <span class="text-xs font-bold bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0">2017</span>
-              <div>
-                <p class="font-semibold text-gray-800">Talafha, M. H.</p>
-                <p class="italic text-gray-700 mt-1">An open source package for the study of abundance of elements in stars</p>
-                <p class="text-sm text-indigo-600 mt-1">M.Sc. Thesis · Yarmouk University</p>
-              </div>
+          <div class="pub-card"><div class="flex items-start gap-3">
+            <span class="pub-year">2016</span>
+            <div>
+              <p class="pub-authors">Talafha, M. H.</p>
+              <p class="pub-title">An open source package for the study of abundance of elements in stars</p>
+              <p class="pub-venue">MSc thesis · Yarmouk University</p>
+              <a href="https://doi.org/10.13140/RG.2.2.26948.60803" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link"></i> DOI</a>
             </div>
-          </div>
+          </div></div>
 
         </div>
       </section>
@@ -174,16 +248,15 @@
         <h2 class="text-2xl font-semibold text-indigo-600 flex items-center gap-2">
           <i class="fas fa-scroll text-indigo-500"></i> Other
         </h2>
-        <div class="bg-gray-50 border border-gray-200 p-5 rounded-xl shadow-sm hover:shadow-md transition">
-          <div class="flex items-start gap-3">
-            <span class="text-xs font-bold bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0">2019</span>
-            <div>
-              <p class="font-semibold text-gray-800">Talafha, M. H., &amp; Talafha, Z. A.</p>
-              <p class="italic text-gray-700 mt-1">Symbols and astrological terms in ancient Arabic inscriptions</p>
-              <p class="text-sm text-indigo-600 mt-1">Scientific Culture, 5(2)</p>
-            </div>
+        <div class="pub-card"><div class="flex items-start gap-3">
+          <span class="pub-year">2019</span>
+          <div>
+            <p class="pub-authors">Talafha, M., &amp; Talafha, Z.</p>
+            <p class="pub-title">Symbols and astrological terms in ancient Arabic inscriptions</p>
+            <p class="pub-venue">Scientific Culture, 21–30</p>
+            <a href="https://sci-cult.com/symbols-and-astrological-terms-in-ancient-arabic-inscriptions" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link"></i> Article</a>
           </div>
-        </div>
+        </div></div>
       </section>
 
       <div class="border-t pt-4 text-center">

@@ -3,10 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Education and work experience of Dr. Mohammed H. Talafha." />
+  <meta name="description" content="Research areas, education, work experience and professional training of Dr Mohammed H. Talafha." />
   <title>About | Dr. Mohammed H. Talafha</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style type="text/tailwindcss">
+    .item { @apply bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition; }
+    .item-date { @apply text-xs font-bold bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full whitespace-nowrap; }
+    .item-list { @apply list-disc pl-5 mt-2 space-y-1 text-sm text-gray-600; }
+    .tag { @apply text-xs bg-indigo-50 text-indigo-700 border border-indigo-100 font-semibold px-3 py-1 rounded-full; }
+  </style>
 </head>
 <body class="bg-gray-100 text-gray-800">
 
@@ -15,89 +21,148 @@
 
       <div class="text-center">
         <h1 class="text-4xl font-bold text-indigo-700 mb-2">About Me</h1>
-        <p class="text-gray-600">Education history and professional experience.</p>
+        <p class="text-gray-600">Computational astrophysicist · University teaching and research</p>
       </div>
 
-      <div class="space-y-6">
-        <div>
-          <h2 class="text-2xl font-semibold text-indigo-600 mb-4 flex items-center gap-2">
-            <i class="fas fa-graduation-cap text-indigo-500"></i> Education
-          </h2>
-          <ul class="space-y-3">
-            <li class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-              <div class="flex items-start gap-3">
-                <i class="fas fa-university text-indigo-400 mt-1"></i>
-                <div>
-                  <h3 class="font-bold">Ph.D. in Physics / Astronomy and Space Science</h3>
-                  <p class="text-sm text-gray-600">Eötvös Loránd University, Budapest · 2022</p>
-                </div>
-              </div>
-            </li>
-            <li class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-              <div class="flex items-start gap-3">
-                <i class="fas fa-university text-indigo-400 mt-1"></i>
-                <div>
-                  <h3 class="font-bold">Master's Degree in Physics</h3>
-                  <p class="text-sm text-gray-600">Yarmouk University, Irbid · 2017</p>
-                </div>
-              </div>
-            </li>
-            <li class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-              <div class="flex items-start gap-3">
-                <i class="fas fa-university text-indigo-400 mt-1"></i>
-                <div>
-                  <h3 class="font-bold">Bachelor's Degree in Physics</h3>
-                  <p class="text-sm text-gray-600">Yarmouk University, Irbid · 2012</p>
-                </div>
-              </div>
-            </li>
-          </ul>
-        </div>
+      <section class="space-y-3">
+        <h2 class="text-2xl font-semibold text-indigo-600 flex items-center gap-2">
+          <i class="fas fa-user text-indigo-500"></i> Summary
+        </h2>
+        <p class="text-gray-700 leading-relaxed">
+          I am a computational astrophysicist and postdoctoral researcher. My work focuses on nonlinear dynamical systems,
+          magnetohydrodynamics (MHD) and scientific machine learning, mainly applied to the Sun's magnetic field and the solar cycle.
+          I teach and supervise postgraduate students, and I develop research-led course material in physics,
+          computational methods and data analysis.
+        </p>
+      </section>
 
-        <div>
-          <h2 class="text-2xl font-semibold text-indigo-600 mb-4 flex items-center gap-2">
-            <i class="fas fa-briefcase text-indigo-500"></i> Work Experience
-          </h2>
-          <ul class="space-y-3">
-            <li class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-              <div class="flex items-start gap-3">
-                <i class="fas fa-flask text-indigo-400 mt-1"></i>
-                <div>
-                  <h3 class="font-bold">Postdoc Research Fellow</h3>
-                  <p class="text-sm text-gray-600">RISE, University of Sharjah · 2025 – Present</p>
-                </div>
-              </div>
-            </li>
-            <li class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-              <div class="flex items-start gap-3">
-                <i class="fas fa-flask text-indigo-400 mt-1"></i>
-                <div>
-                  <h3 class="font-bold">Postdoc Research Fellow</h3>
-                  <p class="text-sm text-gray-600">HUN-REN WIGNER RCP, Budapest · 2023 – 2025</p>
-                </div>
-              </div>
-            </li>
-            <li class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-              <div class="flex items-start gap-3">
-                <i class="fas fa-microscope text-indigo-400 mt-1"></i>
-                <div>
-                  <h3 class="font-bold">Research Assistant</h3>
-                  <p class="text-sm text-gray-600">Eötvös Loránd University, Budapest · 2021 – 2022</p>
-                </div>
-              </div>
-            </li>
-            <li class="bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-              <div class="flex items-start gap-3">
-                <i class="fas fa-chalkboard-teacher text-indigo-400 mt-1"></i>
-                <div>
-                  <h3 class="font-bold">Physics Teacher</h3>
-                  <p class="text-sm text-gray-600">Ministry of Education, Jordan · 2012 – 2017</p>
-                </div>
-              </div>
-            </li>
-          </ul>
+      <section class="space-y-3">
+        <h2 class="text-2xl font-semibold text-indigo-600 flex items-center gap-2">
+          <i class="fas fa-atom text-indigo-500"></i> Research Areas
+        </h2>
+        <div class="flex flex-wrap gap-2">
+          <span class="tag">Nonlinear dynamical systems</span>
+          <span class="tag">Magnetohydrodynamics (MHD)</span>
+          <span class="tag">Dynamo theory</span>
+          <span class="tag">Astrophysical fluid dynamics</span>
+          <span class="tag">PDE modelling</span>
+          <span class="tag">Physics-Informed Neural Networks (PINNs)</span>
+          <span class="tag">Solar and stellar magnetism</span>
+          <span class="tag">Computational physics</span>
+          <span class="tag">Scientific machine learning</span>
         </div>
-      </div>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-2xl font-semibold text-indigo-600 flex items-center gap-2">
+          <i class="fas fa-briefcase text-indigo-500"></i> Work Experience
+        </h2>
+        <ul class="space-y-3">
+          <li class="item">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="item-date">Jan 2025 – Present</span>
+              <h3 class="font-bold">Postdoctoral Research Fellow</h3>
+            </div>
+            <p class="text-sm text-gray-500 mt-1">RISE, University of Sharjah, UAE</p>
+            <ul class="item-list">
+              <li>Building Python tools that combine numerical models, machine learning and observational data for nonlinear PDE systems.</li>
+              <li>Developing hybrid data-and-physics models with Physics-Informed Neural Networks.</li>
+              <li>Supervised three MSc research projects and co-taught a postgraduate course in research methodology and data analysis.</li>
+            </ul>
+          </li>
+          <li class="item">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="item-date">Jan 2023 – Dec 2024</span>
+              <h3 class="font-bold">Postdoctoral Research Fellow</h3>
+            </div>
+            <p class="text-sm text-gray-500 mt-1">HUN-REN Wigner Research Centre for Physics, Budapest, Hungary</p>
+            <ul class="item-list">
+              <li>Built and maintained reusable software for modelling and analysing the solar cycle, with documentation and notebooks for reproducible research.</li>
+              <li>Measured how surface inflows affect the strength of solar cycles using nonlinear surface flux transport models (published in <em>Solar Physics</em>).</li>
+              <li>Co-taught a PhD course on solar-system plasmas.</li>
+            </ul>
+          </li>
+          <li class="item">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="item-date">Aug 2021 – Aug 2022</span>
+              <h3 class="font-bold">Research Assistant</h3>
+            </div>
+            <p class="text-sm text-gray-500 mt-1">Eötvös Loránd University, Budapest, Hungary</p>
+            <ul class="item-list">
+              <li>Developed nonlinear surface flux transport models with feedback mechanisms (tilt and latitude quenching), published in <em>Astronomy &amp; Astrophysics</em>.</li>
+              <li>Ran systematic parameter studies and optimisation experiments, and collaborated internationally through the SOLARNET mentoring programme.</li>
+            </ul>
+          </li>
+          <li class="item">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="item-date">Sep 2012 – Aug 2017</span>
+              <h3 class="font-bold">Physics Teacher</h3>
+            </div>
+            <p class="text-sm text-gray-500 mt-1">Ministry of Education, Irbid, Jordan</p>
+            <ul class="item-list">
+              <li>Taught secondary-school physics for five years, including lesson planning and assessment design.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-2xl font-semibold text-indigo-600 flex items-center gap-2">
+          <i class="fas fa-graduation-cap text-indigo-500"></i> Education
+        </h2>
+        <ul class="space-y-3">
+          <li class="item">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="item-date">2017 – 2022</span>
+              <h3 class="font-bold">PhD in Physics (Astronomy and Space Physics)</h3>
+            </div>
+            <p class="text-sm text-gray-500 mt-1">Eötvös Loránd University, Budapest, Hungary</p>
+            <p class="text-sm text-gray-600 mt-2">Thesis: <em>Nonlinearities and stochastic perturbations in dynamo models</em>. Funded by a Stipendium Hungaricum Scholarship.</p>
+          </li>
+          <li class="item">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="item-date">2014 – 2017</span>
+              <h3 class="font-bold">MSc in Physics (Theoretical Physics; Astrophysics)</h3>
+            </div>
+            <p class="text-sm text-gray-500 mt-1">Yarmouk University, Irbid, Jordan</p>
+            <p class="text-sm text-gray-600 mt-2">Thesis: <em>An Open Source Package for the Study of the Abundance of Elements in Stars</em>.</p>
+          </li>
+          <li class="item">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="item-date">2008 – 2012</span>
+              <h3 class="font-bold">BSc in Physics (Theoretical Physics)</h3>
+            </div>
+            <p class="text-sm text-gray-500 mt-1">Yarmouk University, Irbid, Jordan</p>
+            <p class="text-sm text-gray-600 mt-2">Funded by a scholarship of the Jordanian Military.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-2xl font-semibold text-indigo-600 flex items-center gap-2">
+          <i class="fas fa-certificate text-indigo-500"></i> Professional Training
+        </h2>
+        <ul class="space-y-3">
+          <li class="item">
+            <h3 class="font-bold">Cloud Quantum Computing Essentials</h3>
+            <p class="text-sm text-gray-600">LinkedIn Learning · August 2026 ·
+              <a href="https://www.linkedin.com/learning/certificates/7d10a9bff3aa367062bc386ea9285244ed9889fe0a0ebfbfd82e0e6416502be3/" target="_blank" rel="noopener" class="text-indigo-600 hover:underline">View certificate</a></p>
+          </li>
+          <li class="item">
+            <h3 class="font-bold">Quantum Computing Fundamentals</h3>
+            <p class="text-sm text-gray-600">LinkedIn Learning · August 2026 ·
+              <a href="https://www.linkedin.com/learning/certificates/5b54695d390cec7e8b84b81d3d9158b8a3deabf54bb377dac23f3ff28c3d72f5/" target="_blank" rel="noopener" class="text-indigo-600 hover:underline">View certificate</a></p>
+          </li>
+          <li class="item">
+            <h3 class="font-bold">Introduction to Quantum Computing</h3>
+            <p class="text-sm text-gray-600">LinkedIn Learning · August 2026</p>
+          </li>
+          <li class="item">
+            <h3 class="font-bold">Managing Teams</h3>
+            <p class="text-sm text-gray-600">LinkedIn Learning · August 2026</p>
+          </li>
+        </ul>
+      </section>
 
       <div class="border-t pt-6 text-center">
         <nav class="flex justify-center flex-wrap gap-x-6 gap-y-2 font-semibold text-sm">
