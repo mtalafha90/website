@@ -73,7 +73,8 @@
   <!-- /layout:header -->
 
   <!--
-    Figures: each theme has a place marked "FIGURE" below. To add one, put the
+    Figures live in images/research/. The nuclear-astrophysics section still has
+    a place marked "FIGURE" below. To add one, put the
     image in images/research/ and replace the comment with, for example:
       <figure class="mt-4">
         <img src="images/research/butterfly.webp" alt="Describe what the picture shows" class="rounded-xl border border-gray-200" loading="lazy" width="1200" height="600">
@@ -114,7 +115,12 @@
           <strong>feedbacks</strong> that stop cycles from growing without limit: for example, strong cycles produce sunspot
           pairs that are less tilted, or that appear at lower latitudes, and both effects weaken the polar field.
         </p>
-        <!-- FIGURE: e.g. a sunspot "butterfly" diagram or a simulated polar field over several cycles. -->
+        <figure class="research-figure">
+          <a href="images/research/sft-butterfly.webp" target="_blank" rel="noopener" aria-label="Open the full-size figure">
+            <img src="images/research/sft-butterfly.webp" alt="Two latitude-time maps over 33 years. Top: new magnetic flux appears in bands that start near 30 degrees latitude and move towards the equator, cycle after cycle, with reversed colours each cycle. Bottom: the transported surface field, showing strong polar fields that reverse sign about every 11 years." width="859" height="604" loading="lazy">
+          </a>
+          <figcaption>A surface flux transport model over three cycles. <strong>Top:</strong> new sunspot flux appears in bands that drift towards the equator (the familiar “butterfly” pattern). <strong>Bottom:</strong> surface flows carry this flux to the poles, where it builds up and reverses the polar field about every 11 years. <span class="whitespace-nowrap">Source: <a class="doc-link" href="https://github.com/mtalafha90/SFT" target="_blank" rel="noopener">SFT</a>.</span></figcaption>
+        </figure>
         <p class="text-sm text-gray-600"><span class="font-semibold text-gray-800">Key papers:</span>
           Petrovay &amp; Talafha (2019, <em>A&amp;A</em>); Talafha et al. (2022, <em>A&amp;A</em>); Talafha, Petrovay &amp; Opitz (2025, <em>Solar Physics</em>);
           Talafha (2025, <em>Solar Physics</em>); Alhosani, Talafha &amp; Al-Wardat (2026, <em>A&amp;A</em>).
@@ -141,7 +147,12 @@
           field has changed since Solar Cycle 21, and to test which feedbacks are needed to explain the observed polar fields.
           I am also exploring hybrid quantum neural networks for the same equations.
         </p>
-        <!-- FIGURE: e.g. observed WSO map next to the PINN reconstruction. -->
+        <figure class="research-figure">
+          <a href="images/research/pinn-surface-field.webp" target="_blank" rel="noopener" aria-label="Open the full-size figure">
+            <img src="images/research/pinn-surface-field.webp" alt="A latitude-time map over about 11 years showing the surface magnetic field reconstructed by a physics-informed neural network: positive field in the northern hemisphere and negative in the southern, strongest around years 4 to 7." width="1400" height="1000" loading="lazy">
+          </a>
+          <figcaption>The Sun’s surface magnetic field over one cycle, reconstructed by a physics-informed neural network trained on Wilcox Solar Observatory data and the flux transport equation (with tilt and latitude quenching). <span class="whitespace-nowrap">Source: <a class="doc-link" href="https://github.com/mtalafha90/PINNs_WSO" target="_blank" rel="noopener">PINNs_WSO</a>.</span></figcaption>
+        </figure>
         <p class="text-sm text-gray-600"><span class="font-semibold text-gray-800">Key papers:</span>
           Athalathil, Talafha &amp; Vaidya (2026, <em>ApJ</em>); Talafha &amp; Athalathil (submitted to <em>A&amp;A</em>).
         </p>
@@ -161,7 +172,12 @@
           once, to find which settings the observations actually pin down and which they do not.
           One surprising result: in some conditions a stronger cycle can leave behind a <em>weaker</em> polar field.
         </p>
-        <!-- FIGURE: e.g. a sensitivity map showing which emergence latitudes matter most for the polar field. -->
+        <figure class="research-figure">
+          <a href="images/research/polar-field-response.webp" target="_blank" rel="noopener" aria-label="Open the full-size figure">
+            <img src="images/research/polar-field-response.webp" alt="Line chart of the end-of-cycle dipole against cycle strength, both normalised to one. Without feedbacks the line rises straight. With tilt, latitude or inflow quenching it levels off, and with all feedbacks combined it peaks at strength one and then falls. Simulations and theory agree closely." width="1400" height="875" loading="lazy">
+          </a>
+          <figcaption>How much polar field a cycle leaves behind, against how strong the cycle was (both scaled so that an average cycle is 1). Without feedbacks (blue) a stronger cycle always leaves more. With all feedbacks combined (purple), cycles stronger than average leave <em>less</em>. Dots are full simulations; dashed lines are the reduced theory. <span class="whitespace-nowrap">Source: <a class="doc-link" href="https://github.com/mtalafha90/reducedSFT" target="_blank" rel="noopener">reducedSFT</a>.</span></figcaption>
+        </figure>
         <p class="text-sm text-gray-600"><span class="font-semibold text-gray-800">Key paper:</span>
           Talafha, "When Stronger Cycles Build Weaker Polar Fields" (submitted to <em>Solar Physics</em>).
         </p>
@@ -191,7 +207,12 @@
           Using a large set of historical sighting reports, we built the <strong>Sharjah criterion</strong>: a simple two-step
           rule that predicts whether the crescent can be seen on a given evening.
         </p>
-        <!-- FIGURE: e.g. visibility map for one month. -->
+        <figure class="research-figure">
+          <a href="images/research/crescent-map-2026-05-17.webp" target="_blank" rel="noopener" aria-label="Open the full-size figure">
+            <img src="images/research/crescent-map-2026-05-17.webp" alt="World map from 90 degrees west to 90 degrees east coloured in five bands, from A (naked-eye sighting likely) in dark blue across the Americas, Europe, Africa and the Middle East, to E (not detectable) in light blue across southern Africa and the Indian Ocean. Sharjah is marked in band A." width="1400" height="924" loading="lazy">
+          </a>
+          <figcaption>Where the new crescent could be seen at sunset on 17 May 2026, according to the Sharjah criterion. Dark blue: easy to see with the naked eye; lightest blue: not detectable. Sharjah (star) falls in the naked-eye band. <span class="whitespace-nowrap">Source: <a class="doc-link" href="https://github.com/mtalafha90/Sharjah_Criterion" target="_blank" rel="noopener">Sharjah_Criterion</a>.</span></figcaption>
+        </figure>
         <p class="text-sm text-gray-600"><span class="font-semibold text-gray-800">Key paper:</span>
           Talafha, Al-Wardat &amp; Al-Naimiy (<em>Astronomy and Computing</em>, accepted December 2026).
         </p>
@@ -207,6 +228,12 @@
           the orbit and, from it, the stars' masses. <strong>PySVOrbit</strong> is a Python package that fits both kinds of
           measurement together, giving more reliable orbits and masses.
         </p>
+        <figure class="research-figure">
+          <a href="images/research/binary-gl765-velocities.webp" target="_blank" rel="noopener" aria-label="Open the full-size figure">
+            <img src="images/research/binary-gl765-velocities.webp" alt="Graph of radial velocity against orbital phase for the two stars of GL 765.2. The blue and red measurements follow two mirror-image curves fitted by PySVOrbit." width="1400" height="875" loading="lazy">
+          </a>
+          <figcaption>Radial velocities of the two stars in the binary system GL 765.2 (blue and red) through one orbit, with the orbit fitted by PySVOrbit. As one star moves towards us, the other moves away. <span class="whitespace-nowrap">Source: <a class="doc-link" href="https://github.com/mtalafha90/PySVOrbit" target="_blank" rel="noopener">PySVOrbit</a>.</span></figcaption>
+        </figure>
         <p class="text-sm text-gray-600"><span class="font-semibold text-gray-800">Key paper:</span>
           Al-Wardat, Talafha &amp; Alshamsi (<em>Astronomy and Computing</em>, accepted December 2026).
         </p>
