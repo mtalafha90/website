@@ -68,3 +68,11 @@
   .mobile-menu > summary { list-style: none; }
   .mobile-menu > summary::-webkit-details-marker { display: none; }
 }
+
+@layer components {
+  /* Figures on the Research page. Plots have white backgrounds, so they keep
+     a white frame in dark mode too. */
+  .research-figure { @apply mt-2; }
+  .research-figure img { @apply w-full h-auto rounded-xl border border-gray-200 p-2; background: #fff; }
+  .research-figure figcaption { @apply text-sm text-gray-600 mt-2 leading-relaxed; }
+}
