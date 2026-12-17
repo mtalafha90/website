@@ -4,242 +4,116 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects | Dr. Mohammed H. Talafha</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <meta name="description" content="Open-source research software by Dr Mohammed H. Talafha: solar surface flux transport, physics-informed neural networks, nuclear astrophysics and astronomy tools." />
+  <!-- layout:head -->
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="theme-color" content="#4338ca">
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <script src="js/site.js" defer></script>
+  <link rel="canonical" href="https://mtalafha90.github.io/website/Projects.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dr Mohammed H. Talafha">
+  <meta property="og:title" content="Projects | Dr. Mohammed H. Talafha">
+  <meta property="og:description" content="Open-source research software by Dr Mohammed H. Talafha: solar surface flux transport, physics-informed neural networks, nuclear astrophysics and astronomy tools.">
+  <meta property="og:url" content="https://mtalafha90.github.io/website/Projects.html">
+  <meta property="og:image" content="https://mtalafha90.github.io/website/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dr Mohammed H. Talafha, computational astrophysicist">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@MohammedTalafh1">
+  <meta name="twitter:title" content="Projects | Dr. Mohammed H. Talafha">
+  <meta name="twitter:description" content="Open-source research software by Dr Mohammed H. Talafha: solar surface flux transport, physics-informed neural networks, nuclear astrophysics and astronomy tools.">
+  <meta name="twitter:image" content="https://mtalafha90.github.io/website/images/share.jpg">
+  <!-- /layout:head -->
+  <script src="js/projects.js" defer></script>
 </head>
-<body class="bg-gray-100 text-gray-800">
-  <div class="min-h-screen p-6 bg-cover bg-center" style="background-image: linear-gradient(rgba(17,24,39,.72), rgba(17,24,39,.72)), url('images/background1.jpeg');">
-    <div class="max-w-6xl mx-auto">
-      <header class="bg-white/95 shadow-2xl rounded-2xl p-8 mb-8 text-center">
-        <h1 class="text-4xl font-bold text-indigo-700 mb-2">GitHub Projects</h1>
-        <p class="text-gray-600 max-w-3xl mx-auto">
-          Selected public GitHub repositories covering research software, solar-physics modelling, astronomy applications, and outreach activities. Use the button below to add a new project card.
-        </p>
-
-        <nav class="flex justify-center flex-wrap gap-x-6 gap-y-2 font-semibold text-sm mt-6">
-          <a href="index.html" class="text-gray-700 hover:text-indigo-600 hover:underline transition-colors">Home</a>
-          <a href="About.html" class="text-gray-700 hover:text-indigo-600 hover:underline transition-colors">About</a>
-          <a href="Activities.html" class="text-gray-700 hover:text-indigo-600 hover:underline transition-colors">Activities</a>
-          <a href="Supervision.html" class="text-gray-700 hover:text-indigo-600 hover:underline transition-colors">Supervision</a>
-          <a href="Grants.html" class="text-gray-700 hover:text-indigo-600 hover:underline transition-colors">Grants</a>
-          <a href="Projects.html" class="text-indigo-600 hover:underline">Projects</a>
-          <a href="Publications.html" class="text-gray-700 hover:text-indigo-600 hover:underline transition-colors">Publications</a>
-          <a href="Contact.html" class="text-gray-700 hover:text-indigo-600 hover:underline transition-colors">Contact</a>
-        </nav>
-      </header>
-
-      <section class="bg-white/95 shadow-2xl rounded-2xl p-8">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
-          <div>
-            <h2 class="text-2xl font-semibold text-indigo-600">Project Cards</h2>
-            <p class="text-sm text-gray-600">The main cards are listed below. Extra cards added using the button are saved in your browser through local storage.</p>
-          </div>
-          <button id="openAddModal" class="inline-flex items-center justify-center gap-2 bg-indigo-600 text-white font-semibold px-5 py-3 rounded-xl shadow hover:bg-indigo-700 transition">
-            <i class="fa-solid fa-plus"></i>
-            Add New Card
-          </button>
-        </div>
-
-        <div id="projectsGrid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
-      </section>
+<body class="bg-stars-dim">
+  <!-- layout:header -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-gray-900 hover:text-indigo-700 min-w-0">
+        <span class="w-9 h-9 rounded-lg bg-indigo-700 text-white flex items-center justify-center text-sm tracking-tight flex-shrink-0" aria-hidden="true">MT</span>
+        <span class="truncate">Mohammed H. Talafha</span>
+      </a>
+      <nav aria-label="Main menu" class="hidden lg:flex items-center gap-1">
+        <a href="About.html" class="nav-link">About</a>
+        <a href="Research.html" class="nav-link">Research</a>
+        <a href="Publications.html" class="nav-link">Publications</a>
+        <a href="Projects.html" class="nav-link" aria-current="page">Projects</a>
+        <a href="Supervision.html" class="nav-link">Teaching</a>
+        <a href="Activities.html" class="nav-link">Activities</a>
+        <a href="Grants.html" class="nav-link">Grants</a>
+        <a href="Contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="flex items-center gap-1 flex-shrink-0">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to dark theme" title="Switch colour theme">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </button>
+        <details class="mobile-menu lg:hidden relative">
+          <summary class="icon-btn cursor-pointer"><i class="fas fa-bars" aria-hidden="true"></i><span class="sr-only">Menu</span></summary>
+          <nav aria-label="Main menu (mobile)" class="absolute right-0 mt-2 w-56 bg-white border border-gray-200 rounded-xl shadow-xl p-2 flex flex-col">
+            <a href="About.html" class="nav-link block">About</a>
+            <a href="Research.html" class="nav-link block">Research</a>
+            <a href="Publications.html" class="nav-link block">Publications</a>
+            <a href="Projects.html" class="nav-link block" aria-current="page">Projects</a>
+            <a href="Supervision.html" class="nav-link block">Teaching</a>
+            <a href="Activities.html" class="nav-link block">Activities</a>
+            <a href="Grants.html" class="nav-link block">Grants</a>
+            <a href="Contact.html" class="nav-link block">Contact</a>
+          </nav>
+        </details>
+      </div>
     </div>
-  </div>
+  </header>
+  <!-- /layout:header -->
 
-  <div id="addModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-2xl font-bold text-indigo-700">Add GitHub Project</h2>
-        <button id="closeAddModal" class="text-gray-500 hover:text-gray-800 text-2xl" aria-label="Close">&times;</button>
+  <main id="main" class="page-main">
+    <div class="max-w-6xl mx-auto space-y-8">
+      <div class="bg-white bg-opacity-95 shadow-2xl rounded-2xl p-6 sm:p-8 text-center">
+        <h1 class="page-title mb-2">Projects</h1>
+        <p class="text-gray-600 max-w-3xl mx-auto">
+          Public research software on GitHub: solar-physics modelling, machine learning, astronomy tools and teaching material.
+          New public repositories appear here automatically.
+        </p>
       </div>
 
-      <form id="projectForm" class="space-y-4">
-        <div>
-          <label for="projectTitle" class="block font-semibold mb-1">Project title</label>
-          <input id="projectTitle" type="text" required placeholder="Example: PyNucNet" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      <section aria-labelledby="repos-title" class="bg-white bg-opacity-95 shadow-2xl rounded-2xl p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+          <h2 id="repos-title" class="section-title"><i class="fa-brands fa-github text-indigo-500" aria-hidden="true"></i> Repositories</h2>
+          <a href="https://github.com/mtalafha90?tab=repositories" target="_blank" rel="noopener" class="pub-link mt-0"><i class="fa-brands fa-github" aria-hidden="true"></i> All repositories on GitHub</a>
         </div>
-        <div>
-          <label for="projectDescription" class="block font-semibold mb-1">Short description</label>
-          <textarea id="projectDescription" required rows="3" placeholder="Briefly describe the project." class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-        </div>
-        <div>
-          <label for="projectLink" class="block font-semibold mb-1">GitHub link</label>
-          <input id="projectLink" type="url" required placeholder="https://github.com/username/repository" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-        </div>
-        <div>
-          <label for="projectTag" class="block font-semibold mb-1">Tag / field</label>
-          <input id="projectTag" type="text" placeholder="Solar Physics, Python, Web App, ML, etc." class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-        </div>
-
-        <div class="flex justify-end gap-3 pt-2">
-          <button type="button" id="cancelAddModal" class="px-5 py-3 rounded-xl border font-semibold hover:bg-gray-100">Cancel</button>
-          <button type="submit" class="px-5 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700">Save Card</button>
-        </div>
-      </form>
+        <p id="projectsStatus" class="text-sm text-gray-600 mb-4" role="status"></p>
+        <ul id="projectsGrid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></ul>
+        <noscript><p class="text-gray-700">Please see <a class="text-indigo-700 underline" href="https://github.com/mtalafha90?tab=repositories">my repositories on GitHub</a>.</p></noscript>
+      </section>
     </div>
-  </div>
+  </main>
 
-  <script>
-    const defaultProjects = [
-      {
-        title: "NucNetPy",
-        description: "A pure-Python nuclear reaction-network package that reproduces the main scientific workflows of the original C/C++ NucNet Tools ecosystem using a Python-native interface and JINA XML data.",
-        link: "https://github.com/mtalafha90/NucNetPy",
-        tag: "Nuclear Astrophysics"
-      },
-      {
-        title: "PINNS_WSO_SFT",
-        description: "Physics-informed neural-network and source-informed surface flux transport framework for reconstructing, validating, and forecasting large-scale solar surface magnetic-field evolution across Solar Cycles 21–25.",
-        link: "https://github.com/mtalafha90/PINNS_WSO_SFT",
-        tag: "PINNs / Solar Physics"
-      },
-      {
-        title: "PINNs_WSO",
-        description: "Physics-informed neural-network models that use WSO magnetic-field data to study solar surface flux transport and polar-field evolution.",
-        link: "https://github.com/mtalafha90/PINNs_WSO",
-        tag: "PINNs / Solar Physics"
-      },
-      {
-        title: "Algebraic_Nonlin_SFT",
-        description: "Python implementation of an algebraic approach to investigate nonlinear suppression effects in the solar dynamo — simulating polar-field buildup through synthetic active-region emergence with tilt quenching (TQ), latitude quenching (LQ), and related nonlinearities.",
-        link: "https://github.com/mtalafha90/Algebraic_Nonlin_SFT",
-        tag: "Solar Cycle Modeling"
-      },
-      {
-        title: "SFT",
-        description: "Surface flux transport modeling tools for simulating the evolution of the Sun’s large-scale photospheric magnetic field.",
-        link: "https://github.com/mtalafha90/SFT",
-        tag: "Surface Flux Transport"
-      },
-      {
-        title: "SO-PHI-SDO-HMI",
-        description: "Baseline workflow for comparing and combining Solar Orbiter/PHI-FDT and SDO/HMI line-of-sight magnetograms and estimating an approximate Carrington-style axial dipole proxy.",
-        link: "https://github.com/mtalafha90/SO-PHI-SDO-HMI",
-        tag: "Solar Observations"
-      },
-      {
-        title: "Sharjah_Criterion",
-        description: "Data-driven lunar crescent visibility project built around a two-step empirical criterion derived from historical crescent-sighting reports.",
-        link: "https://github.com/mtalafha90/Sharjah_Criterion",
-        tag: "Lunar Astronomy"
-      },
-      {
-        title: "Segmentation",
-        description: "Jupyter notebook applying k-means clustering to segment and analyse sunspot images from solar observational data.",
-        link: "https://github.com/mtalafha90/Segmentation",
-        tag: "Image Processing / Solar"
-      },
-      {
-        title: "YU_WinterSchool_2026",
-        description: "Hands-on Jupyter notebooks for an undergraduate winter school on space measurements of the Sun — covering solar magnetic field observations, instrument effects, measurement bias, and time-series models of the solar cycle.",
-        link: "https://github.com/mtalafha90/YU_WinterSchool_2026",
-        tag: "Education / Outreach"
-      },
-      {
-        title: "Binary_Workshop_2026",
-        description: "Materials and organisational resources for the 2026 workshop on binary and multiple stellar systems, eclipsing binaries, and transiting exoplanets.",
-        link: "https://github.com/mtalafha90/Binary_Workshop_2026",
-        tag: "Workshop / Astronomy"
-      },
-      {
-        title: "sft-iterative-map",
-        description: "A reusable Python workflow that connects the parameters of the one-dimensional solar-cycle iterative map to the physics of the Babcock–Leighton dynamo, through surface-flux-transport simulations of observation-constrained active-region emergence.",
-        link: "https://github.com/mtalafha90/sft-iterative-map",
-        tag: "Solar Cycle / SFT"
-      },
-      {
-        title: "QNN",
-        description: "Minimal first-step project for solving the 1D solar surface flux transport equation using a synthetic bipolar magnetic region source, a classical finite-difference SFT solver, a hybrid quantum neural network SFT solver, and diagnostics comparing the QNN solution with the classical reference.",
-        link: "https://github.com/mtalafha90/QNN",
-        tag: "Quantum Neural Networks"
-      },
-      {
-        title: "Caputo",
-        description: "A 1-D axisymmetric Surface Flux Transport model of the solar photospheric magnetic field in which the time derivative is replaced by a Caputo fractional derivative of order q ∈ (0, 1], capturing memory effects in magnetic-field evolution.",
-        link: "https://github.com/mtalafha90/Caputo",
-        tag: "Fractional Calculus / SFT"
-      }
-    ];
-
-    const storageKey = "talafhaGithubProjects";
-    const grid = document.getElementById("projectsGrid");
-    const modal = document.getElementById("addModal");
-    const form = document.getElementById("projectForm");
-
-    function getProjects() {
-      const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
-      return [...defaultProjects, ...saved];
-    }
-
-    function saveProject(project) {
-      const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
-      saved.push(project);
-      localStorage.setItem(storageKey, JSON.stringify(saved));
-    }
-
-    function projectCard(project, index) {
-      return `
-        <article class="bg-gray-100 rounded-2xl shadow-sm p-6 border border-gray-200 hover:shadow-lg transition flex flex-col">
-          <div class="flex items-start justify-between gap-3 mb-4">
-            <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl">
-              <i class="fa-brands fa-github"></i>
-            </div>
-            <span class="text-xs font-semibold bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full">${escapeHTML(project.tag || "GitHub")}</span>
-          </div>
-          <h3 class="text-xl font-bold mb-2">${escapeHTML(project.title)}</h3>
-          <p class="text-gray-600 mb-5 flex-grow">${escapeHTML(project.description)}</p>
-          <a href="${escapeAttr(project.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-gray-900 text-white font-semibold px-4 py-3 rounded-xl hover:bg-black transition">
-            Open on GitHub
-            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-          </a>
-        </article>
-      `;
-    }
-
-    function renderProjects() {
-      grid.innerHTML = getProjects().map(projectCard).join("");
-    }
-
-    function openModal() {
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-      document.getElementById("projectTitle").focus();
-    }
-
-    function closeModal() {
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-      form.reset();
-    }
-
-    function escapeHTML(text) {
-      return String(text).replace(/[&<>'"]/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#039;","\"":"&quot;"}[char]));
-    }
-
-    function escapeAttr(text) {
-      return escapeHTML(text).replace(/`/g, "&#096;");
-    }
-
-    document.getElementById("openAddModal").addEventListener("click", openModal);
-    document.getElementById("closeAddModal").addEventListener("click", closeModal);
-    document.getElementById("cancelAddModal").addEventListener("click", closeModal);
-    modal.addEventListener("click", event => {
-      if (event.target === modal) closeModal();
-    });
-
-    form.addEventListener("submit", event => {
-      event.preventDefault();
-      const project = {
-        title: document.getElementById("projectTitle").value.trim(),
-        description: document.getElementById("projectDescription").value.trim(),
-        link: document.getElementById("projectLink").value.trim(),
-        tag: document.getElementById("projectTag").value.trim() || "GitHub"
-      };
-      saveProject(project);
-      renderProjects();
-      closeModal();
-    });
-
-    renderProjects();
-  </script>
+  <!-- layout:footer -->
+  <footer class="border-t border-gray-200 bg-white/90">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-600">
+      <p class="text-center md:text-left">&copy; 2026 Mohammed H. Talafha ·
+        <a href="files/Mohammed_Talafha_CV.pdf" download="Mohammed_Talafha_CV.pdf" class="font-semibold text-indigo-700 hover:underline"><i class="fas fa-file-arrow-down" aria-hidden="true"></i> Download CV (PDF)</a>
+      </p>
+      <nav aria-label="Profiles elsewhere">
+        <ul class="flex flex-wrap justify-center gap-1">
+          <li><a href="https://scholar.google.com/citations?user=68b4W24AAAAJ" target="_blank" rel="noopener" class="icon-btn" aria-label="Google Scholar" title="Google Scholar"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i></a></li>
+          <li><a href="https://orcid.org/0000-0003-4671-1759" target="_blank" rel="noopener" class="icon-btn" aria-label="ORCID" title="ORCID"><i class="fa-brands fa-orcid" aria-hidden="true"></i></a></li>
+          <li><a href="https://github.com/mtalafha90" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.linkedin.com/in/mohammed-talafha-356ba5104/" target="_blank" rel="noopener" class="icon-btn" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.youtube.com/@mohammedtalafha7495" target="_blank" rel="noopener" class="icon-btn" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.twitter.com/MohammedTalafh1" target="_blank" rel="noopener" class="icon-btn" aria-label="X (Twitter)" title="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.facebook.com/MTALAFHA90" target="_blank" rel="noopener" class="icon-btn" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <!-- /layout:footer -->
 </body>
 </html>

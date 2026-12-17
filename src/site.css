@@ -1,0 +1,70 @@
+/* Source for css/site.css. Edit this file, then run `npm run build:css`
+   (the GitHub Actions workflow also rebuilds it on every push). */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-padding-top: 5rem; }
+  body { @apply bg-gray-100 text-gray-800 antialiased min-h-screen flex flex-col; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-indigo-500; }
+}
+
+@layer components {
+  /* Page frame */
+  .page-main { @apply flex-1 w-full px-4 sm:px-6 py-8 sm:py-12; }
+  .page-card { @apply bg-white shadow-2xl rounded-2xl p-5 sm:p-8 w-full mx-auto space-y-8; }
+  .page-title { @apply text-3xl sm:text-4xl font-bold text-indigo-700; }
+  .section-title { @apply text-2xl font-semibold text-indigo-600 flex items-center gap-2; }
+
+  /* Starry background used on the home and Projects pages */
+  .bg-stars {
+    background-color: #0b1020;
+    background-image: url('../images/background.jpg');
+    background-image: image-set(url('../images/background.webp') type('image/webp'), url('../images/background.jpg') type('image/jpeg'));
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+  .bg-stars-dim {
+    background-color: #0b1020;
+    background-image: linear-gradient(rgba(17,24,39,.72), rgba(17,24,39,.72)), url('../images/background.jpg');
+    background-image: linear-gradient(rgba(17,24,39,.72), rgba(17,24,39,.72)), image-set(url('../images/background.webp') type('image/webp'), url('../images/background.jpg') type('image/jpeg'));
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+
+  /* List items (About, Activities) */
+  .item { @apply bg-gray-50 border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-md transition; }
+  .item-date { @apply text-xs font-bold bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full whitespace-nowrap; }
+  .item-list { @apply list-disc pl-5 mt-2 space-y-1 text-sm text-gray-600; }
+  .tag { @apply text-xs bg-indigo-50 text-indigo-700 border border-indigo-100 font-semibold px-3 py-1 rounded-full; }
+  .meta { @apply text-sm text-gray-600 mt-1; }
+  .talk-title { @apply text-sm italic text-gray-700 mt-1; }
+  .doc-link { @apply text-xs font-semibold text-indigo-600 hover:underline; }
+
+  /* Presentation-type badges (Activities) */
+  .badge-talk { @apply text-xs font-semibold px-2 py-0.5 rounded-full whitespace-nowrap bg-indigo-100 text-indigo-700; }
+  .badge-poster { @apply text-xs font-semibold px-2 py-0.5 rounded-full whitespace-nowrap bg-emerald-100 text-emerald-700; }
+  .badge-online { @apply text-xs font-semibold px-2 py-0.5 rounded-full whitespace-nowrap bg-sky-100 text-sky-700; }
+  .badge-attended { @apply text-xs font-semibold px-2 py-0.5 rounded-full whitespace-nowrap bg-gray-200 text-gray-700; }
+  .badge-award { @apply text-xs font-semibold px-2 py-0.5 rounded-full whitespace-nowrap bg-yellow-100 text-yellow-800 border border-yellow-300; }
+
+  /* Publications */
+  .pub-card { @apply bg-gray-50 border border-gray-200 p-5 rounded-xl shadow-sm hover:shadow-md transition; }
+  .pub-year { @apply text-xs font-bold bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0; }
+  .pub-authors { @apply font-semibold text-gray-800; }
+  .pub-title { @apply italic text-gray-700 mt-1; }
+  .pub-venue { @apply text-sm text-indigo-700 mt-1; }
+  .pub-link { @apply inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 border border-indigo-200 bg-white px-2 py-1 rounded-lg mt-2 hover:bg-indigo-50; }
+
+  /* Site header and footer */
+  .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:text-indigo-700 focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg; }
+  .nav-link { @apply px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:text-indigo-700 hover:bg-indigo-50 transition-colors; }
+  .nav-link[aria-current="page"] { @apply text-indigo-700 bg-indigo-50; }
+  .icon-btn { @apply inline-flex items-center justify-center w-10 h-10 rounded-lg text-gray-700 hover:text-indigo-700 hover:bg-indigo-50 transition-colors; }
+  .mobile-menu > summary { list-style: none; }
+  .mobile-menu > summary::-webkit-details-marker { display: none; }
+}

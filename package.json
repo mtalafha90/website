@@ -1,0 +1,13 @@
+{
+  "name": "talafha-website",
+  "private": true,
+  "description": "Personal academic website of Dr Mohammed H. Talafha",
+  "scripts": {
+    "sync": "python3 tools/sync_layout.py",
+    "build:css": "tailwindcss -c tailwind.config.js -i src/site.css -o css/site.css --minify",
+    "build": "npm run sync && npm run build:css"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}
