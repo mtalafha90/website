@@ -3,277 +3,319 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Journal articles, submitted manuscripts, conference contributions and theses by Dr Mohammed H. Talafha." />
   <title>Publications | Dr. Mohammed H. Talafha</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-  <style type="text/tailwindcss">
-    .pub-card { @apply bg-gray-50 border border-gray-200 p-5 rounded-xl shadow-sm hover:shadow-md transition; }
-    .pub-year { @apply text-xs font-bold bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0; }
-    .pub-authors { @apply font-semibold text-gray-800; }
-    .pub-title { @apply italic text-gray-700 mt-1; }
-    .pub-venue { @apply text-sm text-indigo-600 mt-1; }
-    .pub-link { @apply inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 border border-indigo-200 bg-white px-2 py-1 rounded-lg mt-2 hover:bg-indigo-50; }
-  </style>
+  <meta name="description" content="Journal articles, submitted manuscripts, conference contributions and theses by Dr Mohammed H. Talafha." />
+  <!-- layout:head -->
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="theme-color" content="#4338ca">
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <script src="js/site.js" defer></script>
+  <link rel="canonical" href="https://mtalafha90.github.io/website/Publications.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dr Mohammed H. Talafha">
+  <meta property="og:title" content="Publications | Dr. Mohammed H. Talafha">
+  <meta property="og:description" content="Journal articles, submitted manuscripts, conference contributions and theses by Dr Mohammed H. Talafha.">
+  <meta property="og:url" content="https://mtalafha90.github.io/website/Publications.html">
+  <meta property="og:image" content="https://mtalafha90.github.io/website/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dr Mohammed H. Talafha, computational astrophysicist">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@MohammedTalafh1">
+  <meta name="twitter:title" content="Publications | Dr. Mohammed H. Talafha">
+  <meta name="twitter:description" content="Journal articles, submitted manuscripts, conference contributions and theses by Dr Mohammed H. Talafha.">
+  <meta name="twitter:image" content="https://mtalafha90.github.io/website/images/share.jpg">
+  <!-- /layout:head -->
 </head>
-<body class="bg-gray-100 text-gray-800">
+<body>
+  <!-- layout:header -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-gray-900 hover:text-indigo-700 min-w-0">
+        <span class="w-9 h-9 rounded-lg bg-indigo-700 text-white flex items-center justify-center text-sm tracking-tight flex-shrink-0" aria-hidden="true">MT</span>
+        <span class="truncate">Mohammed H. Talafha</span>
+      </a>
+      <nav aria-label="Main menu" class="hidden lg:flex items-center gap-1">
+        <a href="About.html" class="nav-link">About</a>
+        <a href="Research.html" class="nav-link">Research</a>
+        <a href="Publications.html" class="nav-link" aria-current="page">Publications</a>
+        <a href="Projects.html" class="nav-link">Projects</a>
+        <a href="Supervision.html" class="nav-link">Teaching</a>
+        <a href="Activities.html" class="nav-link">Activities</a>
+        <a href="Grants.html" class="nav-link">Grants</a>
+        <a href="Contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="flex items-center gap-1 flex-shrink-0">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to dark theme" title="Switch colour theme">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </button>
+        <details class="mobile-menu lg:hidden relative">
+          <summary class="icon-btn cursor-pointer"><i class="fas fa-bars" aria-hidden="true"></i><span class="sr-only">Menu</span></summary>
+          <nav aria-label="Main menu (mobile)" class="absolute right-0 mt-2 w-56 bg-white border border-gray-200 rounded-xl shadow-xl p-2 flex flex-col">
+            <a href="About.html" class="nav-link block">About</a>
+            <a href="Research.html" class="nav-link block">Research</a>
+            <a href="Publications.html" class="nav-link block" aria-current="page">Publications</a>
+            <a href="Projects.html" class="nav-link block">Projects</a>
+            <a href="Supervision.html" class="nav-link block">Teaching</a>
+            <a href="Activities.html" class="nav-link block">Activities</a>
+            <a href="Grants.html" class="nav-link block">Grants</a>
+            <a href="Contact.html" class="nav-link block">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <!-- /layout:header -->
 
-  <div class="min-h-screen flex items-center justify-center p-6">
-    <div class="bg-white shadow-2xl rounded-2xl p-8 max-w-4xl w-full space-y-8">
+  <main id="main" class="page-main">
+    <div class="page-card max-w-4xl">
 
       <div class="text-center space-y-3">
-        <h1 class="text-4xl font-bold text-indigo-700">Publications</h1>
+        <h1 class="page-title">Publications</h1>
         <p class="text-gray-600">Journal articles, submitted manuscripts, conference contributions and theses.</p>
         <div class="flex flex-wrap justify-center gap-2 pt-1">
-          <a href="https://scholar.google.com/citations?user=68b4W24AAAAJ" target="_blank" rel="noopener" class="pub-link"><i class="fa-brands fa-google-scholar"></i> Google Scholar</a>
-          <a href="https://orcid.org/0000-0003-4671-1759" target="_blank" rel="noopener" class="pub-link"><i class="fa-brands fa-orcid"></i> ORCID</a>
+          <a href="https://scholar.google.com/citations?user=68b4W24AAAAJ" target="_blank" rel="noopener" class="pub-link"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i> Google Scholar</a>
+          <a href="https://orcid.org/0000-0003-4671-1759" target="_blank" rel="noopener" class="pub-link"><i class="fa-brands fa-orcid" aria-hidden="true"></i> ORCID</a>
         </div>
       </div>
 
-      <!-- Journal articles -->
+      <!-- Journal articles: generated from the CV by tools/update_publications.py, do not edit by hand -->
       <section class="space-y-4">
-        <h2 class="text-2xl font-semibold text-indigo-600 flex items-center gap-2">
-          <i class="fas fa-file-alt text-indigo-500"></i> Journal Articles
+        <h2 class="section-title">
+          <i class="fas fa-file-alt text-indigo-500" aria-hidden="true"></i> Journal Articles
         </h2>
-        <div class="space-y-3">
-
-          <div class="pub-card"><div class="flex items-start gap-3">
+        <ul class="space-y-3">
+          <!-- cv:journal -->
+          <li class="pub-card"><div class="flex items-start gap-3">
             <span class="pub-year">2026</span>
             <div>
               <p class="pub-authors">Talafha, M. H., Al-Wardat, M. A., &amp; Al-Naimiy, H. M. K.</p>
               <p class="pub-title">Sharjah criterion for lunar crescent visibility</p>
               <p class="pub-venue">Astronomy and Computing · in press <span class="ml-1 text-xs font-semibold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full not-italic">Accepted Dec 2026</span></p>
             </div>
-          </div></div>
-
-          <div class="pub-card"><div class="flex items-start gap-3">
+          </div></li>
+          <li class="pub-card"><div class="flex items-start gap-3">
             <span class="pub-year">2026</span>
             <div>
               <p class="pub-authors">Al-Wardat, M. A., Talafha, M. H., &amp; Alshamsi, S. N.</p>
               <p class="pub-title">PySVOrbit: A Python Package for Combined Spectroscopic and Visual Orbit Fitting for Binary Stars</p>
               <p class="pub-venue">Astronomy and Computing · in press <span class="ml-1 text-xs font-semibold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full not-italic">Accepted Dec 2026</span></p>
             </div>
-          </div></div>
-
-          <div class="pub-card"><div class="flex items-start gap-3">
+          </div></li>
+          <li class="pub-card"><div class="flex items-start gap-3">
             <span class="pub-year">2026</span>
             <div>
               <p class="pub-authors">Alhosani, M., Talafha, M. H., &amp; Al-Wardat, M. A.</p>
               <p class="pub-title">Narrowing the solar surface flux transport parameter space through nonlinear feedbacks</p>
               <p class="pub-venue">Astronomy &amp; Astrophysics, 710, A400</p>
-              <a href="https://doi.org/10.1051/0004-6361/202658877" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link"></i> DOI</a>
+              <a href="https://doi.org/10.1051/0004-6361/202658877" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link" aria-hidden="true"></i> DOI</a>
             </div>
-          </div></div>
-
-          <div class="pub-card"><div class="flex items-start gap-3">
+          </div></li>
+          <li class="pub-card"><div class="flex items-start gap-3">
             <span class="pub-year">2026</span>
             <div>
               <p class="pub-authors">Alkhajeh, M. A., Al-Wardat, M. A., Kasawneh, A. M., &amp; Talafha, M. H.</p>
               <p class="pub-title">Abundance calculations of neon isotopes in the Sun during its whole predicted life</p>
               <p class="pub-venue">Jordan Journal of Physics, 19(1), 97–109</p>
             </div>
-          </div></div>
-
-          <div class="pub-card"><div class="flex items-start gap-3">
+          </div></li>
+          <li class="pub-card"><div class="flex items-start gap-3">
             <span class="pub-year">2026</span>
             <div>
               <p class="pub-authors">Athalathil, J. J., Talafha, M. H., &amp; Vaidya, B.</p>
-              <p class="pub-title">Investigating Nonlinear Quenching Effects on Polar Field Buildup in the Sun Using Physics-informed Neural Networks</p>
+              <p class="pub-title">Investigating Nonlinear Quenching Effects on Polar Field Buildup in the Sun Using Physics-Informed Neural Networks</p>
               <p class="pub-venue">The Astrophysical Journal, 1000(1), 79</p>
-              <a href="https://doi.org/10.3847/1538-4357/ae469c" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link"></i> DOI</a>
+              <a href="https://doi.org/10.3847/1538-4357/ae469c" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link" aria-hidden="true"></i> DOI</a>
             </div>
-          </div></div>
-
-          <div class="pub-card"><div class="flex items-start gap-3">
+          </div></li>
+          <li class="pub-card"><div class="flex items-start gap-3">
             <span class="pub-year">2025</span>
             <div>
               <p class="pub-authors">Talafha, M. H.</p>
               <p class="pub-title">Modelling the Solar Cycle Nonlinearities into the Algebraic Approach</p>
               <p class="pub-venue">Solar Physics, 300, 157</p>
-              <a href="https://doi.org/10.1007/s11207-025-02574-1" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link"></i> DOI</a>
+              <a href="https://doi.org/10.1007/s11207-025-02574-1" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link" aria-hidden="true"></i> DOI</a>
             </div>
-          </div></div>
-
-          <div class="pub-card"><div class="flex items-start gap-3">
+          </div></li>
+          <li class="pub-card"><div class="flex items-start gap-3">
             <span class="pub-year">2025</span>
             <div>
               <p class="pub-authors">Talafha, M. H., Petrovay, K., &amp; Opitz, A.</p>
               <p class="pub-title">Effect of Nonlinear Surface Inflows into Activity Belts on Solar Cycle Modulation</p>
               <p class="pub-venue">Solar Physics, 300, 57</p>
-              <a href="https://doi.org/10.1007/s11207-025-02466-4" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link"></i> DOI</a>
+              <a href="https://doi.org/10.1007/s11207-025-02466-4" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link" aria-hidden="true"></i> DOI</a>
             </div>
-          </div></div>
-
-          <div class="pub-card"><div class="flex items-start gap-3">
+          </div></li>
+          <li class="pub-card"><div class="flex items-start gap-3">
             <span class="pub-year">2022</span>
             <div>
               <p class="pub-authors">Suleiman, N., Noboriguchi, A., Toba, Y., Balázs, L. G., Burgarella, D., Kovács, T., Marton, G., Talafha, M., Frey, S., &amp; Tóth, L. V.</p>
               <p class="pub-title">The statistical properties of 28 IR-bright dust-obscured galaxies and SED modelling using CIGALE</p>
               <p class="pub-venue">Publications of the Astronomical Society of Japan, 74(5), 1157–1185</p>
-              <a href="https://doi.org/10.1093/pasj/psac061" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link"></i> DOI</a>
+              <a href="https://doi.org/10.1093/pasj/psac061" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link" aria-hidden="true"></i> DOI</a>
             </div>
-          </div></div>
-
-          <div class="pub-card"><div class="flex items-start gap-3">
+          </div></li>
+          <li class="pub-card"><div class="flex items-start gap-3">
             <span class="pub-year">2022</span>
             <div>
               <p class="pub-authors">Talafha, M., Nagy, M., Lemerle, A., &amp; Petrovay, K.</p>
               <p class="pub-title">Role of observable nonlinearities in solar cycle modulation</p>
               <p class="pub-venue">Astronomy &amp; Astrophysics, 660, A92</p>
-              <a href="https://doi.org/10.1051/0004-6361/202142572" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link"></i> DOI</a>
+              <a href="https://doi.org/10.1051/0004-6361/202142572" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link" aria-hidden="true"></i> DOI</a>
             </div>
-          </div></div>
-
-          <div class="pub-card"><div class="flex items-start gap-3">
+          </div></li>
+          <li class="pub-card"><div class="flex items-start gap-3">
             <span class="pub-year">2019</span>
             <div>
               <p class="pub-authors">Petrovay, K., &amp; Talafha, M.</p>
               <p class="pub-title">Optimization of surface flux transport models for the solar polar magnetic field</p>
               <p class="pub-venue">Astronomy &amp; Astrophysics, 632, A87</p>
-              <a href="https://doi.org/10.1051/0004-6361/201936099" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link"></i> DOI</a>
+              <a href="https://doi.org/10.1051/0004-6361/201936099" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link" aria-hidden="true"></i> DOI</a>
             </div>
-          </div></div>
-
-          <div class="pub-card"><div class="flex items-start gap-3">
+          </div></li>
+          <li class="pub-card"><div class="flex items-start gap-3">
+            <span class="pub-year">2019</span>
+            <div>
+              <p class="pub-authors">Talafha, M., &amp; Talafha, Z.</p>
+              <p class="pub-title">Symbols and astrological terms in ancient Arabic inscriptions</p>
+              <p class="pub-venue">Scientific Culture, 21–30</p>
+              <a href="https://sci-cult.com/symbols-and-astrological-terms-in-ancient-arabic-inscriptions" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link" aria-hidden="true"></i> Article</a>
+            </div>
+          </div></li>
+          <li class="pub-card"><div class="flex items-start gap-3">
             <span class="pub-year">2018</span>
             <div>
               <p class="pub-authors">Talafha, M., Al-Wardat, M., &amp; Ershaidat, N.</p>
-              <p class="pub-title">A Study of the Abundance of Low-Z Elements in the Sun During its Whole Predicted Life</p>
+              <p class="pub-title">A study of the abundance of low-Z elements in the Sun during its whole predicted life</p>
               <p class="pub-venue">Astrophysical Bulletin, 73(2), 235–240</p>
-              <a href="https://doi.org/10.1134/S1990341318020098" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link"></i> DOI</a>
+              <a href="https://doi.org/10.1134/S1990341318020098" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link" aria-hidden="true"></i> DOI</a>
             </div>
-          </div></div>
-
-        </div>
+          </div></li>
+          <!-- /cv:journal -->
+        </ul>
       </section>
 
-      <!-- Submitted manuscripts -->
+      <!-- Submitted manuscripts: generated from the CV -->
       <section class="space-y-4">
-        <h2 class="text-2xl font-semibold text-indigo-600 flex items-center gap-2">
-          <i class="fas fa-hourglass-half text-indigo-500"></i> Submitted Manuscripts
+        <h2 class="section-title">
+          <i class="fas fa-hourglass-half text-indigo-500" aria-hidden="true"></i> Submitted Manuscripts
         </h2>
         <p class="text-sm text-gray-600">These manuscripts are under peer review and are not yet published.</p>
-        <div class="space-y-3">
-
-          <div class="pub-card"><div class="flex items-start gap-3">
+        <ul class="space-y-3">
+          <!-- cv:submitted -->
+          <li class="pub-card"><div class="flex items-start gap-3">
             <span class="pub-year">2026</span>
             <div>
               <p class="pub-authors">Talafha, M. H.</p>
               <p class="pub-title">When Stronger Cycles Build Weaker Polar Fields: An Adjoint Response Theory for Surface Flux Transport</p>
               <p class="pub-venue">Submitted to Solar Physics, August 2026</p>
             </div>
-          </div></div>
-
-          <div class="pub-card"><div class="flex items-start gap-3">
+          </div></li>
+          <li class="pub-card"><div class="flex items-start gap-3">
             <span class="pub-year">2026</span>
             <div>
               <p class="pub-authors">Talafha, M. H., &amp; Athalathil, J. J.</p>
               <p class="pub-title">Data-Constrained Modelling of Solar Surface Magnetic Field Using Physics-Informed Neural Networks</p>
               <p class="pub-venue">Submitted to Astronomy &amp; Astrophysics, July 2026 (under review)</p>
             </div>
-          </div></div>
-
-        </div>
+          </div></li>
+          <!-- /cv:submitted -->
+        </ul>
       </section>
 
-      <!-- Conference proceedings -->
+      <!-- Conference proceedings: edited by hand -->
       <section class="space-y-4">
-        <h2 class="text-2xl font-semibold text-indigo-600 flex items-center gap-2">
-          <i class="fas fa-users text-indigo-500"></i> Conference Proceedings
+        <h2 class="section-title">
+          <i class="fas fa-users text-indigo-500" aria-hidden="true"></i> Conference Proceedings
         </h2>
-        <div class="space-y-3">
+        <ul class="space-y-3">
 
-          <div class="pub-card"><div class="flex items-start gap-3">
+          <li class="pub-card"><div class="flex items-start gap-3">
             <span class="pub-year">2025</span>
             <div>
               <p class="pub-authors">Alkhajeh, M. A., Talafha, M. H., &amp; Al-Wardat, M. A.</p>
               <p class="pub-title">Abundance Calculations of Neon Isotopes in the Sun During its Whole Predicted Life</p>
               <p class="pub-venue">Proceedings of the Graduate Students Research Conference (UAE GSRC 2025), American University of Sharjah, 12 April 2025, Sharjah, UAE</p>
             </div>
-          </div></div>
+          </div></li>
 
-          <div class="pub-card"><div class="flex items-start gap-3">
+          <li class="pub-card"><div class="flex items-start gap-3">
             <span class="pub-year">2025</span>
             <div>
               <p class="pub-authors">Abushattal, A. A., Azzam, A. A., Al-Wardat, M. A., Widyan, H., Mardini, M., Taani, A., &amp; Talafha, M. H.</p>
               <p class="pub-title">Advancements in Astronomy and Space Sciences in Jordan: Contributions from Experts and Astrophysical Institutions</p>
               <p class="pub-venue">Proceedings of the 14th Arabic Conference of the Arab Union for Astronomy and Space Sciences (AUASS-CONF23), 13–16 November 2023, Sharjah, UAE</p>
             </div>
-          </div></div>
+          </div></li>
 
-          <div class="pub-card"><div class="flex items-start gap-3">
+          <li class="pub-card"><div class="flex items-start gap-3">
             <span class="pub-year">2018</span>
             <div>
               <p class="pub-authors">Suleiman, N., Tóth, L. V., Al-Wardat, M., &amp; Talafha, M.</p>
               <p class="pub-title">Astronomy education in Jordan</p>
               <p class="pub-venue">Proceedings of the International Astronomical Union: XXX IAU General Assembly</p>
             </div>
-          </div></div>
+          </div></li>
 
-        </div>
+        </ul>
       </section>
 
-      <!-- Theses -->
+      <!-- Theses: generated from the CV -->
       <section class="space-y-4">
-        <h2 class="text-2xl font-semibold text-indigo-600 flex items-center gap-2">
-          <i class="fas fa-book text-indigo-500"></i> Theses
+        <h2 class="section-title">
+          <i class="fas fa-book text-indigo-500" aria-hidden="true"></i> Theses
         </h2>
-        <div class="space-y-3">
-
-          <div class="pub-card"><div class="flex items-start gap-3">
+        <ul class="space-y-3">
+          <!-- cv:theses -->
+          <li class="pub-card"><div class="flex items-start gap-3">
             <span class="pub-year">2022</span>
             <div>
-              <p class="pub-authors">Talafha, M. H.</p>
+              <p class="pub-authors">Talafha, M.</p>
               <p class="pub-title">Nonlinearities and stochastic perturbations in dynamo models</p>
               <p class="pub-venue">PhD thesis · Eötvös Loránd University · degree awarded 5 December 2022</p>
-              <a href="https://doi.org/10.15476/ELTE.2022.004" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link"></i> DOI</a>
+              <a href="https://doi.org/10.15476/ELTE.2022.004" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link" aria-hidden="true"></i> DOI</a>
             </div>
-          </div></div>
-
-          <div class="pub-card"><div class="flex items-start gap-3">
+          </div></li>
+          <li class="pub-card"><div class="flex items-start gap-3">
             <span class="pub-year">2016</span>
             <div>
-              <p class="pub-authors">Talafha, M. H.</p>
+              <p class="pub-authors">Talafha, M.</p>
               <p class="pub-title">An open source package for the study of abundance of elements in stars</p>
-              <p class="pub-venue">MSc thesis · Yarmouk University</p>
-              <a href="https://doi.org/10.13140/RG.2.2.26948.60803" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link"></i> DOI</a>
+              <p class="pub-venue">MSc thesis · Yarmouk University Library · December 2016</p>
+              <a href="https://doi.org/10.13140/RG.2.2.26948.60803" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link" aria-hidden="true"></i> DOI</a>
             </div>
-          </div></div>
-
-        </div>
+          </div></li>
+          <!-- /cv:theses -->
+        </ul>
       </section>
-
-      <!-- Other -->
-      <section class="space-y-4">
-        <h2 class="text-2xl font-semibold text-indigo-600 flex items-center gap-2">
-          <i class="fas fa-scroll text-indigo-500"></i> Other
-        </h2>
-        <div class="pub-card"><div class="flex items-start gap-3">
-          <span class="pub-year">2019</span>
-          <div>
-            <p class="pub-authors">Talafha, M., &amp; Talafha, Z.</p>
-            <p class="pub-title">Symbols and astrological terms in ancient Arabic inscriptions</p>
-            <p class="pub-venue">Scientific Culture, 21–30</p>
-            <a href="https://sci-cult.com/symbols-and-astrological-terms-in-ancient-arabic-inscriptions" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-link"></i> Article</a>
-          </div>
-        </div></div>
-      </section>
-
-      <div class="border-t pt-4 text-center">
-        <nav class="flex justify-center flex-wrap gap-x-6 gap-y-2 font-semibold text-sm">
-          <a href="index.html" class="text-gray-700 hover:text-indigo-600 hover:underline transition-colors">Home</a>
-          <a href="About.html" class="text-gray-700 hover:text-indigo-600 hover:underline transition-colors">About</a>
-          <a href="Activities.html" class="text-gray-700 hover:text-indigo-600 hover:underline transition-colors">Activities</a>
-          <a href="Supervision.html" class="text-gray-700 hover:text-indigo-600 hover:underline transition-colors">Supervision</a>
-          <a href="Grants.html" class="text-gray-700 hover:text-indigo-600 hover:underline transition-colors">Grants</a>
-          <a href="Projects.html" class="text-gray-700 hover:text-indigo-600 hover:underline transition-colors">Projects</a>
-          <a href="Publications.html" class="text-indigo-600 hover:underline">Publications</a>
-          <a href="Contact.html" class="text-gray-700 hover:text-indigo-600 hover:underline transition-colors">Contact</a>
-        </nav>
-      </div>
 
     </div>
-  </div>
+  </main>
 
+  <!-- layout:footer -->
+  <footer class="border-t border-gray-200 bg-white/90">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-600">
+      <p class="text-center md:text-left">&copy; 2026 Mohammed H. Talafha ·
+        <a href="files/Mohammed_Talafha_CV.pdf" download="Mohammed_Talafha_CV.pdf" class="font-semibold text-indigo-700 hover:underline"><i class="fas fa-file-arrow-down" aria-hidden="true"></i> Download CV (PDF)</a>
+      </p>
+      <nav aria-label="Profiles elsewhere">
+        <ul class="flex flex-wrap justify-center gap-1">
+          <li><a href="https://scholar.google.com/citations?user=68b4W24AAAAJ" target="_blank" rel="noopener" class="icon-btn" aria-label="Google Scholar" title="Google Scholar"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i></a></li>
+          <li><a href="https://orcid.org/0000-0003-4671-1759" target="_blank" rel="noopener" class="icon-btn" aria-label="ORCID" title="ORCID"><i class="fa-brands fa-orcid" aria-hidden="true"></i></a></li>
+          <li><a href="https://github.com/mtalafha90" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.linkedin.com/in/mohammed-talafha-356ba5104/" target="_blank" rel="noopener" class="icon-btn" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.youtube.com/@mohammedtalafha7495" target="_blank" rel="noopener" class="icon-btn" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.twitter.com/MohammedTalafh1" target="_blank" rel="noopener" class="icon-btn" aria-label="X (Twitter)" title="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.facebook.com/MTALAFHA90" target="_blank" rel="noopener" class="icon-btn" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <!-- /layout:footer -->
 </body>
 </html>

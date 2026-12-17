@@ -1,0 +1,61 @@
+# Keeps the generated parts of the website up to date.
+#
+# On every push to main that touches a page, the stylesheet source or the
+# tools, this workflow:
+#   1. re-applies the shared header, footer and head tags to every page
+#      (tools/sync_layout.py), and refreshes sitemap.xml and robots.txt;
+#   2. rebuilds css/site.css with Tailwind, so any new classes used in a
+#      page get styles;
+# and commits the result if anything changed.
+#
+# You can also start it by hand: Actions -> Build site -> Run workflow.
+
+name: Build site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.html"
+      - "src/**"
+      - "js/**"
+      - "tools/**"
+      - "tailwind.config.js"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/build-site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: build-site
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Tailwind
+        run: npm ci --no-audit --no-fund
+
+      - name: Apply the shared layout and build the stylesheet
+        run: npm run build
+
+      - name: Commit any changes
+        run: |
+          if git diff --quiet; then
+            echo "Everything is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*.html' css/site.css sitemap.xml robots.txt
+          git commit -m "Rebuild layout and stylesheet"
+          git push
