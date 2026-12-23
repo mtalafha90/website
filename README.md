@@ -13,6 +13,9 @@ The site is plain HTML. There is no framework, and every page works without Java
 | `css/site.css` | The built stylesheet the pages load. **Generated; do not edit.** |
 | `tailwind.config.js` | Colours and dark mode. Every colour is a variable, so dark mode works on every page automatically. |
 | `js/site.js` | Light/dark button and mobile menu. |
+| `Lab.html`, `js/sft-model.js`, `js/sft-lab.js`, `js/sft-worker.js` | **Solar Cycle Lab**: the 1-D surface flux transport model from the `SFT` lecture notebook, ported to JavaScript (same results as the notebook to rounding level), with sliders and plots. The model runs in a background worker. |
+| `js/publications.js` | Publications page: search box, "First author" filter and "BibTeX" buttons. It reads the cards on the page, so it keeps working when the lists are regenerated from the CV. |
+| `js/home.js` | Keeps the home page's "at a glance" numbers (papers, talks and posters) in step with the Publications and Activities pages. |
 | `js/projects.js` | Projects page: hand-written descriptions, plus automatic listing of other public repositories. |
 | `tools/sync_layout.py` | Writes the shared menu, footer and link-preview tags into every page. |
 | `tools/update_publications.py` | Rebuilds the publication lists from the LaTeX CV. |
@@ -38,6 +41,8 @@ The site is plain HTML. There is no framework, and every page works without Java
 ```bash
 python3 tools/update_publications.py ../CV/content/publications_full.tex
 ```
+
+**Solar Cycle Lab.** The physics is in `js/sft-model.js` and follows the `SFT` notebook line by line; change the model there. The presets, slider ranges and "Things to try" text are in `js/sft-lab.js` and `Lab.html`. If you change the model, re-check the "Things to try" statements, because they describe what the model does.
 
 **Research page figures.** `Research.html` has a `FIGURE` comment in each section, and a short example at the top of the file showing how to add an image.
 

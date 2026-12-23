@@ -30,6 +30,7 @@
   <meta name="twitter:description" content="Journal articles, submitted manuscripts, conference contributions and theses by Dr Mohammed H. Talafha.">
   <meta name="twitter:image" content="https://mtalafha90.github.io/website/images/share.jpg">
   <!-- /layout:head -->
+  <script src="js/publications.js" defer></script>
 </head>
 <body>
   <!-- layout:header -->
@@ -38,11 +39,12 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-2 font-bold text-gray-900 hover:text-indigo-700 min-w-0">
         <span class="w-9 h-9 rounded-lg bg-indigo-700 text-white flex items-center justify-center text-sm tracking-tight flex-shrink-0" aria-hidden="true">MT</span>
-        <span class="truncate">Mohammed H. Talafha</span>
+        <span class="truncate lg:hidden xl:inline">Mohammed H. Talafha</span>
       </a>
       <nav aria-label="Main menu" class="hidden lg:flex items-center gap-1">
         <a href="About.html" class="nav-link">About</a>
         <a href="Research.html" class="nav-link">Research</a>
+        <a href="Lab.html" class="nav-link">Lab</a>
         <a href="Publications.html" class="nav-link" aria-current="page">Publications</a>
         <a href="Projects.html" class="nav-link">Projects</a>
         <a href="Supervision.html" class="nav-link">Teaching</a>
@@ -59,6 +61,7 @@
           <nav aria-label="Main menu (mobile)" class="absolute right-0 mt-2 w-56 bg-white border border-gray-200 rounded-xl shadow-xl p-2 flex flex-col">
             <a href="About.html" class="nav-link block">About</a>
             <a href="Research.html" class="nav-link block">Research</a>
+            <a href="Lab.html" class="nav-link block">Lab</a>
             <a href="Publications.html" class="nav-link block" aria-current="page">Publications</a>
             <a href="Projects.html" class="nav-link block">Projects</a>
             <a href="Supervision.html" class="nav-link block">Teaching</a>
@@ -82,14 +85,26 @@
           <a href="https://scholar.google.com/citations?user=68b4W24AAAAJ" target="_blank" rel="noopener" class="pub-link"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i> Google Scholar</a>
           <a href="https://orcid.org/0000-0003-4671-1759" target="_blank" rel="noopener" class="pub-link"><i class="fa-brands fa-orcid" aria-hidden="true"></i> ORCID</a>
         </div>
+        <div class="pub-tools" hidden>
+          <div class="relative flex-1 min-w-[14rem]">
+            <label for="pubSearch" class="sr-only">Search publications</label>
+            <i class="fas fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" aria-hidden="true"></i>
+            <input id="pubSearch" type="search" placeholder="Search by title, author, journal or year" class="pub-search">
+          </div>
+          <div class="flex gap-2" role="group" aria-label="Show">
+            <button type="button" class="lab-chip" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="lab-chip" data-filter="first" aria-pressed="false">First author</button>
+          </div>
+        </div>
+        <p id="pubCount" class="text-sm text-gray-600" role="status" aria-live="polite"></p>
       </div>
 
       <!-- Journal articles: generated from the CV by tools/update_publications.py, do not edit by hand -->
-      <section class="space-y-4">
+      <section class="space-y-4" data-bib="article">
         <h2 class="section-title">
           <i class="fas fa-file-alt text-indigo-500" aria-hidden="true"></i> Journal Articles
         </h2>
-        <ul class="space-y-3">
+        <ul id="pubs-journal" class="space-y-3">
           <!-- cv:journal -->
           <li class="pub-card"><div class="flex items-start gap-3">
             <span class="pub-year">2026</span>
@@ -202,7 +217,7 @@
       </section>
 
       <!-- Submitted manuscripts: generated from the CV -->
-      <section class="space-y-4">
+      <section class="space-y-4" data-bib="unpublished">
         <h2 class="section-title">
           <i class="fas fa-hourglass-half text-indigo-500" aria-hidden="true"></i> Submitted Manuscripts
         </h2>
@@ -230,7 +245,7 @@
       </section>
 
       <!-- Conference proceedings: edited by hand -->
-      <section class="space-y-4">
+      <section class="space-y-4" data-bib="inproceedings">
         <h2 class="section-title">
           <i class="fas fa-users text-indigo-500" aria-hidden="true"></i> Conference Proceedings
         </h2>
@@ -267,7 +282,7 @@
       </section>
 
       <!-- Theses: generated from the CV -->
-      <section class="space-y-4">
+      <section class="space-y-4" data-bib="thesis">
         <h2 class="section-title">
           <i class="fas fa-book text-indigo-500" aria-hidden="true"></i> Theses
         </h2>

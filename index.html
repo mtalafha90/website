@@ -30,6 +30,7 @@
   <meta name="twitter:description" content="Personal website of Dr Mohammed H. Talafha, computational astrophysicist working on MHD, dynamo theory, the solar cycle and Physics-Informed Neural Networks.">
   <meta name="twitter:image" content="https://mtalafha90.github.io/website/images/share.jpg">
   <!-- /layout:head -->
+  <script src="js/home.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,11 +63,12 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-2 font-bold text-gray-900 hover:text-indigo-700 min-w-0">
         <span class="w-9 h-9 rounded-lg bg-indigo-700 text-white flex items-center justify-center text-sm tracking-tight flex-shrink-0" aria-hidden="true">MT</span>
-        <span class="truncate">Mohammed H. Talafha</span>
+        <span class="truncate lg:hidden xl:inline">Mohammed H. Talafha</span>
       </a>
       <nav aria-label="Main menu" class="hidden lg:flex items-center gap-1">
         <a href="About.html" class="nav-link">About</a>
         <a href="Research.html" class="nav-link">Research</a>
+        <a href="Lab.html" class="nav-link">Lab</a>
         <a href="Publications.html" class="nav-link">Publications</a>
         <a href="Projects.html" class="nav-link">Projects</a>
         <a href="Supervision.html" class="nav-link">Teaching</a>
@@ -83,6 +85,7 @@
           <nav aria-label="Main menu (mobile)" class="absolute right-0 mt-2 w-56 bg-white border border-gray-200 rounded-xl shadow-xl p-2 flex flex-col">
             <a href="About.html" class="nav-link block">About</a>
             <a href="Research.html" class="nav-link block">Research</a>
+            <a href="Lab.html" class="nav-link block">Lab</a>
             <a href="Publications.html" class="nav-link block">Publications</a>
             <a href="Projects.html" class="nav-link block">Projects</a>
             <a href="Supervision.html" class="nav-link block">Teaching</a>
@@ -112,13 +115,29 @@
         <li class="tag">Scientific Machine Learning</li>
       </ul>
 
+      <ul class="grid grid-cols-3 gap-2 mb-6" aria-label="At a glance">
+        <li><a href="Publications.html" class="stat"><span class="stat-num" data-count="papers">12</span><span class="stat-label">peer-reviewed papers</span></a></li>
+        <li><a href="Activities.html" class="stat"><span class="stat-num" data-count="talks">22</span><span class="stat-label">conference talks &amp; posters</span></a></li>
+        <li><a href="Supervision.html" class="stat"><span class="stat-num">3</span><span class="stat-label">MSc theses supervised</span></a></li>
+      </ul>
+
       <div class="flex flex-wrap justify-center gap-3">
         <a href="files/Mohammed_Talafha_CV.pdf" download="Mohammed_Talafha_CV.pdf" class="inline-flex items-center gap-2 bg-indigo-700 text-white font-semibold px-5 py-2.5 rounded-xl shadow hover:bg-indigo-800 transition"><i class="fas fa-file-arrow-down" aria-hidden="true"></i> Download CV <span class="text-xs font-normal opacity-80">PDF</span></a>
         <a href="Research.html" class="inline-flex items-center gap-2 border border-indigo-200 text-indigo-700 font-semibold px-5 py-2.5 rounded-xl hover:bg-indigo-50 transition"><i class="fas fa-sun" aria-hidden="true"></i> My research</a>
       </div>
     </div>
 
-    <section aria-labelledby="news-title" class="bg-white bg-opacity-95 shadow-2xl rounded-2xl p-6 sm:p-8 max-w-md w-full">
+    <div class="flex flex-col gap-6 max-w-md w-full">
+    <a href="Lab.html" class="lab-teaser group">
+      <img src="images/research/sft-butterfly.webp" alt="" width="859" height="604" class="lab-teaser-img" loading="lazy">
+      <span class="block p-5 sm:p-6">
+        <span class="lab-teaser-kicker"><i class="fas fa-flask" aria-hidden="true"></i> New · Try it yourself</span>
+        <span class="lab-teaser-title">Solar Cycle Lab</span>
+        <span class="lab-teaser-text">Run my model of the Sun's magnetic field in your browser. Change the flows and feedbacks and watch the solar cycle respond.</span>
+        <span class="lab-teaser-cta">Open the lab <i class="fas fa-arrow-right transition group-hover:translate-x-1" aria-hidden="true"></i></span>
+      </span>
+    </a>
+    <section aria-labelledby="news-title" class="bg-white bg-opacity-95 shadow-2xl rounded-2xl p-6 sm:p-8 w-full">
       <h2 id="news-title" class="text-xl font-semibold text-indigo-700 flex items-center gap-2 mb-4"><i class="fas fa-bullhorn" aria-hidden="true"></i> News</h2>
       <ul class="space-y-4 text-sm">
         <li class="flex gap-3">
@@ -139,6 +158,7 @@
         </li>
       </ul>
     </section>
+    </div>
   </main>
 
   <!-- layout:footer -->

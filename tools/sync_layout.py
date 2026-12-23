@@ -42,6 +42,7 @@ SHARE_IMAGE = "images/share.jpg"  # 1200 x 630 link-preview picture
 NAV = [
     ("About.html", "About"),
     ("Research.html", "Research"),
+    ("Lab.html", "Lab"),
     ("Publications.html", "Publications"),
     ("Projects.html", "Projects"),
     ("Supervision.html", "Teaching"),
@@ -149,7 +150,7 @@ def header_block(page: str) -> str:
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="{home}" class="flex items-center gap-2 font-bold text-gray-900 hover:text-indigo-700 min-w-0">
         <span class="w-9 h-9 rounded-lg bg-indigo-700 text-white flex items-center justify-center text-sm tracking-tight flex-shrink-0" aria-hidden="true">MT</span>
-        <span class="truncate">Mohammed H. Talafha</span>
+        <span class="truncate lg:hidden xl:inline">Mohammed H. Talafha</span>
       </a>
       <nav aria-label="Main menu" class="hidden lg:flex items-center gap-1">
 {indent(desktop, 8)}

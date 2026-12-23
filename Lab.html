@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solar Cycle Lab | Dr. Mohammed H. Talafha</title>
+  <meta name="description" content="Run a model of the Sun's surface magnetic field in your browser. Change the flows and feedbacks and watch the solar cycle and the polar field respond." />
+  <!-- layout:head -->
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="theme-color" content="#4338ca">
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <script src="js/site.js" defer></script>
+  <link rel="canonical" href="https://mtalafha90.github.io/website/Lab.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dr Mohammed H. Talafha">
+  <meta property="og:title" content="Solar Cycle Lab | Dr. Mohammed H. Talafha">
+  <meta property="og:description" content="Run a model of the Sun&#x27;s surface magnetic field in your browser. Change the flows and feedbacks and watch the solar cycle and the polar field respond.">
+  <meta property="og:url" content="https://mtalafha90.github.io/website/Lab.html">
+  <meta property="og:image" content="https://mtalafha90.github.io/website/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dr Mohammed H. Talafha, computational astrophysicist">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@MohammedTalafh1">
+  <meta name="twitter:title" content="Solar Cycle Lab | Dr. Mohammed H. Talafha">
+  <meta name="twitter:description" content="Run a model of the Sun&#x27;s surface magnetic field in your browser. Change the flows and feedbacks and watch the solar cycle and the polar field respond.">
+  <meta name="twitter:image" content="https://mtalafha90.github.io/website/images/share.jpg">
+  <!-- /layout:head -->
+  <script src="js/sft-model.js" defer></script>
+  <script src="js/sft-lab.js" defer></script>
+</head>
+<body>
+  <!-- layout:header -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-gray-900 hover:text-indigo-700 min-w-0">
+        <span class="w-9 h-9 rounded-lg bg-indigo-700 text-white flex items-center justify-center text-sm tracking-tight flex-shrink-0" aria-hidden="true">MT</span>
+        <span class="truncate lg:hidden xl:inline">Mohammed H. Talafha</span>
+      </a>
+      <nav aria-label="Main menu" class="hidden lg:flex items-center gap-1">
+        <a href="About.html" class="nav-link">About</a>
+        <a href="Research.html" class="nav-link">Research</a>
+        <a href="Lab.html" class="nav-link" aria-current="page">Lab</a>
+        <a href="Publications.html" class="nav-link">Publications</a>
+        <a href="Projects.html" class="nav-link">Projects</a>
+        <a href="Supervision.html" class="nav-link">Teaching</a>
+        <a href="Activities.html" class="nav-link">Activities</a>
+        <a href="Grants.html" class="nav-link">Grants</a>
+        <a href="Contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="flex items-center gap-1 flex-shrink-0">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to dark theme" title="Switch colour theme">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </button>
+        <details class="mobile-menu lg:hidden relative">
+          <summary class="icon-btn cursor-pointer"><i class="fas fa-bars" aria-hidden="true"></i><span class="sr-only">Menu</span></summary>
+          <nav aria-label="Main menu (mobile)" class="absolute right-0 mt-2 w-56 bg-white border border-gray-200 rounded-xl shadow-xl p-2 flex flex-col">
+            <a href="About.html" class="nav-link block">About</a>
+            <a href="Research.html" class="nav-link block">Research</a>
+            <a href="Lab.html" class="nav-link block" aria-current="page">Lab</a>
+            <a href="Publications.html" class="nav-link block">Publications</a>
+            <a href="Projects.html" class="nav-link block">Projects</a>
+            <a href="Supervision.html" class="nav-link block">Teaching</a>
+            <a href="Activities.html" class="nav-link block">Activities</a>
+            <a href="Grants.html" class="nav-link block">Grants</a>
+            <a href="Contact.html" class="nav-link block">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <!-- /layout:header -->
+
+  <main id="main" class="page-main">
+    <div class="page-card max-w-6xl">
+
+      <div class="text-center space-y-2">
+        <p class="text-sm font-semibold uppercase tracking-wide text-indigo-700"><i class="fas fa-flask" aria-hidden="true"></i> Try it yourself</p>
+        <h1 class="page-title">Solar Cycle Lab</h1>
+        <p class="text-gray-600 max-w-3xl mx-auto">
+          This is a simple model of the Sun's surface magnetic field, running in your browser.
+          New magnetic flux appears in sunspot belts; surface flows and turbulence carry it towards the poles.
+          Move the sliders, press <strong>Run</strong>, and see how each process shapes the solar cycle.
+        </p>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-3">
+
+        <form id="labForm" class="lab-panel space-y-5 lg:col-span-1" aria-describedby="labStatus">
+          <fieldset class="space-y-2">
+            <legend class="lab-legend">Start from</legend>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" class="lab-chip" data-preset="simple">Simple Sun</button>
+              <button type="button" class="lab-chip" data-preset="feedbacks">With feedbacks</button>
+              <button type="button" class="lab-chip" data-preset="noflow">No poleward flow</button>
+              <button type="button" class="lab-chip" data-preset="nodecay">No decay</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="space-y-4">
+            <legend class="lab-legend">Transport on the surface</legend>
+            <div class="lab-control">
+              <label for="in-flow">Poleward flow speed</label><output id="out-flow" for="in-flow"></output>
+              <input id="in-flow" type="range" min="0" max="20" step="1" value="11">
+              <p class="lab-hint">Carries flux from the sunspot belts towards the poles.</p>
+            </div>
+            <div class="lab-control">
+              <label for="in-eta">Turbulent spreading</label><output id="out-eta" for="in-eta"></output>
+              <input id="in-eta" type="range" min="100" max="600" step="25" value="250">
+              <p class="lab-hint">Small surface motions mix and spread the field, like diffusion.</p>
+            </div>
+            <div class="lab-control">
+              <label for="in-tauYears">Field decay time</label><output id="out-tauYears" for="in-tauYears"></output>
+              <input id="in-tauYears" type="range" min="2" max="32" step="1" value="8">
+              <p class="lab-hint">How long old field survives. Slide to the far right to switch decay off.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="space-y-4">
+            <legend class="lab-legend">The cycles</legend>
+            <div class="lab-control">
+              <label for="in-cycles">Length of run</label><output id="out-cycles" for="in-cycles"></output>
+              <input id="in-cycles" type="range" min="2" max="10" step="1" value="6">
+            </div>
+            <div class="lab-control">
+              <label for="in-scatterDex">Cycle-to-cycle variation</label><output id="out-scatterDex" for="in-scatterDex"></output>
+              <input id="in-scatterDex" type="range" min="0" max="0.3" step="0.01" value="0.13">
+              <p class="lab-hint">Real cycles differ in strength. This sets how much, at random.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="space-y-4">
+            <legend class="lab-legend">Feedbacks <span class="font-normal normal-case text-gray-600">(my research)</span></legend>
+            <div class="lab-control">
+              <label for="in-tiltQuenching">Tilt quenching</label><output id="out-tiltQuenching" for="in-tiltQuenching"></output>
+              <input id="in-tiltQuenching" type="range" min="0" max="1" step="0.05" value="0">
+              <p class="lab-hint">Strong cycles make sunspot pairs less tilted, so less flux reaches the poles.</p>
+            </div>
+            <div class="lab-control">
+              <label for="in-latitudeQuenching">Latitude quenching</label><output id="out-latitudeQuenching" for="in-latitudeQuenching"></output>
+              <input id="in-latitudeQuenching" type="range" min="0" max="4" step="0.1" value="0">
+              <p class="lab-hint">Strong cycles place sunspots at higher latitudes, so less of their flux crosses the equator and less builds up at the poles.</p>
+            </div>
+            <div class="lab-control">
+              <label for="in-inflow">Inflows into the belts</label><output id="out-inflow" for="in-inflow"></output>
+              <input id="in-inflow" type="range" min="0" max="10" step="0.5" value="0">
+              <p class="lab-hint">Gentle flows towards the sunspot belts that hold flux back.</p>
+            </div>
+          </fieldset>
+
+          <div class="flex flex-wrap gap-2">
+            <button id="labRun" type="submit" class="inline-flex items-center gap-2 bg-indigo-700 text-white font-semibold px-5 py-2.5 rounded-xl shadow hover:bg-indigo-800 transition disabled:opacity-60"><i class="fas fa-play" aria-hidden="true"></i> Run</button>
+            <button id="labReseed" type="button" class="inline-flex items-center gap-2 border border-indigo-200 text-indigo-700 font-semibold px-4 py-2.5 rounded-xl hover:bg-indigo-50 transition"><i class="fas fa-dice" aria-hidden="true"></i> New random cycles</button>
+          </div>
+          <p id="labStatus" class="text-sm text-gray-600" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="lg:col-span-2 space-y-5">
+          <figure class="lab-plot">
+            <figcaption class="lab-plot-title">1. Where new magnetic flux appears <span>(sunspot belts)</span></figcaption>
+            <canvas id="cvSource" class="w-full h-36" role="img" aria-label="Map of where new magnetic flux appears."></canvas>
+          </figure>
+          <figure class="lab-plot">
+            <figcaption class="lab-plot-title">2. The Sun's surface magnetic field <span>(red: pointing out of the Sun; blue: pointing in)</span></figcaption>
+            <canvas id="cvField" class="w-full h-56" role="img" aria-label="Map of the surface magnetic field."></canvas>
+          </figure>
+          <figure class="lab-plot">
+            <figcaption class="lab-plot-title">3. Polar field <span>(the Sun's overall north–south magnetic field; dots mark the end of each cycle)</span></figcaption>
+            <canvas id="cvDipole" class="w-full h-44" role="img" aria-label="Line chart of the polar field."></canvas>
+          </figure>
+
+          <div class="overflow-x-auto">
+            <table class="text-sm text-left text-gray-700 w-full">
+              <caption class="text-left font-semibold text-gray-900 mb-2">Polar field at the end of each cycle</caption>
+              <thead class="text-gray-600 border-b border-gray-200">
+                <tr><th scope="col" class="py-1 pr-4 font-semibold">Cycle</th><th scope="col" class="py-1 pr-4 font-semibold">Strength</th><th scope="col" class="py-1 pr-4 font-semibold">Polar field</th><th scope="col" class="py-1 font-semibold">Size</th></tr>
+              </thead>
+              <tbody id="labTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <section aria-labelledby="try-title" class="grid gap-6 md:grid-cols-2">
+        <div class="item space-y-3">
+          <h2 id="try-title" class="section-title text-xl"><i class="fas fa-lightbulb text-indigo-500" aria-hidden="true"></i> Things to try</h2>
+          <ol class="list-decimal pl-5 space-y-2 text-gray-700 text-sm leading-relaxed">
+            <li><strong>Watch the pattern.</strong> In map 1, each cycle's flux starts at mid-latitudes and moves towards the equator: the famous “butterfly diagram”. In map 2, the flows carry the trailing flux to the poles, and the polar field flips sign every cycle.</li>
+            <li><strong>Press “With feedbacks”.</strong> Compare the table with “Simple Sun”. Without feedbacks, the polar field closely follows the strength of the cycle that made it. With feedbacks, strong and weak cycles leave much more similar polar fields: the feedbacks even the cycles out. How strongly this happens in the real Sun is one of the questions my research studies.</li>
+            <li><strong>Press “No poleward flow”.</strong> Only turbulent spreading now moves flux towards the poles, and the polar fields end up about a quarter weaker.</li>
+            <li><strong>Press “No decay”.</strong> The Sun now “remembers” earlier cycles, and the polar field swings between large and small values from one cycle to the next.</li>
+            <li><strong>Set the decay time to 2 years.</strong> The field fades before it can build up, and the polar fields become about five times weaker.</li>
+          </ol>
+        </div>
+        <div class="item space-y-3">
+          <h2 class="section-title text-xl"><i class="fas fa-circle-info text-indigo-500" aria-hidden="true"></i> About this model</h2>
+          <p class="text-sm text-gray-700 leading-relaxed">
+            It is a one-dimensional <strong>surface flux transport</strong> model: it follows the magnetic field averaged around the Sun at each latitude.
+            The code is a JavaScript version of the teaching notebook in my <a class="text-indigo-700 underline hover:no-underline" href="https://github.com/mtalafha90/SFT" target="_blank" rel="noopener">SFT repository</a>, and gives the same results.
+          </p>
+          <p class="text-sm text-gray-700 leading-relaxed">
+            The sunspot source is synthetic, so this is a teaching tool: it shows how the processes work, but it does not reconstruct real cycles or forecast the next one.
+          </p>
+          <p class="text-sm text-gray-700"><a href="Research.html#solar-cycle" class="font-semibold text-indigo-700 hover:underline">Read more about this research <span aria-hidden="true">→</span></a></p>
+        </div>
+      </section>
+
+      <noscript><p class="text-gray-700">This lab needs JavaScript to run.</p></noscript>
+    </div>
+  </main>
+
+  <!-- layout:footer -->
+  <footer class="border-t border-gray-200 bg-white/90">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-600">
+      <p class="text-center md:text-left">&copy; 2026 Mohammed H. Talafha ·
+        <a href="files/Mohammed_Talafha_CV.pdf" download="Mohammed_Talafha_CV.pdf" class="font-semibold text-indigo-700 hover:underline"><i class="fas fa-file-arrow-down" aria-hidden="true"></i> Download CV (PDF)</a>
+      </p>
+      <nav aria-label="Profiles elsewhere">
+        <ul class="flex flex-wrap justify-center gap-1">
+          <li><a href="https://scholar.google.com/citations?user=68b4W24AAAAJ" target="_blank" rel="noopener" class="icon-btn" aria-label="Google Scholar" title="Google Scholar"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i></a></li>
+          <li><a href="https://orcid.org/0000-0003-4671-1759" target="_blank" rel="noopener" class="icon-btn" aria-label="ORCID" title="ORCID"><i class="fa-brands fa-orcid" aria-hidden="true"></i></a></li>
+          <li><a href="https://github.com/mtalafha90" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.linkedin.com/in/mohammed-talafha-356ba5104/" target="_blank" rel="noopener" class="icon-btn" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.youtube.com/@mohammedtalafha7495" target="_blank" rel="noopener" class="icon-btn" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.twitter.com/MohammedTalafh1" target="_blank" rel="noopener" class="icon-btn" aria-label="X (Twitter)" title="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.facebook.com/MTALAFHA90" target="_blank" rel="noopener" class="icon-btn" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <!-- /layout:footer -->
+</body>
+</html>
