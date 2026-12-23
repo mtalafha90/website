@@ -52,16 +52,18 @@
   var runBtn = document.getElementById('labRun');
   var worker = null;
   try { worker = new Worker('js/sft-worker.js'); } catch (e) { worker = null; }
-  var result = null;
+  var result = null, settingsText = [];
 
   function run() {
     var p = params();
+    var text = fields.map(function (f) { return form.querySelector('label[for=in-' + f + ']').textContent + ' ' + output[f].textContent; });
     runBtn.disabled = true;
     status.textContent = 'Running the model…';
     var done = function (msg) {
       runBtn.disabled = false;
       if (!msg.ok) { status.textContent = 'The model could not run with these settings: ' + msg.error; return; }
       result = msg.result;
+      settingsText = text;
       status.textContent = 'Done: ' + p.cycles + ' cycles (' + Math.round(result.years[result.years.length - 1]) + ' years) simulated.';
       describe();
       animate();
@@ -281,6 +283,25 @@
     var mq = window.matchMedia('(prefers-color-scheme: dark)');
     if (mq.addEventListener) mq.addEventListener('change', function () { images = {}; drawAll(1); });
   }
+
+  // Settings from a shared link (?flow=12&eta=300&...&seed=7).
+  window.LabTools.readInputs(input);
+  var askedSeed = parseInt(new URLSearchParams(location.search).get('seed'), 10);
+  if (askedSeed > 0 && askedSeed < 2147483647) seed = askedSeed;
+  window.LabTools.share({
+    file: 'solar-cycle-lab.png',
+    params: function () {
+      var p = { seed: seed };
+      fields.forEach(function (f) { p[f] = input[f].value; });
+      return p;
+    },
+    picture: function () {
+      return {
+        title: 'Solar Cycle Lab', notes: [settingsText.slice(0, 4).join(' · '), settingsText.slice(4).join(' · ')],
+        plots: [{ title: 'Where new magnetic flux appears', canvas: cvSource }, { title: 'Surface magnetic field', canvas: cvField }, { title: 'Polar field', canvas: cvDipole }]
+      };
+    }
+  });
 
   showValues();
   run();

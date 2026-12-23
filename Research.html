@@ -7,15 +7,18 @@
   <meta name="description" content="A plain-language guide to the research of Dr Mohammed H. Talafha: the Sun's magnetic cycle, physics-informed machine learning, nuclear astrophysics, lunar crescent visibility and binary stars." />
   <!-- layout:head -->
   <link rel="stylesheet" href="css/site.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/icons.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <meta name="theme-color" content="#4338ca">
-  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed')</script>
   <script src="js/site.js" defer></script>
   <link rel="canonical" href="https://mtalafha90.github.io/website/Research.html">
+  <link rel="alternate" hreflang="en" href="https://mtalafha90.github.io/website/Research.html">
+  <link rel="alternate" hreflang="ar" href="https://mtalafha90.github.io/website/ar/Research.html">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Dr Mohammed H. Talafha">
   <meta property="og:title" content="Research | Dr. Mohammed H. Talafha">
   <meta property="og:description" content="A plain-language guide to the research of Dr Mohammed H. Talafha: the Sun&#x27;s magnetic cycle, physics-informed machine learning, nuclear astrophysics, lunar crescent visibility and binary stars.">
@@ -35,7 +38,7 @@
   <!-- layout:header -->
   <a href="#main" class="skip-link">Skip to main content</a>
   <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-gray-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-2 font-bold text-gray-900 hover:text-indigo-700 min-w-0">
         <span class="w-9 h-9 rounded-lg bg-indigo-700 text-white flex items-center justify-center text-sm tracking-tight flex-shrink-0" aria-hidden="true">MT</span>
         <span class="truncate lg:hidden xl:inline">Mohammed H. Talafha</span>
@@ -43,28 +46,31 @@
       <nav aria-label="Main menu" class="hidden lg:flex items-center gap-1">
         <a href="About.html" class="nav-link">About</a>
         <a href="Research.html" class="nav-link" aria-current="page">Research</a>
-        <a href="Lab.html" class="nav-link">Lab</a>
+        <a href="Labs.html" class="nav-link">Labs</a>
         <a href="Publications.html" class="nav-link">Publications</a>
         <a href="Projects.html" class="nav-link">Projects</a>
         <a href="Supervision.html" class="nav-link">Teaching</a>
         <a href="Activities.html" class="nav-link">Activities</a>
+        <a href="Notes.html" class="nav-link">Notes</a>
         <a href="Grants.html" class="nav-link">Grants</a>
         <a href="Contact.html" class="nav-link">Contact</a>
       </nav>
       <div class="flex items-center gap-1 flex-shrink-0">
+        <a href="ar/Research.html" class="icon-btn text-sm font-semibold" lang="ar" hreflang="ar" aria-label="النسخة العربية" title="العربية">ع</a>
         <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to dark theme" title="Switch colour theme">
           <i class="fas fa-moon" aria-hidden="true"></i>
         </button>
         <details class="mobile-menu lg:hidden relative">
           <summary class="icon-btn cursor-pointer"><i class="fas fa-bars" aria-hidden="true"></i><span class="sr-only">Menu</span></summary>
-          <nav aria-label="Main menu (mobile)" class="absolute right-0 mt-2 w-56 bg-white border border-gray-200 rounded-xl shadow-xl p-2 flex flex-col">
+          <nav aria-label="Main menu (mobile)" class="absolute end-0 mt-2 w-56 bg-white border border-gray-200 rounded-xl shadow-xl p-2 flex flex-col">
             <a href="About.html" class="nav-link block">About</a>
             <a href="Research.html" class="nav-link block" aria-current="page">Research</a>
-            <a href="Lab.html" class="nav-link block">Lab</a>
+            <a href="Labs.html" class="nav-link block">Labs</a>
             <a href="Publications.html" class="nav-link block">Publications</a>
             <a href="Projects.html" class="nav-link block">Projects</a>
             <a href="Supervision.html" class="nav-link block">Teaching</a>
             <a href="Activities.html" class="nav-link block">Activities</a>
+            <a href="Notes.html" class="nav-link block">Notes</a>
             <a href="Grants.html" class="nav-link block">Grants</a>
             <a href="Contact.html" class="nav-link block">Contact</a>
           </nav>
@@ -115,7 +121,7 @@
           towards the poles. The field that builds up at the poles at the end of one cycle is the best guide we have to the
           strength of the next. I use <strong>surface flux transport</strong> models to follow this process, and I study the
           <strong>feedbacks</strong> that stop cycles from growing without limit: for example, strong cycles produce sunspot
-          pairs that are less tilted, or that appear at lower latitudes, and both effects weaken the polar field.
+          pairs that are less tilted, or that appear at higher latitudes, and both effects weaken the polar field.
         </p>
         <figure class="research-figure">
           <a href="images/research/sft-butterfly.webp" target="_blank" rel="noopener" aria-label="Open the full-size figure">
@@ -190,9 +196,18 @@
           I also lead the development of <strong>NucNetPy</strong>, a free Python package that makes this kind of calculation
           easy to run and reproduce.
         </p>
-        <!-- FIGURE: e.g. abundance of selected isotopes against the Sun's age. -->
+        <p class="text-gray-700 leading-relaxed">
+          I also study <strong>novae</strong>: explosions on the surface of a white dwarf star that burn hydrogen in minutes
+          and turn common carbon, nitrogen and oxygen into rarer forms of these elements.
+        </p>
+        <figure class="research-figure">
+          <a href="images/research/nova-cno-isotopes.webp" target="_blank" rel="noopener" aria-label="Open the full-size figure">
+            <img src="images/research/nova-cno-isotopes.webp" alt="Line chart, both axes logarithmic, of the amounts of six forms of carbon, nitrogen and oxygen during a nova-like burst. They change slowly at first; at about 100 seconds oxygen-16 and carbon-12 drop sharply while nitrogen-15 and oxygen-15 rise steeply." width="796" height="571" loading="lazy">
+          </a>
+          <figcaption>How the forms of carbon, nitrogen and oxygen change during a nova-like burst, calculated with NucNetPy. At the hottest moment, about 100 seconds in, the common forms are quickly turned into others. The temperature history is a simplified one, made for testing. <span class="whitespace-nowrap">Source: <a class="doc-link" href="https://github.com/mtalafha90/Nova_CNO" target="_blank" rel="noopener">Nova_CNO</a>.</span></figcaption>
+        </figure>
         <p class="text-sm text-gray-600"><span class="font-semibold text-gray-800">Key papers:</span>
-          Talafha, Al-Wardat &amp; Ershaidat (2018, <em>Astrophysical Bulletin</em>); Alkhajeh et al. (2026, <em>Jordan Journal of Physics</em>).
+          Talafha, Al-Wardat &amp; Ershaidat (2018, <em>Astrophysical Bulletin</em>); Alkhajeh et al. (2026, <em>Jordan Journal of Physics</em>); Alnaqbi, Talafha &amp; Al-Wardat (submitted, <a class="doc-link" href="https://arxiv.org/abs/2612.33949" target="_blank" rel="noopener">arXiv:2612.33949</a>).
         </p>
         <p class="text-sm text-gray-600"><span class="font-semibold text-gray-800">Code:</span>
           <a class="doc-link" href="https://github.com/mtalafha90/NucNetPy" target="_blank" rel="noopener">NucNetPy</a>
@@ -212,6 +227,7 @@
           </a>
           <figcaption>Where the new crescent could be seen at sunset on 17 May 2026, according to the Sharjah criterion. Dark blue: easy to see with the naked eye; lightest blue: not detectable. Sharjah (star) falls in the naked-eye band. <span class="whitespace-nowrap">Source: <a class="doc-link" href="https://github.com/mtalafha90/Sharjah_Criterion" target="_blank" rel="noopener">Sharjah_Criterion</a>.</span></figcaption>
         </figure>
+        <p><a href="Crescent.html" class="inline-flex items-center gap-2 bg-indigo-700 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow hover:bg-indigo-800 transition"><i class="fas fa-moon" aria-hidden="true"></i> Check the next new Moon for your city</a></p>
         <p class="text-sm text-gray-600"><span class="font-semibold text-gray-800">Key paper:</span>
           Talafha, Al-Wardat &amp; Al-Naimiy (<em>Astronomy and Computing</em>, accepted December 2026).
         </p>
@@ -233,6 +249,7 @@
           </a>
           <figcaption>Radial velocities of the two stars in the binary system GL 765.2 (blue and red) through one orbit, with the orbit fitted by PySVOrbit. As one star moves towards us, the other moves away. <span class="whitespace-nowrap">Source: <a class="doc-link" href="https://github.com/mtalafha90/PySVOrbit" target="_blank" rel="noopener">PySVOrbit</a>.</span></figcaption>
         </figure>
+        <p><a href="Orbits.html" class="inline-flex items-center gap-2 bg-indigo-700 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow hover:bg-indigo-800 transition"><i class="fas fa-circle-nodes" aria-hidden="true"></i> Watch this pair orbit</a></p>
         <p class="text-sm text-gray-600"><span class="font-semibold text-gray-800">Key paper:</span>
           Al-Wardat, Talafha &amp; Alshamsi (<em>Astronomy and Computing</em>, accepted December 2026).
         </p>
@@ -244,7 +261,7 @@
   <!-- layout:footer -->
   <footer class="border-t border-gray-200 bg-white/90">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-600">
-      <p class="text-center md:text-left">&copy; 2026 Mohammed H. Talafha ·
+      <p class="text-center md:text-start">&copy; 2026 Mohammed H. Talafha ·
         <a href="files/Mohammed_Talafha_CV.pdf" download="Mohammed_Talafha_CV.pdf" class="font-semibold text-indigo-700 hover:underline"><i class="fas fa-file-arrow-down" aria-hidden="true"></i> Download CV (PDF)</a>
       </p>
       <nav aria-label="Profiles elsewhere">

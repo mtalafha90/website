@@ -48,7 +48,7 @@ for (const p of PALETTES) {
 }
 
 module.exports = {
-  content: ['./*.html', './tools/layout/*.html', './js/*.js'],
+  content: ['./*.html', './ar/*.html', './notes/*.html', './js/*.js'],
   theme: { colors },
   plugins: [
     plugin(({ addBase }) => {

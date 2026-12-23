@@ -7,15 +7,16 @@
   <meta name="description" content="Run a model of the Sun's surface magnetic field in your browser. Change the flows and feedbacks and watch the solar cycle and the polar field respond." />
   <!-- layout:head -->
   <link rel="stylesheet" href="css/site.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/icons.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <meta name="theme-color" content="#4338ca">
-  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed')</script>
   <script src="js/site.js" defer></script>
   <link rel="canonical" href="https://mtalafha90.github.io/website/Lab.html">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Dr Mohammed H. Talafha">
   <meta property="og:title" content="Solar Cycle Lab | Dr. Mohammed H. Talafha">
   <meta property="og:description" content="Run a model of the Sun&#x27;s surface magnetic field in your browser. Change the flows and feedbacks and watch the solar cycle and the polar field respond.">
@@ -31,13 +32,14 @@
   <meta name="twitter:image" content="https://mtalafha90.github.io/website/images/share.jpg">
   <!-- /layout:head -->
   <script src="js/sft-model.js" defer></script>
+  <script src="js/lab-common.js" defer></script>
   <script src="js/sft-lab.js" defer></script>
 </head>
 <body>
   <!-- layout:header -->
   <a href="#main" class="skip-link">Skip to main content</a>
   <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-gray-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-2 font-bold text-gray-900 hover:text-indigo-700 min-w-0">
         <span class="w-9 h-9 rounded-lg bg-indigo-700 text-white flex items-center justify-center text-sm tracking-tight flex-shrink-0" aria-hidden="true">MT</span>
         <span class="truncate lg:hidden xl:inline">Mohammed H. Talafha</span>
@@ -45,28 +47,31 @@
       <nav aria-label="Main menu" class="hidden lg:flex items-center gap-1">
         <a href="About.html" class="nav-link">About</a>
         <a href="Research.html" class="nav-link">Research</a>
-        <a href="Lab.html" class="nav-link" aria-current="page">Lab</a>
+        <a href="Labs.html" class="nav-link" aria-current="true">Labs</a>
         <a href="Publications.html" class="nav-link">Publications</a>
         <a href="Projects.html" class="nav-link">Projects</a>
         <a href="Supervision.html" class="nav-link">Teaching</a>
         <a href="Activities.html" class="nav-link">Activities</a>
+        <a href="Notes.html" class="nav-link">Notes</a>
         <a href="Grants.html" class="nav-link">Grants</a>
         <a href="Contact.html" class="nav-link">Contact</a>
       </nav>
       <div class="flex items-center gap-1 flex-shrink-0">
+        <a href="ar/About.html" class="icon-btn text-sm font-semibold" lang="ar" hreflang="ar" aria-label="النسخة العربية" title="العربية">ع</a>
         <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to dark theme" title="Switch colour theme">
           <i class="fas fa-moon" aria-hidden="true"></i>
         </button>
         <details class="mobile-menu lg:hidden relative">
           <summary class="icon-btn cursor-pointer"><i class="fas fa-bars" aria-hidden="true"></i><span class="sr-only">Menu</span></summary>
-          <nav aria-label="Main menu (mobile)" class="absolute right-0 mt-2 w-56 bg-white border border-gray-200 rounded-xl shadow-xl p-2 flex flex-col">
+          <nav aria-label="Main menu (mobile)" class="absolute end-0 mt-2 w-56 bg-white border border-gray-200 rounded-xl shadow-xl p-2 flex flex-col">
             <a href="About.html" class="nav-link block">About</a>
             <a href="Research.html" class="nav-link block">Research</a>
-            <a href="Lab.html" class="nav-link block" aria-current="page">Lab</a>
+            <a href="Labs.html" class="nav-link block" aria-current="true">Labs</a>
             <a href="Publications.html" class="nav-link block">Publications</a>
             <a href="Projects.html" class="nav-link block">Projects</a>
             <a href="Supervision.html" class="nav-link block">Teaching</a>
             <a href="Activities.html" class="nav-link block">Activities</a>
+            <a href="Notes.html" class="nav-link block">Notes</a>
             <a href="Grants.html" class="nav-link block">Grants</a>
             <a href="Contact.html" class="nav-link block">Contact</a>
           </nav>
@@ -161,6 +166,7 @@
         </form>
 
         <div class="lg:col-span-2 space-y-5">
+          <div id="labShare" class="lab-share"></div>
           <figure class="lab-plot">
             <figcaption class="lab-plot-title">1. Where new magnetic flux appears <span>(sunspot belts)</span></figcaption>
             <canvas id="cvSource" class="w-full h-36" role="img" aria-label="Map of where new magnetic flux appears."></canvas>
@@ -186,7 +192,7 @@
         </div>
       </div>
 
-      <section aria-labelledby="try-title" class="grid gap-6 md:grid-cols-2">
+      <section aria-labelledby="try-title" class="lab-extra grid gap-6 md:grid-cols-2">
         <div class="item space-y-3">
           <h2 id="try-title" class="section-title text-xl"><i class="fas fa-lightbulb text-indigo-500" aria-hidden="true"></i> Things to try</h2>
           <ol class="list-decimal pl-5 space-y-2 text-gray-700 text-sm leading-relaxed">
@@ -217,7 +223,7 @@
   <!-- layout:footer -->
   <footer class="border-t border-gray-200 bg-white/90">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-600">
-      <p class="text-center md:text-left">&copy; 2026 Mohammed H. Talafha ·
+      <p class="text-center md:text-start">&copy; 2026 Mohammed H. Talafha ·
         <a href="files/Mohammed_Talafha_CV.pdf" download="Mohammed_Talafha_CV.pdf" class="font-semibold text-indigo-700 hover:underline"><i class="fas fa-file-arrow-down" aria-hidden="true"></i> Download CV (PDF)</a>
       </p>
       <nav aria-label="Profiles elsewhere">
