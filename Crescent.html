@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crescent Checker | Dr. Mohammed H. Talafha</title>
+  <meta name="description" content="Will the new crescent Moon be visible from your city? Check any month and see a world map, using the Sharjah criterion for lunar crescent visibility." />
+  <!-- layout:head -->
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="theme-color" content="#4338ca">
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed')</script>
+  <script src="js/site.js" defer></script>
+  <link rel="canonical" href="https://mtalafha90.github.io/website/Crescent.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Dr Mohammed H. Talafha">
+  <meta property="og:title" content="Crescent Checker | Dr. Mohammed H. Talafha">
+  <meta property="og:description" content="Will the new crescent Moon be visible from your city? Check any month and see a world map, using the Sharjah criterion for lunar crescent visibility.">
+  <meta property="og:url" content="https://mtalafha90.github.io/website/Crescent.html">
+  <meta property="og:image" content="https://mtalafha90.github.io/website/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dr Mohammed H. Talafha, computational astrophysicist">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@MohammedTalafh1">
+  <meta name="twitter:title" content="Crescent Checker | Dr. Mohammed H. Talafha">
+  <meta name="twitter:description" content="Will the new crescent Moon be visible from your city? Check any month and see a world map, using the Sharjah criterion for lunar crescent visibility.">
+  <meta name="twitter:image" content="https://mtalafha90.github.io/website/images/share.jpg">
+  <!-- /layout:head -->
+  <script src="js/vendor/astronomy-2.1.19.min.js" defer></script>
+  <script src="js/crescent-model.js" defer></script>
+  <script src="js/data/land.js" defer></script>
+  <script src="js/lab-common.js" defer></script>
+  <script src="js/crescent-lab.js" defer></script>
+</head>
+<body>
+  <!-- layout:header -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-gray-900 hover:text-indigo-700 min-w-0">
+        <span class="w-9 h-9 rounded-lg bg-indigo-700 text-white flex items-center justify-center text-sm tracking-tight flex-shrink-0" aria-hidden="true">MT</span>
+        <span class="truncate lg:hidden xl:inline">Mohammed H. Talafha</span>
+      </a>
+      <nav aria-label="Main menu" class="hidden lg:flex items-center gap-1">
+        <a href="About.html" class="nav-link">About</a>
+        <a href="Research.html" class="nav-link">Research</a>
+        <a href="Labs.html" class="nav-link" aria-current="true">Labs</a>
+        <a href="Publications.html" class="nav-link">Publications</a>
+        <a href="Projects.html" class="nav-link">Projects</a>
+        <a href="Supervision.html" class="nav-link">Teaching</a>
+        <a href="Activities.html" class="nav-link">Activities</a>
+        <a href="Notes.html" class="nav-link">Notes</a>
+        <a href="Grants.html" class="nav-link">Grants</a>
+        <a href="Contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="flex items-center gap-1 flex-shrink-0">
+        <a href="ar/About.html" class="icon-btn text-sm font-semibold" lang="ar" hreflang="ar" aria-label="النسخة العربية" title="العربية">ع</a>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to dark theme" title="Switch colour theme">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </button>
+        <details class="mobile-menu lg:hidden relative">
+          <summary class="icon-btn cursor-pointer"><i class="fas fa-bars" aria-hidden="true"></i><span class="sr-only">Menu</span></summary>
+          <nav aria-label="Main menu (mobile)" class="absolute end-0 mt-2 w-56 bg-white border border-gray-200 rounded-xl shadow-xl p-2 flex flex-col">
+            <a href="About.html" class="nav-link block">About</a>
+            <a href="Research.html" class="nav-link block">Research</a>
+            <a href="Labs.html" class="nav-link block" aria-current="true">Labs</a>
+            <a href="Publications.html" class="nav-link block">Publications</a>
+            <a href="Projects.html" class="nav-link block">Projects</a>
+            <a href="Supervision.html" class="nav-link block">Teaching</a>
+            <a href="Activities.html" class="nav-link block">Activities</a>
+            <a href="Notes.html" class="nav-link block">Notes</a>
+            <a href="Grants.html" class="nav-link block">Grants</a>
+            <a href="Contact.html" class="nav-link block">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <!-- /layout:header -->
+
+  <main id="main" class="page-main">
+    <div class="page-card max-w-6xl">
+      <div class="text-center space-y-2">
+        <h1 class="page-title">Crescent Checker</h1>
+        <p class="text-gray-600 max-w-3xl mx-auto">Each month in the Islamic calendar traditionally begins when the thin new crescent Moon is seen after sunset. Choose a new Moon and a place to see whether the crescent can be seen there, according to the <strong>Sharjah criterion</strong>.</p>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-3">
+        <form id="moonForm" class="lab-panel space-y-5 lg:col-span-1">
+          <div>
+            <label for="moonMonth" class="field-label">New Moon</label>
+            <select id="moonMonth" class="lab-select"></select>
+            <p id="moonInfo" class="lab-hint mt-1"></p>
+          </div>
+          <div>
+            <label for="moonDate" class="field-label">Or go to a date <span class="font-normal text-gray-600">(1900–2100)</span></label>
+            <input id="moonDate" type="date" min="1900-01-02" max="2100-12-31" class="lab-select">
+          </div>
+          <div>
+            <label for="moonCity" class="field-label">Place</label>
+            <select id="moonCity" class="lab-select"></select>
+            <button id="moonHere" type="button" class="lab-chip mt-2"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Use my location</button>
+            <p id="moonStatus" class="lab-hint mt-1" role="status">You can also click the map.</p>
+          </div>
+          <fieldset>
+            <legend class="field-label">Evening</legend>
+            <div id="moonEvenings" class="space-y-2"></div>
+          </fieldset>
+        </form>
+
+        <div class="lg:col-span-2 space-y-5">
+          <div id="moonResult" class="lab-panel" aria-live="polite"></div>
+          <figure class="lab-plot">
+            <figcaption class="lab-plot-title">World map <span id="moonMapTitle"></span></figcaption>
+            <canvas id="moonMap" class="w-full cursor-pointer" style="aspect-ratio:3/1" role="img" aria-label="World map of crescent visibility."></canvas>
+            <ul id="moonLegend" class="flex flex-wrap gap-x-4 gap-y-2 text-xs text-gray-700 mt-3"></ul>
+            <p class="lab-hint mt-2">Each point is judged at its own sunset, between 60° north and 60° south. Grey: the Sun or the Moon does not set.</p>
+          </figure>
+          <div id="labShare" class="lab-share"></div>
+        </div>
+      </div>
+
+      <section class="lab-extra grid gap-6 md:grid-cols-2" aria-label="More about the criterion">
+        <div class="item space-y-3">
+          <h2 class="section-title text-xl"><i class="fas fa-lightbulb text-indigo-500" aria-hidden="true"></i> How it works</h2>
+          <p class="text-sm text-gray-700 leading-relaxed">The criterion looks at three things at sunset: how high the Moon stands above the Sun, how far apart they are in the sky, and how long the Moon stays up after the Sun has set.</p>
+          <p class="text-sm text-gray-700 leading-relaxed">It then answers two questions. Can the crescent be seen at all, by any means? And if so, is the naked eye enough? The answers come from 4,470 real reports collected by the Islamic Crescents’ Observation Project.</p>
+          <p class="text-sm"><a href="notes/sharjah-criterion.html" class="font-semibold text-indigo-700 hover:underline">Read the short story behind it <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div class="item space-y-3">
+          <h2 class="section-title text-xl"><i class="fas fa-circle-info text-indigo-500" aria-hidden="true"></i> Please note</h2>
+          <p class="text-sm text-gray-700 leading-relaxed">These are <strong>probabilities for a clear sky</strong>. Cloud, dust, haze, hills and the observer’s eyesight all matter on the day. In tests, the first question was answered correctly about 8 times out of 10 and the second about 9 times out of 10.</p>
+          <p class="text-sm text-gray-700 leading-relaxed">This is a scientific tool, not a religious ruling. The start of each month is decided by the authorities in each country. Month names in the list follow the Umm al-Qura calendar and may differ by a day or so from your local calendar.</p>
+          <p class="text-sm text-gray-700 leading-relaxed">Paper: <a class="text-indigo-700 underline hover:no-underline" href="https://doi.org/10.1016/j.ascom.2026.101239" target="_blank" rel="noopener">Talafha, Al-Wardat &amp; Al-Naimiy (2026)</a>. Code and data: <a class="text-indigo-700 underline hover:no-underline" href="https://github.com/mtalafha90/Sharjah_Criterion" target="_blank" rel="noopener">Sharjah_Criterion</a>. Sun and Moon positions: Astronomy Engine. Coastlines: Natural Earth.</p>
+        </div>
+      </section>
+      <noscript><p class="text-gray-700">This tool needs JavaScript to run.</p></noscript>
+    </div>
+  </main>
+
+  <!-- layout:footer -->
+  <footer class="border-t border-gray-200 bg-white/90">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-600">
+      <p class="text-center md:text-start">&copy; 2026 Mohammed H. Talafha ·
+        <a href="files/Mohammed_Talafha_CV.pdf" download="Mohammed_Talafha_CV.pdf" class="font-semibold text-indigo-700 hover:underline"><i class="fas fa-file-arrow-down" aria-hidden="true"></i> Download CV (PDF)</a>
+      </p>
+      <nav aria-label="Profiles elsewhere">
+        <ul class="flex flex-wrap justify-center gap-1">
+          <li><a href="https://scholar.google.com/citations?user=68b4W24AAAAJ" target="_blank" rel="noopener" class="icon-btn" aria-label="Google Scholar" title="Google Scholar"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i></a></li>
+          <li><a href="https://orcid.org/0000-0003-4671-1759" target="_blank" rel="noopener" class="icon-btn" aria-label="ORCID" title="ORCID"><i class="fa-brands fa-orcid" aria-hidden="true"></i></a></li>
+          <li><a href="https://github.com/mtalafha90" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.linkedin.com/in/mohammed-talafha-356ba5104/" target="_blank" rel="noopener" class="icon-btn" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.youtube.com/@mohammedtalafha7495" target="_blank" rel="noopener" class="icon-btn" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.twitter.com/MohammedTalafh1" target="_blank" rel="noopener" class="icon-btn" aria-label="X (Twitter)" title="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.facebook.com/MTALAFHA90" target="_blank" rel="noopener" class="icon-btn" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <!-- /layout:footer -->
+</body>
+</html>

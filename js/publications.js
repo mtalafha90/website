@@ -114,6 +114,44 @@
       row.appendChild(btn);
     });
 
+    // Citation counts and free versions (data/publications.json, refreshed
+    // weekly by tools/update_metrics.py). Without the file, nothing is shown.
+    function norm(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+    function pill(href, icon, label) {
+      var a = document.createElement('a');
+      a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.className = 'pub-link';
+      a.innerHTML = '<i class="fas ' + icon + '" aria-hidden="true"></i> ';
+      a.appendChild(document.createTextNode(label));
+      return a;
+    }
+    fetch('data/publications.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
+      cards.forEach(function (card) {
+        var key = norm(text(card, '.pub-title')), d = data[key], row = card.querySelector('.pub-actions');
+        if (!d) return;
+        delete data[key]; // a conference paper with the same title comes later on the page
+        if (d.free) row.insertBefore(pill(d.free, 'fa-book-open', 'Free version'), row.lastChild);
+        if (d.cited) {
+          row.insertBefore(pill(d.cited_url, 'fa-quote-left', 'Cited by ' + d.cited), row.lastChild);
+          document.getElementById('pubSource').hidden = false;
+        }
+      });
+    }).catch(function () { /* the page works without it */ });
+
+    // Every entry that is showing, as one .bib file
+    document.getElementById('pubExport').addEventListener('click', function () {
+      var seen = {};
+      var all = cards.filter(function (c) { return !c.hidden; }).map(function (c) {
+        return bibtex(c).replace(/^(@\w+\{)([^,]+)/, function (m, a, k) { // keys must be unique
+          seen[k] = (seen[k] || 0) + 1;
+          return a + k + (seen[k] > 1 ? String.fromCharCode(96 + seen[k]) : '');
+        });
+      });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([all.join('\n\n') + '\n'], { type: 'application/x-bibtex' }));
+      a.download = 'talafha-publications.bib'; a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+    });
+
     // Search and filter
     var tools = document.querySelector('.pub-tools');
     var search = document.getElementById('pubSearch');

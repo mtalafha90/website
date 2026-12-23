@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Labs | Dr. Mohammed H. Talafha</title>
+  <meta name="description" content="Three small science labs that run in your browser: a solar cycle model, a crescent Moon visibility checker and a binary star viewer." />
+  <!-- layout:head -->
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="theme-color" content="#4338ca">
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed')</script>
+  <script src="js/site.js" defer></script>
+  <link rel="canonical" href="https://mtalafha90.github.io/website/Labs.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Dr Mohammed H. Talafha">
+  <meta property="og:title" content="Interactive Labs | Dr. Mohammed H. Talafha">
+  <meta property="og:description" content="Three small science labs that run in your browser: a solar cycle model, a crescent Moon visibility checker and a binary star viewer.">
+  <meta property="og:url" content="https://mtalafha90.github.io/website/Labs.html">
+  <meta property="og:image" content="https://mtalafha90.github.io/website/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dr Mohammed H. Talafha, computational astrophysicist">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@MohammedTalafh1">
+  <meta name="twitter:title" content="Interactive Labs | Dr. Mohammed H. Talafha">
+  <meta name="twitter:description" content="Three small science labs that run in your browser: a solar cycle model, a crescent Moon visibility checker and a binary star viewer.">
+  <meta name="twitter:image" content="https://mtalafha90.github.io/website/images/share.jpg">
+  <!-- /layout:head -->
+</head>
+<body>
+  <!-- layout:header -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-gray-900 hover:text-indigo-700 min-w-0">
+        <span class="w-9 h-9 rounded-lg bg-indigo-700 text-white flex items-center justify-center text-sm tracking-tight flex-shrink-0" aria-hidden="true">MT</span>
+        <span class="truncate lg:hidden xl:inline">Mohammed H. Talafha</span>
+      </a>
+      <nav aria-label="Main menu" class="hidden lg:flex items-center gap-1">
+        <a href="About.html" class="nav-link">About</a>
+        <a href="Research.html" class="nav-link">Research</a>
+        <a href="Labs.html" class="nav-link" aria-current="page">Labs</a>
+        <a href="Publications.html" class="nav-link">Publications</a>
+        <a href="Projects.html" class="nav-link">Projects</a>
+        <a href="Supervision.html" class="nav-link">Teaching</a>
+        <a href="Activities.html" class="nav-link">Activities</a>
+        <a href="Notes.html" class="nav-link">Notes</a>
+        <a href="Grants.html" class="nav-link">Grants</a>
+        <a href="Contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="flex items-center gap-1 flex-shrink-0">
+        <a href="ar/About.html" class="icon-btn text-sm font-semibold" lang="ar" hreflang="ar" aria-label="النسخة العربية" title="العربية">ع</a>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to dark theme" title="Switch colour theme">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </button>
+        <details class="mobile-menu lg:hidden relative">
+          <summary class="icon-btn cursor-pointer"><i class="fas fa-bars" aria-hidden="true"></i><span class="sr-only">Menu</span></summary>
+          <nav aria-label="Main menu (mobile)" class="absolute end-0 mt-2 w-56 bg-white border border-gray-200 rounded-xl shadow-xl p-2 flex flex-col">
+            <a href="About.html" class="nav-link block">About</a>
+            <a href="Research.html" class="nav-link block">Research</a>
+            <a href="Labs.html" class="nav-link block" aria-current="page">Labs</a>
+            <a href="Publications.html" class="nav-link block">Publications</a>
+            <a href="Projects.html" class="nav-link block">Projects</a>
+            <a href="Supervision.html" class="nav-link block">Teaching</a>
+            <a href="Activities.html" class="nav-link block">Activities</a>
+            <a href="Notes.html" class="nav-link block">Notes</a>
+            <a href="Grants.html" class="nav-link block">Grants</a>
+            <a href="Contact.html" class="nav-link block">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <!-- /layout:header -->
+
+  <main id="main" class="page-main">
+    <div class="page-card max-w-6xl">
+      <div class="text-center space-y-2">
+        <h1 class="page-title">Interactive Labs</h1>
+        <p class="text-gray-600 max-w-3xl mx-auto">Try my research for yourself. Each lab runs the real method from one of my projects in your browser. There is nothing to install, and they are free to use in class.</p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        <a href="Lab.html" class="item group block overflow-hidden !p-0">
+          <img src="images/research/sft-butterfly.webp" alt="" width="600" height="300" class="w-full h-40 object-cover object-top" style="background:#fff" loading="lazy">
+          <div class="p-5">
+            <h2 class="text-xl font-semibold text-indigo-700 flex items-center gap-2"><i class="fas fa-sun" aria-hidden="true"></i> Solar Cycle Lab</h2>
+            <p class="text-sm text-gray-700 mt-2 leading-relaxed">Change the flows on the Sun’s surface and watch its magnetic field build up and reverse, cycle after cycle.</p>
+            <p class="text-sm font-semibold text-indigo-700 mt-3">Open <span aria-hidden="true">→</span></p>
+          </div>
+        </a>
+        <a href="Crescent.html" class="item group block overflow-hidden !p-0">
+          <img src="images/research/crescent-map-2026-05-17.webp" alt="" width="600" height="300" class="w-full h-40 object-cover object-center" style="background:#fff" loading="lazy">
+          <div class="p-5">
+            <h2 class="text-xl font-semibold text-indigo-700 flex items-center gap-2"><i class="fas fa-moon" aria-hidden="true"></i> Crescent Checker</h2>
+            <p class="text-sm text-gray-700 mt-2 leading-relaxed">Will the new crescent Moon be visible from your city? Check any month with the Sharjah criterion.</p>
+            <p class="text-sm font-semibold text-indigo-700 mt-3">Open <span aria-hidden="true">→</span></p>
+          </div>
+        </a>
+        <a href="Orbits.html" class="item group block overflow-hidden !p-0">
+          <img src="images/research/binary-gl765-velocities.webp" alt="" width="600" height="300" class="w-full h-40 object-cover object-center" style="background:#fff" loading="lazy">
+          <div class="p-5">
+            <h2 class="text-xl font-semibold text-indigo-700 flex items-center gap-2"><i class="fas fa-circle-nodes" aria-hidden="true"></i> Binary Star Viewer</h2>
+            <p class="text-sm text-gray-700 mt-2 leading-relaxed">Watch two stars orbit each other, and see how their speeds tell us how heavy they are.</p>
+            <p class="text-sm font-semibold text-indigo-700 mt-3">Open <span aria-hidden="true">→</span></p>
+          </div>
+        </a>
+      </div>
+      <section class="item space-y-2" aria-labelledby="use-title">
+        <h2 id="use-title" class="section-title text-xl"><i class="fas fa-chalkboard-teacher text-indigo-500" aria-hidden="true"></i> For teachers</h2>
+        <p class="text-sm text-gray-700 leading-relaxed">Every lab has three buttons: <strong>Copy link to these settings</strong> sends students straight to the experiment you prepared, <strong>Download picture</strong> saves the plots for a slide or worksheet, and <strong>Copy embed code</strong> puts the lab inside your own web page or course site.</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- layout:footer -->
+  <footer class="border-t border-gray-200 bg-white/90">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-600">
+      <p class="text-center md:text-start">&copy; 2026 Mohammed H. Talafha ·
+        <a href="files/Mohammed_Talafha_CV.pdf" download="Mohammed_Talafha_CV.pdf" class="font-semibold text-indigo-700 hover:underline"><i class="fas fa-file-arrow-down" aria-hidden="true"></i> Download CV (PDF)</a>
+      </p>
+      <nav aria-label="Profiles elsewhere">
+        <ul class="flex flex-wrap justify-center gap-1">
+          <li><a href="https://scholar.google.com/citations?user=68b4W24AAAAJ" target="_blank" rel="noopener" class="icon-btn" aria-label="Google Scholar" title="Google Scholar"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i></a></li>
+          <li><a href="https://orcid.org/0000-0003-4671-1759" target="_blank" rel="noopener" class="icon-btn" aria-label="ORCID" title="ORCID"><i class="fa-brands fa-orcid" aria-hidden="true"></i></a></li>
+          <li><a href="https://github.com/mtalafha90" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.linkedin.com/in/mohammed-talafha-356ba5104/" target="_blank" rel="noopener" class="icon-btn" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.youtube.com/@mohammedtalafha7495" target="_blank" rel="noopener" class="icon-btn" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.twitter.com/MohammedTalafh1" target="_blank" rel="noopener" class="icon-btn" aria-label="X (Twitter)" title="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.facebook.com/MTALAFHA90" target="_blank" rel="noopener" class="icon-btn" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <!-- /layout:footer -->
+</body>
+</html>

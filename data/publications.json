@@ -1,0 +1,57 @@
+{
+ "a study of the abundance of low z elements in the sun during its whole predicted life": {
+  "cited": 4,
+  "cited_url": "https://openalex.org/works?filter=cites:W2807049749",
+  "free": "https://arxiv.org/abs/1802.05083"
+ },
+ "abundance calculations of neon isotopes in the sun during its whole predicted life": {
+  "free": "https://arxiv.org/abs/2602.18566"
+ },
+ "an open source package for the study of abundance of elements in stars": {
+  "cited": 2,
+  "cited_url": "https://openalex.org/works?filter=cites:W6922376247"
+ },
+ "effect of nonlinear surface inflows into activity belts on solar cycle modulation": {
+  "cited": 6,
+  "cited_url": "https://openalex.org/works?filter=cites:W4409800848",
+  "free": "https://arxiv.org/abs/2504.03283"
+ },
+ "investigating nonlinear quenching effects on polar field buildup in the sun using physics informed neural networks": {
+  "cited": 3,
+  "cited_url": "https://openalex.org/works?filter=cites:W7130569938",
+  "free": "https://arxiv.org/abs/2602.16656"
+ },
+ "modelling the solar cycle nonlinearities into the algebraic approach": {
+  "cited": 3,
+  "cited_url": "https://openalex.org/works?filter=cites:W4416020647",
+  "free": "https://arxiv.org/abs/2511.03611"
+ },
+ "narrowing the solar surface flux transport parameter space through nonlinear feedbacks": {
+  "cited": 1,
+  "cited_url": "https://openalex.org/works?filter=cites:W7163403229",
+  "free": "https://arxiv.org/abs/2606.00441"
+ },
+ "optimization of surface flux transport models for the solar polar magnetic field": {
+  "cited": 29,
+  "cited_url": "https://openalex.org/works?filter=cites:W2973142687",
+  "free": "https://arxiv.org/abs/1909.06125"
+ },
+ "pysvorbit a python package for combined spectroscopic and visual orbit fitting for binary stars": {
+  "free": "https://doi.org/10.2139/ssrn.7158730"
+ },
+ "role of observable nonlinearities in solar cycle modulation": {
+  "cited": 33,
+  "cited_url": "https://openalex.org/works?filter=cites:W4205458724",
+  "free": "https://arxiv.org/abs/2112.14465"
+ },
+ "sharjah criterion for lunar crescent visibility": {
+  "free": "https://doi.org/10.2139/ssrn.6911299"
+ },
+ "symbols and astrological terms in ancient arabic inscriptions": {
+  "free": "https://arxiv.org/abs/1906.02811"
+ },
+ "the statistical properties of 28 ir bright dust obscured galaxies and sed modelling using cigale": {
+  "cited": 16,
+  "cited_url": "https://openalex.org/works?filter=cites:W4292649241"
+ }
+}

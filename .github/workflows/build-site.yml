@@ -5,7 +5,8 @@
 #   1. re-applies the shared header, footer and head tags to every page
 #      (tools/sync_layout.py), and refreshes sitemap.xml and robots.txt;
 #   2. rebuilds css/site.css with Tailwind, so any new classes used in a
-#      page get styles;
+#      page get styles, and the icon font (tools/build_icons.py), so any new
+#      icons appear;
 # and commits the result if anything changed.
 #
 # You can also start it by hand: Actions -> Build site -> Run workflow.
@@ -16,7 +17,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "*.html"
+      - "**.html"
       - "src/**"
       - "js/**"
       - "tools/**"
@@ -42,20 +43,22 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install Tailwind
-        run: npm ci --no-audit --no-fund
+      - name: Install Tailwind, Font Awesome and the font tools
+        run: |
+          npm ci --no-audit --no-fund
+          pip install --quiet fonttools brotli
 
       - name: Apply the shared layout and build the stylesheet
         run: npm run build
 
       - name: Commit any changes
         run: |
-          if git diff --quiet; then
+          git add -A -- '*.html' css fonts sitemap.xml robots.txt
+          if git diff --cached --quiet; then
             echo "Everything is already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- '*.html' css/site.css sitemap.xml robots.txt
           git commit -m "Rebuild layout and stylesheet"
           git push

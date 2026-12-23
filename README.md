@@ -14,6 +14,14 @@ The site is plain HTML. There is no framework, and every page works without Java
 | `tailwind.config.js` | Colours and dark mode. Every colour is a variable, so dark mode works on every page automatically. |
 | `js/site.js` | Light/dark button and mobile menu. |
 | `Lab.html`, `js/sft-model.js`, `js/sft-lab.js`, `js/sft-worker.js` | **Solar Cycle Lab**: the 1-D surface flux transport model from the `SFT` lecture notebook, ported to JavaScript (same results as the notebook to rounding level), with sliders and plots. The model runs in a background worker. |
+| `Crescent.html`, `js/crescent-model.js`, `js/crescent-lab.js` | **Crescent Checker**: the Sharjah criterion (final model from `Sharjah_Criterion`). Sun and Moon positions come from `js/vendor/` (Astronomy Engine, MIT licence). |
+| `Orbits.html`, `js/orbit-model.js`, `js/orbit-lab.js`, `js/data/gl765.js` | **Binary Star Viewer**: GL 765.2 with the orbit fitted by PySVOrbit. |
+| `js/lab-common.js` | "Copy link", "Download picture" and "Copy embed code" for all three labs. |
+| `Labs.html`, `Talks.html`, `Notes.html`, `notes/` | Labs overview, talks and videos, and plain-language notes about papers. |
+| `ar/` | Arabic versions of About, Research and Contact. |
+| `js/contact.js` | Contact form (see *Contact form* below). |
+| `css/icons.css`, `fonts/` | Only the icons the site uses. **Generated** by `tools/build_icons.py`. |
+| `data/publications.json` | Citation counts and free versions. **Generated** weekly by `tools/update_metrics.py`. |
 | `js/publications.js` | Publications page: search box, "First author" filter and "BibTeX" buttons. It reads the cards on the page, so it keeps working when the lists are regenerated from the CV. |
 | `js/home.js` | Keeps the home page's "at a glance" numbers (papers, talks and posters) in step with the Publications and Activities pages. |
 | `js/projects.js` | Projects page: hand-written descriptions, plus automatic listing of other public repositories. |
@@ -44,6 +52,18 @@ python3 tools/update_publications.py ../CV/content/publications_full.tex
 
 **Solar Cycle Lab.** The physics is in `js/sft-model.js` and follows the `SFT` notebook line by line; change the model there. The presets, slider ranges and "Things to try" text are in `js/sft-lab.js` and `Lab.html`. If you change the model, re-check the "Things to try" statements, because they describe what the model does.
 
+**Crescent Checker.** If you refit the Sharjah criterion, copy the new means, standard deviations, coefficients and intercepts into `STAGE1` and `STAGE2` at the top of `js/crescent-model.js`.
+
+**Add a note.** Copy a page in `notes/`, change its title, description and text, add it to `SUBPAGES` in `tools/sync_layout.py`, and add a link at the top of the list in `Notes.html`.
+
+**Arabic pages.** These are written by hand. When you change About, Research or Contact in English, change the page of the same name in `ar/` too.
+
+**Free versions of papers.** arXiv links are found automatically through the DOI. For any other paper, add its title and link to `FREE` in `tools/update_metrics.py`.
+
+**Contact form.** By default the Send button opens the visitor's email program. To receive messages directly, create a free form at https://formspree.io and paste its address into `ENDPOINT` in `js/contact.js`.
+
+**Visitor statistics.** Create a free site at https://www.goatcounter.com and put its code into `GOATCOUNTER` in `tools/sync_layout.py`. It uses no cookies.
+
 **Research page figures.** `Research.html` has a `FIGURE` comment in each section, and a short example at the top of the file showing how to add an image.
 
 ## Building on your own computer (optional)
@@ -52,6 +72,7 @@ You only need this to preview style changes before pushing. It requires Node.js 
 
 ```bash
 npm install          # once
+pip install fonttools brotli   # once, for the icon font
 npm run build        # apply the shared layout, then build css/site.css
 python3 -m http.server 8000   # then open http://localhost:8000/
 ```
@@ -59,6 +80,7 @@ python3 -m http.server 8000   # then open http://localhost:8000/
 ## Automatic workflows
 
 - **Build site** (`.github/workflows/build-site.yml`, in this repository): after every push to `main`, re-applies the shared layout and rebuilds the stylesheet, and commits the result if anything changed.
+- **Update citation counts** (`.github/workflows/update-metrics.yml`, in this repository): every Monday, refreshes `data/publications.json`.
 - **Build CV PDF for website** (in the `CV` repository): rebuilds the public CV PDF and the publication lists, and pushes both here. It needs the `WEBSITE_TOKEN` secret described in that repository's README.
 
 ## Using your own domain (for example `mohammedtalafha.com`)

@@ -42,18 +42,38 @@ SHARE_IMAGE = "images/share.jpg"  # 1200 x 630 link-preview picture
 NAV = [
     ("About.html", "About"),
     ("Research.html", "Research"),
-    ("Lab.html", "Lab"),
+    ("Labs.html", "Labs"),
     ("Publications.html", "Publications"),
     ("Projects.html", "Projects"),
     ("Supervision.html", "Teaching"),
     ("Activities.html", "Activities"),
+    ("Notes.html", "Notes"),
     ("Grants.html", "Grants"),
     ("Contact.html", "Contact"),
 ]
 
 # Pages that get the shared layout. 404.html uses absolute links because
 # GitHub Pages serves it from whatever address was mistyped.
-PAGES = ["index.html"] + [f for f, _ in NAV] + ["404.html"]
+# Pages that are not in the menu: (file, menu entry to highlight).
+SUBPAGES = {
+    "Lab.html": "Labs.html",
+    "Crescent.html": "Labs.html",
+    "Orbits.html": "Labs.html",
+    "Talks.html": "Activities.html",
+    "notes/sharjah-criterion.html": "Notes.html",
+    "notes/pysvorbit.html": "Notes.html",
+    "notes/polar-field-ceiling.html": "Notes.html",
+}
+
+# Arabic pages: (file, label). Each has an English page of the same name.
+NAV_AR = [
+    ("ar/About.html", "نبذة عني"),
+    ("ar/Research.html", "الأبحاث"),
+    ("ar/Contact.html", "تواصل معي"),
+]
+ARABIC = {f for f, _ in NAV_AR}
+
+PAGES = ["index.html"] + [f for f, _ in NAV] + list(SUBPAGES) + [f for f, _ in NAV_AR] + ["404.html"]
 ABSOLUTE_LINK_PAGES = {"404.html"}
 NOT_IN_SITEMAP = {"404.html"}
 
@@ -67,13 +87,18 @@ SOCIAL = [
     ("Facebook", "https://www.facebook.com/MTALAFHA90", "fa-brands fa-facebook"),
 ]
 
-FONT_AWESOME = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+# Visitor statistics (optional). Create a free site at https://www.goatcounter.com
+# and put its code here: for https://talafha.goatcounter.com write "talafha".
+# GoatCounter uses no cookies. Leave empty for no statistics.
+GOATCOUNTER = ""
 
 # Runs before the page is drawn, so a visitor who chose a theme never sees
 # a flash of the other one.
 THEME_SCRIPT = (
     "<script>try{var t=localStorage.getItem('theme');"
-    "if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>"
+    "if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}"
+    # ?embed=1 hides the menu and footer, for labs shown inside another site.
+    "if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed')</script>"
 )
 
 
@@ -83,7 +108,16 @@ def page_url(name: str) -> str:
 
 def prefix_for(page: str) -> str:
     """Prefix for links to other files of the site."""
-    return urlparse(SITE_URL).path if page in ABSOLUTE_LINK_PAGES else ""
+    if page in ABSOLUTE_LINK_PAGES:
+        return urlparse(SITE_URL).path
+    return "../" * page.count("/")
+
+
+def translation(page: str) -> str | None:
+    """The same page in the other language, if there is one."""
+    if page in ARABIC:
+        return page[len("ar/"):]
+    return f"ar/{page}" if f"ar/{page}" in ARABIC else None
 
 
 def read_meta(text: str, page: str) -> tuple[str, str]:
@@ -99,7 +133,7 @@ def head_block(page: str, title: str, desc: str) -> str:
     e = lambda s: html.escape(s, quote=True)  # noqa: E731
     lines = [
         f'<link rel="stylesheet" href="{p}css/site.css">',
-        f'<link rel="stylesheet" href="{FONT_AWESOME}">',
+        f'<link rel="stylesheet" href="{p}css/icons.css">',
         f'<link rel="icon" href="{p}favicon.svg" type="image/svg+xml">',
         f'<link rel="icon" href="{p}favicon.ico" sizes="32x32">',
         f'<link rel="apple-touch-icon" href="{p}images/apple-touch-icon.png">',
@@ -111,8 +145,16 @@ def head_block(page: str, title: str, desc: str) -> str:
         lines.append(f'<link rel="canonical" href="{page_url(page)}">')
     else:
         lines.append('<meta name="robots" content="noindex">')
+    other = translation(page)
+    if other:
+        en, ar = (other, page) if page in ARABIC else (page, other)
+        lines.append(f'<link rel="alternate" hreflang="en" href="{page_url(en)}">')
+        lines.append(f'<link rel="alternate" hreflang="ar" href="{page_url(ar)}">')
+    if GOATCOUNTER:
+        lines.append(f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>')
     lines += [
-        '<meta property="og:type" content="website">',
+        f'<meta property="og:type" content="{"article" if page.startswith("notes/") else "website"}">',
+        f'<meta property="og:locale" content="{"ar_AE" if page in ARABIC else "en_GB"}">',
         f'<meta property="og:site_name" content="{e(SITE_NAME)}">',
         f'<meta property="og:title" content="{e(title)}">',
         f'<meta property="og:description" content="{e(desc)}">',
@@ -133,35 +175,46 @@ def head_block(page: str, title: str, desc: str) -> str:
 def nav_links(page: str, cls: str) -> str:
     p = prefix_for(page)
     out = []
-    for href, label in NAV:
-        current = ' aria-current="page"' if href == page else ""
+    for href, label in NAV_AR if page in ARABIC else NAV:
+        current = ' aria-current="page"' if href == page else ' aria-current="true"' if href == SUBPAGES.get(page) else ""
         out.append(f'<a href="{p}{href}" class="{cls}"{current}>{label}</a>')
     return "\n".join(out)
 
 
 def header_block(page: str) -> str:
     p = prefix_for(page)
-    home = p + "index.html" if p else "index.html"
+    ar = page in ARABIC
+    home = p + ("ar/About.html" if ar else "index.html")
+    # Words of the header and footer in both languages.
+    skip, name, menu, menu_mob, dark, theme, short = (
+        ("انتقل إلى المحتوى الرئيسي", "محمد طلافحة", "القائمة الرئيسية", "القائمة الرئيسية (للهاتف)",
+         "التبديل إلى المظهر الداكن", "تغيير المظهر", "القائمة") if ar else
+        ("Skip to main content", "Mohammed H. Talafha", "Main menu", "Main menu (mobile)",
+         "Switch to dark theme", "Switch colour theme", "Menu"))
+    other = p + (translation(page) or "ar/About.html")
+    lang = (f'<a href="{other}" class="icon-btn text-sm font-semibold" lang="en" hreflang="en" aria-label="English version" title="English">EN</a>' if ar else
+            f'<a href="{other}" class="icon-btn text-sm font-semibold" lang="ar" hreflang="ar" aria-label="النسخة العربية" title="العربية">ع</a>')
     desktop = nav_links(page, "nav-link")
     mobile = nav_links(page, "nav-link block")
     indent = lambda s, n: "\n".join(" " * n + l for l in s.splitlines())  # noqa: E731
-    return f"""  <a href="#main" class="skip-link">Skip to main content</a>
+    return f"""  <a href="#main" class="skip-link">{skip}</a>
   <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-gray-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="{home}" class="flex items-center gap-2 font-bold text-gray-900 hover:text-indigo-700 min-w-0">
         <span class="w-9 h-9 rounded-lg bg-indigo-700 text-white flex items-center justify-center text-sm tracking-tight flex-shrink-0" aria-hidden="true">MT</span>
-        <span class="truncate lg:hidden xl:inline">Mohammed H. Talafha</span>
+        <span class="truncate lg:hidden xl:inline">{name}</span>
       </a>
-      <nav aria-label="Main menu" class="hidden lg:flex items-center gap-1">
+      <nav aria-label="{menu}" class="hidden lg:flex items-center gap-1">
 {indent(desktop, 8)}
       </nav>
       <div class="flex items-center gap-1 flex-shrink-0">
-        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to dark theme" title="Switch colour theme">
+        {lang}
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="{dark}" title="{theme}">
           <i class="fas fa-moon" aria-hidden="true"></i>
         </button>
         <details class="mobile-menu lg:hidden relative">
-          <summary class="icon-btn cursor-pointer"><i class="fas fa-bars" aria-hidden="true"></i><span class="sr-only">Menu</span></summary>
-          <nav aria-label="Main menu (mobile)" class="absolute right-0 mt-2 w-56 bg-white border border-gray-200 rounded-xl shadow-xl p-2 flex flex-col">
+          <summary class="icon-btn cursor-pointer"><i class="fas fa-bars" aria-hidden="true"></i><span class="sr-only">{short}</span></summary>
+          <nav aria-label="{menu_mob}" class="absolute end-0 mt-2 w-56 bg-white border border-gray-200 rounded-xl shadow-xl p-2 flex flex-col">
 {indent(mobile, 12)}
           </nav>
         </details>
@@ -172,7 +225,10 @@ def header_block(page: str) -> str:
 
 def footer_block(page: str) -> str:
     p = prefix_for(page)
+    ar = page in ARABIC
     year = datetime.date.today().year
+    name, cv, profiles = (("محمد طلافحة", "تحميل السيرة الذاتية (PDF، بالإنجليزية)", "حساباتي على مواقع أخرى") if ar else
+                          ("Mohammed H. Talafha", "Download CV (PDF)", "Profiles elsewhere"))
     icons = "\n".join(
         f'          <li><a href="{url}" target="_blank" rel="noopener" class="icon-btn" aria-label="{label}" title="{label}">'
         f'<i class="{icon}" aria-hidden="true"></i></a></li>'
@@ -180,10 +236,10 @@ def footer_block(page: str) -> str:
     )
     return f"""  <footer class="border-t border-gray-200 bg-white/90">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-600">
-      <p class="text-center md:text-left">&copy; {year} Mohammed H. Talafha ·
-        <a href="{p}files/Mohammed_Talafha_CV.pdf" download="Mohammed_Talafha_CV.pdf" class="font-semibold text-indigo-700 hover:underline"><i class="fas fa-file-arrow-down" aria-hidden="true"></i> Download CV (PDF)</a>
+      <p class="text-center md:text-start">&copy; {year} {name} ·
+        <a href="{p}files/Mohammed_Talafha_CV.pdf" download="Mohammed_Talafha_CV.pdf" class="font-semibold text-indigo-700 hover:underline"><i class="fas fa-file-arrow-down" aria-hidden="true"></i> {cv}</a>
       </p>
-      <nav aria-label="Profiles elsewhere">
+      <nav aria-label="{profiles}">
         <ul class="flex flex-wrap justify-center gap-1">
 {icons}
         </ul>

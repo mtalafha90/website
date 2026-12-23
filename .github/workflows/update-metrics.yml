@@ -1,0 +1,30 @@
+# Every Monday: refresh citation counts and free-to-read links
+# (tools/update_metrics.py) and commit data/publications.json if it changed.
+# To run it by hand: Actions -> Update citation counts -> Run workflow.
+
+name: Update citation counts
+
+on:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: build-site
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 tools/update_metrics.py
+      - name: Commit any changes
+        run: |
+          git add data/publications.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update citation counts"
+          git push

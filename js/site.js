@@ -13,7 +13,9 @@
   function updateButtons() {
     var dark = isDark();
     document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
-      btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      btn.setAttribute('aria-label', root.lang === 'ar'
+        ? (dark ? 'التبديل إلى المظهر الفاتح' : 'التبديل إلى المظهر الداكن')
+        : (dark ? 'Switch to light theme' : 'Switch to dark theme'));
       var icon = btn.querySelector('i');
       if (icon) icon.className = dark ? 'fas fa-sun' : 'fas fa-moon';
     });
