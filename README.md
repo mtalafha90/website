@@ -18,6 +18,7 @@ The site is plain HTML. There is no framework, and every page works without Java
 | `Orbits.html`, `js/orbit-model.js`, `js/orbit-lab.js`, `js/data/gl765.js` | **Binary Star Viewer**: GL 765.2 with the orbit fitted by PySVOrbit. |
 | `Nuclear.html`, `js/nuclear-model.js`, `js/nuclear-lab.js`, `js/data/nova-network.js` | **Nova Lab**: the 68-nuclide network from `Nova_CNO`, solved as in NucNetPy. Rebuild the data with `tools/build_nova_network.py`. |
 | `Dynamo.html`, `js/dynamo-model.js`, `js/dynamo-lab.js` | **Solar Dynamo Lab**: the 2×2D dynamo of Lemerle & Charbonneau (2017). Leading spots have the opposite sign to the deep field that made them; without this the polar field does not reverse. |
+| `Cycles.html`, `js/cycle-model.js`, `js/cycle-lab.js` | **Cycle Strength Lab**: the surface model and the reduced formula of [reducedSFT](https://github.com/mtalafha90/reducedSFT), one cycle after another. |
 | `js/lab-common.js` | "Copy link", "Download picture" and "Copy embed code" for all the labs. |
 | `Labs.html`, `Talks.html`, `Notes.html`, `notes/` | Labs overview, talks and videos, and plain-language notes about papers. |
 | `ar/` | Arabic versions of About, Research and Contact. |

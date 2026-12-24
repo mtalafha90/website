@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cycle Strength Lab | Dr. Mohammed H. Talafha</title>
+  <meta name="description" content="Do stronger solar cycles leave a stronger polar field? Not always. Change the feedbacks on the Sun and see how each cycle shapes the next." />
+  <!-- layout:head -->
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="theme-color" content="#4338ca">
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed')</script>
+  <script src="js/site.js" defer></script>
+  <link rel="canonical" href="https://mtalafha90.github.io/website/Cycles.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Dr Mohammed H. Talafha">
+  <meta property="og:title" content="Cycle Strength Lab | Dr. Mohammed H. Talafha">
+  <meta property="og:description" content="Do stronger solar cycles leave a stronger polar field? Not always. Change the feedbacks on the Sun and see how each cycle shapes the next.">
+  <meta property="og:url" content="https://mtalafha90.github.io/website/Cycles.html">
+  <meta property="og:image" content="https://mtalafha90.github.io/website/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dr Mohammed H. Talafha, computational astrophysicist">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@MohammedTalafh1">
+  <meta name="twitter:title" content="Cycle Strength Lab | Dr. Mohammed H. Talafha">
+  <meta name="twitter:description" content="Do stronger solar cycles leave a stronger polar field? Not always. Change the feedbacks on the Sun and see how each cycle shapes the next.">
+  <meta name="twitter:image" content="https://mtalafha90.github.io/website/images/share.jpg">
+  <!-- /layout:head -->
+  <script src="js/cycle-model.js" defer></script>
+  <script src="js/lab-common.js" defer></script>
+  <script src="js/cycle-lab.js" defer></script>
+</head>
+<body>
+  <!-- layout:header -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-gray-900 hover:text-indigo-700 min-w-0">
+        <span class="w-9 h-9 rounded-lg bg-indigo-700 text-white flex items-center justify-center text-sm tracking-tight flex-shrink-0" aria-hidden="true">MT</span>
+        <span class="truncate lg:hidden xl:inline">Mohammed H. Talafha</span>
+      </a>
+      <nav aria-label="Main menu" class="hidden lg:flex items-center gap-1">
+        <a href="About.html" class="nav-link">About</a>
+        <a href="Research.html" class="nav-link">Research</a>
+        <a href="Labs.html" class="nav-link" aria-current="true">Labs</a>
+        <a href="Publications.html" class="nav-link">Publications</a>
+        <a href="Projects.html" class="nav-link">Projects</a>
+        <a href="Supervision.html" class="nav-link">Teaching</a>
+        <a href="Activities.html" class="nav-link">Activities</a>
+        <a href="Notes.html" class="nav-link">Notes</a>
+        <a href="Grants.html" class="nav-link">Grants</a>
+        <a href="Contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="flex items-center gap-1 flex-shrink-0">
+        <a href="ar/About.html" class="icon-btn text-sm font-semibold" lang="ar" hreflang="ar" aria-label="النسخة العربية" title="العربية">ع</a>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to dark theme" title="Switch colour theme">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </button>
+        <details class="mobile-menu lg:hidden relative">
+          <summary class="icon-btn cursor-pointer"><i class="fas fa-bars" aria-hidden="true"></i><span class="sr-only">Menu</span></summary>
+          <nav aria-label="Main menu (mobile)" class="absolute end-0 mt-2 w-56 bg-white border border-gray-200 rounded-xl shadow-xl p-2 flex flex-col">
+            <a href="About.html" class="nav-link block">About</a>
+            <a href="Research.html" class="nav-link block">Research</a>
+            <a href="Labs.html" class="nav-link block" aria-current="true">Labs</a>
+            <a href="Publications.html" class="nav-link block">Publications</a>
+            <a href="Projects.html" class="nav-link block">Projects</a>
+            <a href="Supervision.html" class="nav-link block">Teaching</a>
+            <a href="Activities.html" class="nav-link block">Activities</a>
+            <a href="Notes.html" class="nav-link block">Notes</a>
+            <a href="Grants.html" class="nav-link block">Grants</a>
+            <a href="Contact.html" class="nav-link block">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <!-- /layout:header -->
+
+  <main id="main" class="page-main">
+    <div class="page-card max-w-6xl">
+      <div class="text-center space-y-2">
+        <h1 class="page-title">Cycle Strength Lab</h1>
+        <p class="text-gray-600 max-w-3xl mx-auto">Each solar cycle leaves a magnetic field at the Sun’s poles, and that field is the seed of the next cycle. You might expect a stronger cycle to leave a stronger field. <strong>Often it does not.</strong> See why, and what it does to the cycles that follow.</p>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-3">
+        <form id="cycForm" class="lab-panel space-y-5 lg:col-span-1">
+          <p id="cycStatus" class="text-sm font-semibold text-gray-800" role="status"></p>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Examples">
+            <button type="button" class="lab-chip" aria-pressed="false" data-set="3,100,100,100,0">Steady</button>
+            <button type="button" class="lab-chip" aria-pressed="false" data-set="3.6,100,100,100,0">Strong, then weak</button>
+            <button type="button" class="lab-chip" aria-pressed="false" data-set="5,100,100,100,0">Irregular</button>
+            <button type="button" class="lab-chip" aria-pressed="false" data-set="1.5,100,100,100,0">Fading</button>
+          </div>
+          <div class="lab-control">
+            <label for="in-gain">Growth of a weak cycle</label><output id="out-gain" for="in-gain"></output>
+            <input id="in-gain" type="range" min="1" max="6" step="0.1" value="3.6">
+            <p class="lab-hint">How many times stronger the next cycle would be if nothing held it back and no old field were left.</p>
+          </div>
+          <fieldset class="space-y-5">
+            <legend class="text-sm font-semibold text-gray-800">What holds strong cycles back</legend>
+          <div class="lab-control">
+            <label for="in-tilt">Smaller tilt</label><output id="out-tilt" for="in-tilt"></output>
+            <input id="in-tilt" type="range" min="0" max="200" step="10" value="100">
+            <p class="lab-hint">In strong cycles, sunspot pairs are less tilted, so they build less polar field.</p>
+          </div>
+          <div class="lab-control">
+            <label for="in-latitude">Higher latitude</label><output id="out-latitude" for="in-latitude"></output>
+            <input id="in-latitude" type="range" min="0" max="200" step="10" value="100">
+            <p class="lab-hint">In strong cycles, sunspots appear further from the equator, where they count for less.</p>
+          </div>
+          <div class="lab-control">
+            <label for="in-inflow">Inflows</label><output id="out-inflow" for="in-inflow"></output>
+            <input id="in-inflow" type="range" min="0" max="200" step="10" value="100">
+            <p class="lab-hint">Flows towards the sunspots keep their field from spreading.</p>
+          </div>
+          </fieldset>
+          <div class="lab-control">
+            <label for="in-decay">Old polar field</label><output id="out-decay" for="in-decay"></output>
+            <input id="in-decay" type="range" min="0" max="4" step="1" value="0">
+            <p class="lab-hint">Any old field that is left must be cancelled before a new one can build up.</p>
+          </div>
+          <dl class="text-sm grid grid-cols-2 gap-x-4 gap-y-1">
+            <dt class="text-gray-600">Best cycle strength for building polar field</dt><dd id="cycBest" class="text-right font-semibold tabular-nums"></dd>
+            <dt class="text-gray-600">Old field left after one cycle</dt><dd id="cycKept" class="text-right font-semibold tabular-nums"></dd>
+          </dl>
+        </form>
+
+        <div class="lg:col-span-2 space-y-5">
+          <figure class="lab-plot">
+            <figcaption class="lab-plot-title">1. Polar field left behind by one cycle <span>(orange dots: full simulation; purple line: short formula; dashed: no feedbacks)</span></figcaption>
+            <canvas id="cvField" class="w-full h-64" role="img" aria-label="Chart of the polar field a cycle leaves behind against the strength of the cycle. Without feedbacks it rises in a straight line. With feedbacks it rises, peaks and then falls."></canvas>
+          </figure>
+          <figure class="lab-plot">
+            <figcaption class="lab-plot-title">2. One cycle after another <span>(orange bars: full simulation; purple line: short formula)</span></figcaption>
+            <canvas id="cvCycles" class="w-full h-56" role="img" aria-label="Bar chart of the strength of thirty cycles in a row, from the full simulation, with the short formula drawn on top."></canvas>
+          </figure>
+          <figure class="lab-plot">
+            <figcaption class="lab-plot-title">3. Where the cycles settle <span>(one line: equal cycles; two lines: strong and weak in turn; many dots: irregular)</span></figcaption>
+            <canvas id="cvGain" class="w-full h-56" role="img" aria-label="Chart of the long-term cycle strengths against the growth of a weak cycle. A single line splits into two and then into many as growth increases."></canvas>
+          </figure>
+          <div id="labShare" class="lab-share"></div>
+        </div>
+      </div>
+
+      <section class="lab-extra grid gap-6 md:grid-cols-2" aria-label="More about this lab">
+        <div class="item space-y-3">
+          <h2 class="section-title text-xl"><i class="fas fa-lightbulb text-indigo-500" aria-hidden="true"></i> Things to try</h2>
+          <ol class="list-decimal pl-5 space-y-2 text-gray-700 text-sm leading-relaxed">
+            <li><strong>Look at chart 1.</strong> The best cycle is close to average. Much stronger cycles leave <em>less</em> polar field, because three effects hold them back.</li>
+            <li><strong>Press “Steady”, then “Strong, then weak”.</strong> A strong cycle leaves a weak seed, so the next cycle is weak. That one leaves a strong seed, and so on.</li>
+            <li><strong>Press “Irregular”.</strong> Nothing here is random, yet the cycles never settle. Bars and line drift apart, because tiny differences grow quickly. This is called chaos.</li>
+            <li><strong>Press “Fading”, then let the old polar field fade in 5 years.</strong> The cycles come back, because less old field has to be cancelled first.</li>
+          </ol>
+        </div>
+        <div class="item space-y-3">
+          <h2 class="section-title text-xl"><i class="fas fa-circle-info text-indigo-500" aria-hidden="true"></i> How it works</h2>
+          <p class="text-sm text-gray-700 leading-relaxed">The <strong>full simulation</strong> follows the magnetic field on the Sun’s surface day by day, as flows and mixing carry it to the poles. The <strong>short formula</strong> replaces all of that with one line of algebra. When dots and line agree, the formula has captured what matters.</p>
+          <p class="text-sm text-gray-700 leading-relaxed">It is a version of my open Python code, <a class="text-indigo-700 underline hover:no-underline" href="https://github.com/mtalafha90/reducedSFT" target="_blank" rel="noopener">reducedSFT</a>, for the paper “When Stronger Cycles Build Weaker Polar Fields” (submitted to <em>Solar Physics</em>).</p>
+          <p class="text-sm text-gray-700 leading-relaxed"><strong>What is simplified:</strong> sunspots are smooth rings, nothing is random, and 100% means the example values used in the code, not values measured on the Sun. This is a tool for understanding, not a forecast.</p>
+          <p class="text-sm"><a href="Lab.html" class="font-semibold text-indigo-700 hover:underline">Watch the surface field itself in the Solar Cycle Lab <span aria-hidden="true">→</span></a></p>
+        </div>
+      </section>
+      <noscript><p class="text-gray-700">This lab needs JavaScript to run.</p></noscript>
+    </div>
+  </main>
+
+  <!-- layout:footer -->
+  <footer class="border-t border-gray-200 bg-white/90">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-600">
+      <p class="text-center md:text-start">&copy; 2026 Mohammed H. Talafha ·
+        <a href="files/Mohammed_Talafha_CV.pdf" download="Mohammed_Talafha_CV.pdf" class="font-semibold text-indigo-700 hover:underline"><i class="fas fa-file-arrow-down" aria-hidden="true"></i> Download CV (PDF)</a>
+      </p>
+      <nav aria-label="Profiles elsewhere">
+        <ul class="flex flex-wrap justify-center gap-1">
+          <li><a href="https://scholar.google.com/citations?user=68b4W24AAAAJ" target="_blank" rel="noopener" class="icon-btn" aria-label="Google Scholar" title="Google Scholar"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i></a></li>
+          <li><a href="https://orcid.org/0000-0003-4671-1759" target="_blank" rel="noopener" class="icon-btn" aria-label="ORCID" title="ORCID"><i class="fa-brands fa-orcid" aria-hidden="true"></i></a></li>
+          <li><a href="https://github.com/mtalafha90" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.linkedin.com/in/mohammed-talafha-356ba5104/" target="_blank" rel="noopener" class="icon-btn" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.youtube.com/@mohammedtalafha7495" target="_blank" rel="noopener" class="icon-btn" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.twitter.com/MohammedTalafh1" target="_blank" rel="noopener" class="icon-btn" aria-label="X (Twitter)" title="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.facebook.com/MTALAFHA90" target="_blank" rel="noopener" class="icon-btn" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <!-- /layout:footer -->
+</body>
+</html>
