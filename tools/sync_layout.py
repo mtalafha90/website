@@ -61,6 +61,7 @@ SUBPAGES = {
     "Orbits.html": "Labs.html",
     "Nuclear.html": "Labs.html",
     "Dynamo.html": "Labs.html",
+    "Cycles.html": "Labs.html",
     "Talks.html": "Activities.html",
     "notes/sharjah-criterion.html": "Notes.html",
     "notes/pysvorbit.html": "Notes.html",
