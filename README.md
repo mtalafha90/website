@@ -16,7 +16,8 @@ The site is plain HTML. There is no framework, and every page works without Java
 | `Lab.html`, `js/sft-model.js`, `js/sft-lab.js`, `js/sft-worker.js` | **Solar Cycle Lab**: the 1-D surface flux transport model from the `SFT` lecture notebook, ported to JavaScript (same results as the notebook to rounding level), with sliders and plots. The model runs in a background worker. |
 | `Crescent.html`, `js/crescent-model.js`, `js/crescent-lab.js` | **Crescent Checker**: the Sharjah criterion (final model from `Sharjah_Criterion`). Sun and Moon positions come from `js/vendor/` (Astronomy Engine, MIT licence). |
 | `Orbits.html`, `js/orbit-model.js`, `js/orbit-lab.js`, `js/data/gl765.js` | **Binary Star Viewer**: GL 765.2 with the orbit fitted by PySVOrbit. |
-| `js/lab-common.js` | "Copy link", "Download picture" and "Copy embed code" for all three labs. |
+| `Nuclear.html`, `js/nuclear-model.js`, `js/nuclear-lab.js`, `js/data/nova-network.js` | **Nova Lab**: the 68-nuclide network from `Nova_CNO`, solved as in NucNetPy. Rebuild the data with `tools/build_nova_network.py`. |
+| `js/lab-common.js` | "Copy link", "Download picture" and "Copy embed code" for all the labs. |
 | `Labs.html`, `Talks.html`, `Notes.html`, `notes/` | Labs overview, talks and videos, and plain-language notes about papers. |
 | `ar/` | Arabic versions of About, Research and Contact. |
 | `js/contact.js` | Contact form (see *Contact form* below). |
