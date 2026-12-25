@@ -20,6 +20,7 @@ The site is plain HTML. There is no framework, and every page works without Java
 | `Dynamo.html`, `js/dynamo-model.js`, `js/dynamo-lab.js` | **Solar Dynamo Lab**: the 2×2D dynamo of Lemerle & Charbonneau (2017). Leading spots have the opposite sign to the deep field that made them; without this the polar field does not reverse. |
 | `Cycles.html`, `js/cycle-model.js`, `js/cycle-lab.js` | **Cycle Strength Lab**: the surface model and the reduced formula of [reducedSFT](https://github.com/mtalafha90/reducedSFT), one cycle after another. |
 | `Disc.html`, `js/disc-lab.js`, `images/sun/` | **Solar Disc Viewer**: 13 aligned pictures of the Sun from 10 May 2024, 10:12–10:20 UTC. Sources: NASA/SDO; USET, Royal Observatory of Belgium (doi:10.24414/nc7j-b391); GONG (NSO/AURA/NSF). Keep these credits. |
+| `Cnn.html`, `js/cnn-model.js`, `js/cnn-lab.js` | **CNN Builder**: build, inspect and train a small convolutional neural network. The maps are made up. No libraries. |
 | `js/lab-common.js` | "Copy link", "Download picture" and "Copy embed code" for all the labs. |
 | `Labs.html`, `Talks.html`, `Notes.html`, `notes/` | Labs overview, talks and videos, and plain-language notes about papers. |
 | `ar/` | Arabic versions of About, Research and Contact. |
