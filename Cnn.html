@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CNN Builder | Dr. Mohammed H. Talafha</title>
+  <meta name="description" content="Build a convolutional neural network, see how each layer works, and train it in your browser to recognise sunspot patterns." />
+  <!-- layout:head -->
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="theme-color" content="#4338ca">
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed')</script>
+  <script src="js/site.js" defer></script>
+  <link rel="canonical" href="https://mtalafha90.github.io/website/Cnn.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Dr Mohammed H. Talafha">
+  <meta property="og:title" content="CNN Builder | Dr. Mohammed H. Talafha">
+  <meta property="og:description" content="Build a convolutional neural network, see how each layer works, and train it in your browser to recognise sunspot patterns.">
+  <meta property="og:url" content="https://mtalafha90.github.io/website/Cnn.html">
+  <meta property="og:image" content="https://mtalafha90.github.io/website/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dr Mohammed H. Talafha, computational astrophysicist">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@MohammedTalafh1">
+  <meta name="twitter:title" content="CNN Builder | Dr. Mohammed H. Talafha">
+  <meta name="twitter:description" content="Build a convolutional neural network, see how each layer works, and train it in your browser to recognise sunspot patterns.">
+  <meta name="twitter:image" content="https://mtalafha90.github.io/website/images/share.jpg">
+  <!-- /layout:head -->
+  <script src="js/lab-common.js" defer></script>
+  <script src="js/cnn-model.js" defer></script>
+  <script src="js/cnn-lab.js" defer></script>
+</head>
+<body>
+  <!-- layout:header -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-gray-900 hover:text-indigo-700 min-w-0">
+        <span class="w-9 h-9 rounded-lg bg-indigo-700 text-white flex items-center justify-center text-sm tracking-tight flex-shrink-0" aria-hidden="true">MT</span>
+        <span class="truncate lg:hidden xl:inline">Mohammed H. Talafha</span>
+      </a>
+      <nav aria-label="Main menu" class="hidden lg:flex items-center gap-1">
+        <a href="About.html" class="nav-link">About</a>
+        <a href="Research.html" class="nav-link">Research</a>
+        <a href="Labs.html" class="nav-link" aria-current="true">Labs</a>
+        <a href="Publications.html" class="nav-link">Publications</a>
+        <a href="Projects.html" class="nav-link">Projects</a>
+        <a href="Supervision.html" class="nav-link">Teaching</a>
+        <a href="Activities.html" class="nav-link">Activities</a>
+        <a href="Notes.html" class="nav-link">Notes</a>
+        <a href="Grants.html" class="nav-link">Grants</a>
+        <a href="Contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="flex items-center gap-1 flex-shrink-0">
+        <a href="ar/About.html" class="icon-btn text-sm font-semibold" lang="ar" hreflang="ar" aria-label="النسخة العربية" title="العربية">ع</a>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to dark theme" title="Switch colour theme">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </button>
+        <details class="mobile-menu lg:hidden relative">
+          <summary class="icon-btn cursor-pointer"><i class="fas fa-bars" aria-hidden="true"></i><span class="sr-only">Menu</span></summary>
+          <nav aria-label="Main menu (mobile)" class="absolute end-0 mt-2 w-56 bg-white border border-gray-200 rounded-xl shadow-xl p-2 flex flex-col">
+            <a href="About.html" class="nav-link block">About</a>
+            <a href="Research.html" class="nav-link block">Research</a>
+            <a href="Labs.html" class="nav-link block" aria-current="true">Labs</a>
+            <a href="Publications.html" class="nav-link block">Publications</a>
+            <a href="Projects.html" class="nav-link block">Projects</a>
+            <a href="Supervision.html" class="nav-link block">Teaching</a>
+            <a href="Activities.html" class="nav-link block">Activities</a>
+            <a href="Notes.html" class="nav-link block">Notes</a>
+            <a href="Grants.html" class="nav-link block">Grants</a>
+            <a href="Contact.html" class="nav-link block">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <!-- /layout:header -->
+
+  <main id="main" class="page-main">
+    <div class="page-card max-w-6xl">
+      <div class="text-center space-y-2">
+        <h1 class="page-title">CNN Builder</h1>
+        <p class="text-gray-600 max-w-3xl mx-auto">A <strong>convolutional neural network (CNN)</strong> is a program that learns to recognise pictures. Build one from its parts, look inside every layer, and train it here in your browser.</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <form id="cnnForm" class="lab-panel space-y-5 lg:col-span-1 lg:self-start">
+          <div class="space-y-2" role="group" aria-label="Ready-made designs">
+            <p class="lab-legend">Start from a design</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="lab-chip" aria-pressed="false" data-preset="plain">No convolution</button>
+              <button type="button" class="lab-chip" aria-pressed="false" data-preset="small">Small CNN</button>
+              <button type="button" class="lab-chip" aria-pressed="false" data-preset="lenet">LeNet style</button>
+              <button type="button" class="lab-chip" aria-pressed="false" data-preset="vgg">VGG style</button>
+              <button type="button" class="lab-chip" aria-pressed="false" data-preset="resnet">Residual (ResNet) style</button>
+              <button type="button" class="lab-chip" aria-pressed="false" data-preset="allconv">All-convolutional</button>
+            </div>
+          </div>
+          <fieldset class="space-y-3 min-w-0">
+            <legend class="lab-legend">1. Find patterns</legend>
+            <div class="lab-control">
+              <label for="in-blocks">Blocks</label>
+              <select id="in-blocks" class="lab-select"><option value="0">0 (no convolution)</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select>
+              <p class="lab-hint">Each block finds patterns, then makes the picture smaller.</p>
+            </div>
+            <div class="lab-control">
+              <label for="in-convs">Convolutions in each block</label>
+              <select id="in-convs" class="lab-select"><option value="1" selected>1</option><option value="2">2</option></select>
+            </div>
+            <div class="lab-control">
+              <label for="in-filters">Filters in the first block</label>
+              <select id="in-filters" class="lab-select"><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8" selected>8</option><option value="16">16</option></select>
+              <p class="lab-hint">The number doubles in each new block.</p>
+            </div>
+            <div class="lab-control">
+              <label for="in-kernel">Filter size</label>
+              <select id="in-kernel" class="lab-select"><option value="1">1 × 1</option><option value="3" selected>3 × 3</option><option value="5">5 × 5</option><option value="7">7 × 7</option></select>
+            </div>
+            <div class="lab-control">
+              <label for="in-pad">Edges of the picture</label>
+              <select id="in-pad" class="lab-select"><option value="same" selected>Keep the size</option><option value="valid">Cut the edges</option></select>
+            </div>
+            <div class="lab-control">
+              <label for="in-act">Activation</label>
+              <select id="in-act" class="lab-select"><option value="relu" selected>ReLU</option><option value="leaky">Leaky ReLU</option><option value="tanh">Tanh</option><option value="sigmoid">Sigmoid</option></select>
+            </div>
+            <div class="lab-control">
+              <label for="in-skip">Skip connection</label>
+              <select id="in-skip" class="lab-select"><option value="0" selected>Off</option><option value="1">On</option></select>
+              <p class="lab-hint">Needs two convolutions in each block and edges kept.</p>
+            </div>
+          </fieldset>
+          <fieldset class="space-y-3 min-w-0">
+            <legend class="lab-legend">2. Make it smaller</legend>
+            <div class="lab-control">
+              <label for="in-down">After each block</label>
+              <select id="in-down" class="lab-select"><option value="max" selected>Max pooling</option><option value="avg">Average pooling</option><option value="stride">Strided convolution</option><option value="none">Do not shrink</option></select>
+            </div>
+          </fieldset>
+          <fieldset class="space-y-3 min-w-0">
+            <legend class="lab-legend">3. Decide</legend>
+            <div class="lab-control">
+              <label for="in-head">From maps to a list</label>
+              <select id="in-head" class="lab-select"><option value="flatten" selected>Flatten</option><option value="gap">Global average</option></select>
+            </div>
+            <div class="lab-control">
+              <label for="in-dense">Dense layer</label>
+              <select id="in-dense" class="lab-select"><option value="0">None</option><option value="16">16 values</option><option value="32" selected>32 values</option><option value="64">64 values</option><option value="84">84 values</option></select>
+            </div>
+            <div class="lab-control">
+              <label for="in-drop">Dropout</label>
+              <select id="in-drop" class="lab-select"><option value="0" selected>None</option><option value="0.2">20%</option><option value="0.3">30%</option><option value="0.5">50%</option></select>
+            </div>
+          </fieldset>
+          <fieldset class="space-y-3 min-w-0">
+            <legend class="lab-legend">4. Train</legend>
+            <div class="lab-control">
+              <label for="in-epochs">Training rounds</label>
+              <output id="out-epochs" for="in-epochs">10</output>
+              <input id="in-epochs" type="range" min="2" max="20" step="1" value="10">
+              <p class="lab-hint">In each round the network sees all 600 training maps once.</p>
+            </div>
+            <div class="lab-control">
+              <label for="in-rate">Learning rate</label>
+              <select id="in-rate" class="lab-select"><option value="0.0003">0.0003 (very slow)</option><option value="0.001">0.001 (slow)</option><option value="0.003" selected>0.003 (normal)</option><option value="0.01">0.01 (fast)</option><option value="0.03">0.03 (very fast)</option></select>
+              <p class="lab-hint">How big each learning step is.</p>
+            </div>
+          </fieldset>
+        </form>
+
+        <div class="lg:col-span-2 space-y-5 min-w-0">
+          <div class="lab-plot">
+            <h2 class="lab-plot-title">The task <span>(tell these four kinds of sunspot map apart)</span></h2>
+            <div class="grid grid-cols-4 gap-3"><figure><canvas id="task-0" class="w-full aspect-square" role="img" aria-label="Example: One spot"></canvas><figcaption class="text-xs text-gray-700 mt-1 text-center">One spot</figcaption></figure><figure><canvas id="task-1" class="w-full aspect-square" role="img" aria-label="Example: Pair, white on the right"></canvas><figcaption class="text-xs text-gray-700 mt-1 text-center">Pair, white on the right</figcaption></figure><figure><canvas id="task-2" class="w-full aspect-square" role="img" aria-label="Example: Pair, black on the right"></canvas><figcaption class="text-xs text-gray-700 mt-1 text-center">Pair, black on the right</figcaption></figure><figure><canvas id="task-3" class="w-full aspect-square" role="img" aria-label="Example: Complex group"></canvas><figcaption class="text-xs text-gray-700 mt-1 text-center">Complex group</figcaption></figure></div>
+          </div>
+          <div class="lab-plot space-y-3">
+            <div class="cnn-run flex flex-wrap items-center gap-3">
+              <button id="cnnTrain" type="button" class="inline-flex items-center gap-2 bg-indigo-700 text-white font-semibold px-5 py-2.5 rounded-xl shadow hover:bg-indigo-800 transition disabled:opacity-60"><i class="fas fa-play" aria-hidden="true"></i> Train the network</button>
+              <button id="cnnStop" type="button" class="inline-flex items-center gap-2 bg-indigo-700 text-white font-semibold px-5 py-2.5 rounded-xl shadow hover:bg-indigo-800 transition disabled:opacity-60" hidden><i class="fas fa-stop" aria-hidden="true"></i> Stop</button>
+              <progress id="cnnProgress" class="flex-1 min-w-32" max="1" value="0" aria-label="Training progress" hidden></progress>
+            </div>
+            <p id="cnnStatus" class="text-sm font-semibold text-gray-800" role="status"></p>
+            <p id="cnnFacts" class="text-sm text-gray-700"></p>
+          </div>
+          <div id="cnnView" class="space-y-5">
+            <div class="lab-plot space-y-3">
+              <h2 class="lab-plot-title">Your network <span>(press a layer to look inside)</span></h2>
+              <canvas id="cvNet" class="w-full h-36 cursor-pointer" role="img" aria-label="The network"></canvas>
+              <div id="layerList" class="flex flex-wrap gap-2" role="group" aria-label="Layers"></div>
+            </div>
+            <div class="lab-plot space-y-3">
+              <h2 id="layerTitle" class="lab-plot-title"></h2>
+              <div id="layerText" class="text-sm text-gray-700 space-y-1"></div>
+              <canvas id="cvMaps" class="w-full h-56" role="img" aria-label="The input map and what this layer makes of it"></canvas>
+              <p class="lab-hint">Bright means a high value and dark means a low value.</p>
+            </div>
+            <div class="grid gap-5 md:grid-cols-2">
+              <div class="lab-plot space-y-3">
+                <h2 class="lab-plot-title">Its answer <span>(for the input map above)</span></h2>
+                <div id="answer" class="space-y-2"></div>
+                <button id="cnnNext" type="button" class="lab-chip"><i class="fas fa-shuffle" aria-hidden="true"></i> Try another map</button>
+              </div>
+              <div class="lab-plot">
+                <h2 class="lab-plot-title">Correct answers <span>(solid: new maps; dashed: training maps)</span></h2>
+                <canvas id="cvCurve" class="w-full h-56" role="img" aria-label="Share of correct answers after each training round. The final numbers are given in the text above."></canvas>
+              </div>
+            </div>
+          </div>
+          <div id="runsBox" class="lab-plot" hidden>
+            <h2 class="lab-plot-title">Compare your designs</h2>
+            <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Table of your designs"><table class="w-full text-sm text-gray-700"><thead><tr class="text-left text-gray-900"><th scope="col" class="py-2 pr-3">Design</th><th scope="col" class="py-2 px-3 text-right">Numbers to learn</th><th scope="col" class="py-2 px-3 text-right">Rounds</th><th scope="col" class="py-2 px-3 text-right">Training maps</th><th scope="col" class="py-2 pl-3 text-right">New maps</th></tr></thead><tbody id="runs"></tbody></table></div>
+          </div>
+          <div id="labShare" class="lab-share"></div>
+        </div>
+      </div>
+
+      <section class="lab-extra grid gap-6 md:grid-cols-2" aria-label="More about this lab">
+        <div class="item space-y-3">
+          <h2 class="section-title text-xl"><i class="fas fa-lightbulb text-indigo-500" aria-hidden="true"></i> Things to try</h2>
+          <ol class="list-decimal pl-5 space-y-2 text-gray-700 text-sm leading-relaxed">
+            <li><strong>Train “No convolution”, then “Small CNN”.</strong> Both learn the training maps almost perfectly. But on new maps, the first scored about 64% in my tests and the CNN about 84%. Learning by heart is not the same as understanding.</li>
+            <li><strong>Train “Residual (ResNet) style”.</strong> It has about four times fewer numbers to learn than the small CNN, yet it scored 90–96% on new maps.</li>
+            <li><strong>Set the filter size to 1 × 1.</strong> Each filter now sees only one pixel, so it cannot see shapes. The score on new maps drops by about 10 points.</li>
+            <li><strong>Change ReLU to Sigmoid.</strong> The network learns much more slowly.</li>
+            <li><strong>Look inside.</strong> Press “Convolution 1” before and after training, and see how the filters change.</li>
+          </ol>
+          <p class="text-xs text-gray-600">Your scores will differ a little, because every network starts from new random numbers.</p>
+        </div>
+        <div class="item space-y-3">
+          <h2 class="section-title text-xl"><i class="fas fa-layer-group text-indigo-500" aria-hidden="true"></i> How a CNN is built</h2>
+          <ol class="list-decimal pl-5 space-y-2 text-gray-700 text-sm leading-relaxed">
+            <li><strong>Convolution</strong> finds small patterns. The same small filter is used everywhere, so a pattern is found wherever it is.</li>
+            <li><strong>Activation</strong> bends the values. Without it, many layers would be no better than one.</li>
+            <li><strong>Pooling</strong> makes the picture smaller. The next filters then see a larger part of the map.</li>
+            <li><strong>Repeat.</strong> Early layers find edges and dots. Later layers combine them into larger shapes.</li>
+            <li><strong>Dense layers</strong> use the patterns to choose an answer.</li>
+          </ol>
+        </div>
+        <div class="item space-y-3">
+          <h2 class="section-title text-xl"><i class="fas fa-sitemap text-indigo-500" aria-hidden="true"></i> The ready-made designs</h2>
+          <ul class="list-disc pl-5 space-y-2 text-gray-700 text-sm leading-relaxed">
+            <li><strong>LeNet style (1998):</strong> 5 × 5 filters, tanh and average pooling. An early success, used to read handwritten numbers.</li>
+            <li><strong>VGG style (2014):</strong> pairs of small 3 × 3 filters, one after another. Two of them see as far as one 5 × 5 filter, with fewer numbers to learn.</li>
+            <li><strong>ResNet style (2015):</strong> skip connections let the signal jump over layers. This made very deep networks possible.</li>
+            <li><strong>All-convolutional (2014):</strong> no pooling. The network learns how to shrink the picture by itself.</li>
+          </ul>
+          <p class="text-xs text-gray-600">These are very small versions. The originals are far larger.</p>
+        </div>
+        <div class="item space-y-3">
+          <h2 class="section-title text-xl"><i class="fas fa-gears text-indigo-500" aria-hidden="true"></i> How this lab works</h2>
+          <p class="text-sm text-gray-700 leading-relaxed">This is a real network, not an animation. It learns from 600 maps and is tested on 300 maps it has never seen. After every 16 maps, it changes its numbers a little to make its mistakes smaller (the Adam method). Everything runs on your own device.</p>
+          <p class="text-sm text-gray-700 leading-relaxed">The maps are <strong>made up</strong> by a simple recipe with added noise. They look like magnetic maps of sunspots, but they are not observations. In real sunspot pairs, the order of the two magnetic directions is usually the same in one half of the Sun and opposite in the other half. That is why telling the two kinds of pair apart is useful.</p>
+          <p class="text-sm text-gray-700 leading-relaxed">You can see a real magnetic map in the <a class="text-indigo-700 underline hover:no-underline" href="Disc.html?a=mag&amp;b=hmi">Solar Disc Viewer</a>.</p>
+        </div>
+      </section>
+      <noscript><p class="text-gray-700">This lab needs JavaScript to run.</p></noscript>
+    </div>
+  </main>
+
+  <!-- layout:footer -->
+  <footer class="border-t border-gray-200 bg-white/90">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-600">
+      <p class="text-center md:text-start">&copy; 2026 Mohammed H. Talafha ·
+        <a href="files/Mohammed_Talafha_CV.pdf" download="Mohammed_Talafha_CV.pdf" class="font-semibold text-indigo-700 hover:underline"><i class="fas fa-file-arrow-down" aria-hidden="true"></i> Download CV (PDF)</a>
+      </p>
+      <nav aria-label="Profiles elsewhere">
+        <ul class="flex flex-wrap justify-center gap-1">
+          <li><a href="https://scholar.google.com/citations?user=68b4W24AAAAJ" target="_blank" rel="noopener" class="icon-btn" aria-label="Google Scholar" title="Google Scholar"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i></a></li>
+          <li><a href="https://orcid.org/0000-0003-4671-1759" target="_blank" rel="noopener" class="icon-btn" aria-label="ORCID" title="ORCID"><i class="fa-brands fa-orcid" aria-hidden="true"></i></a></li>
+          <li><a href="https://github.com/mtalafha90" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.linkedin.com/in/mohammed-talafha-356ba5104/" target="_blank" rel="noopener" class="icon-btn" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.youtube.com/@mohammedtalafha7495" target="_blank" rel="noopener" class="icon-btn" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.twitter.com/MohammedTalafh1" target="_blank" rel="noopener" class="icon-btn" aria-label="X (Twitter)" title="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.facebook.com/MTALAFHA90" target="_blank" rel="noopener" class="icon-btn" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <!-- /layout:footer -->
+</body>
+</html>
