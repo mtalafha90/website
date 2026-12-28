@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PINN Lab | Dr. Mohammed H. Talafha</title>
+  <meta name="description" content="Train a physics-informed neural network in your browser. See how a law of physics helps it learn from only a few measurements." />
+  <!-- layout:head -->
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="theme-color" content="#4338ca">
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed')</script>
+  <script src="js/site.js" defer></script>
+  <link rel="canonical" href="https://mtalafha90.github.io/website/Pinn.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Dr Mohammed H. Talafha">
+  <meta property="og:title" content="PINN Lab | Dr. Mohammed H. Talafha">
+  <meta property="og:description" content="Train a physics-informed neural network in your browser. See how a law of physics helps it learn from only a few measurements.">
+  <meta property="og:url" content="https://mtalafha90.github.io/website/Pinn.html">
+  <meta property="og:image" content="https://mtalafha90.github.io/website/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dr Mohammed H. Talafha, computational astrophysicist">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@MohammedTalafh1">
+  <meta name="twitter:title" content="PINN Lab | Dr. Mohammed H. Talafha">
+  <meta name="twitter:description" content="Train a physics-informed neural network in your browser. See how a law of physics helps it learn from only a few measurements.">
+  <meta name="twitter:image" content="https://mtalafha90.github.io/website/images/share.jpg">
+  <!-- /layout:head -->
+  <script src="js/lab-common.js" defer></script>
+  <script src="js/pinn-model.js" defer></script>
+  <script src="js/pinn-lab.js" defer></script>
+</head>
+<body>
+  <!-- layout:header -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-gray-900 hover:text-indigo-700 min-w-0">
+        <span class="w-9 h-9 rounded-lg bg-indigo-700 text-white flex items-center justify-center text-sm tracking-tight flex-shrink-0" aria-hidden="true">MT</span>
+        <span class="truncate lg:hidden xl:inline">Mohammed H. Talafha</span>
+      </a>
+      <nav aria-label="Main menu" class="hidden lg:flex items-center gap-1">
+        <a href="About.html" class="nav-link">About</a>
+        <a href="Research.html" class="nav-link">Research</a>
+        <a href="Labs.html" class="nav-link" aria-current="true">Labs</a>
+        <a href="Publications.html" class="nav-link">Publications</a>
+        <a href="Projects.html" class="nav-link">Projects</a>
+        <a href="Supervision.html" class="nav-link">Teaching</a>
+        <a href="Activities.html" class="nav-link">Activities</a>
+        <a href="Notes.html" class="nav-link">Notes</a>
+        <a href="Grants.html" class="nav-link">Grants</a>
+        <a href="Contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="flex items-center gap-1 flex-shrink-0">
+        <a href="ar/About.html" class="icon-btn text-sm font-semibold" lang="ar" hreflang="ar" aria-label="النسخة العربية" title="العربية">ع</a>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to dark theme" title="Switch colour theme">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </button>
+        <details class="mobile-menu lg:hidden relative">
+          <summary class="icon-btn cursor-pointer"><i class="fas fa-bars" aria-hidden="true"></i><span class="sr-only">Menu</span></summary>
+          <nav aria-label="Main menu (mobile)" class="absolute end-0 mt-2 w-56 bg-white border border-gray-200 rounded-xl shadow-xl p-2 flex flex-col">
+            <a href="About.html" class="nav-link block">About</a>
+            <a href="Research.html" class="nav-link block">Research</a>
+            <a href="Labs.html" class="nav-link block" aria-current="true">Labs</a>
+            <a href="Publications.html" class="nav-link block">Publications</a>
+            <a href="Projects.html" class="nav-link block">Projects</a>
+            <a href="Supervision.html" class="nav-link block">Teaching</a>
+            <a href="Activities.html" class="nav-link block">Activities</a>
+            <a href="Notes.html" class="nav-link block">Notes</a>
+            <a href="Grants.html" class="nav-link block">Grants</a>
+            <a href="Contact.html" class="nav-link block">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <!-- /layout:header -->
+
+  <main id="main" class="page-main">
+    <div class="page-card max-w-6xl">
+      <div class="text-center space-y-2">
+        <h1 class="page-title">Physics-Informed Neural Network Lab</h1>
+        <p class="text-gray-600 max-w-3xl mx-auto">A normal neural network learns only from measurements. A <strong>physics-informed neural network (PINN)</strong> must also obey a law of physics. Train both here, and see what a difference the law makes.</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <form id="pinnForm" class="lab-panel space-y-5 lg:col-span-1 lg:self-start">
+          <div class="space-y-2" role="group" aria-label="Swinging spring">
+            <p class="lab-legend">Swinging spring</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="lab-chip" aria-pressed="false" data-preset="spring-plain">Measurements only</button>
+              <button type="button" class="lab-chip" aria-pressed="false" data-preset="spring-pinn">With physics</button>
+              <button type="button" class="lab-chip" aria-pressed="false" data-preset="spring-find">Find the damping</button>
+            </div>
+          </div>
+          <div class="space-y-2" role="group" aria-label="The Sun’s magnetic field">
+            <p class="lab-legend">The Sun’s magnetic field</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="lab-chip" aria-pressed="false" data-preset="sun-plain">Measurements only</button>
+              <button type="button" class="lab-chip" aria-pressed="false" data-preset="sun-pinn">With physics</button>
+              <button type="button" class="lab-chip" aria-pressed="false" data-preset="sun-find">Find the flow speed</button>
+            </div>
+          </div>
+          <fieldset class="space-y-3 min-w-0">
+            <legend class="lab-legend">1. Measurements</legend>
+            <div class="lab-control">
+              <label for="in-problem">Problem</label>
+              <select id="in-problem" class="lab-select"><option value="spring" selected>Swinging spring</option><option value="sun">The Sun’s magnetic field</option></select>
+            </div>
+            <div class="lab-control">
+              <label for="in-data">How many</label>
+              <select id="in-data" class="lab-select"><option value="5">5</option><option value="12" selected>12</option><option value="20">20</option><option value="50">50</option><option value="100">100</option><option value="200">200</option><option value="400">400</option></select>
+            </div>
+            <div class="lab-control">
+              <label for="in-cover">Part of the time that is measured</label>
+              <select id="in-cover" class="lab-select"><option value="0.1">First 10%</option><option value="0.25">First 25%</option><option value="0.4" selected>First 40%</option><option value="0.5">First 50%</option><option value="0.6">First 60%</option><option value="0.8">First 80%</option><option value="1">All of it</option></select>
+            </div>
+            <div class="lab-control">
+              <label for="in-noise">Measurement error</label>
+              <select id="in-noise" class="lab-select"><option value="0">None</option><option value="0.03" selected>Small</option><option value="0.15">Large</option></select>
+            </div>
+          </fieldset>
+          <fieldset class="space-y-3 min-w-0">
+            <legend class="lab-legend">2. Physics</legend>
+            <div class="lab-control">
+              <label for="in-physics">Strength of the physics rule</label>
+              <select id="in-physics" class="lab-select"><option value="0">0 (off: a normal network)</option><option value="0.01">0.01</option><option value="0.1">0.1</option><option value="1" selected>1</option><option value="3">3</option><option value="10">10</option><option value="100">100</option></select>
+              <p class="lab-hint">Compared with the measurements.</p>
+            </div>
+            <div class="lab-control">
+              <label for="in-points">Points where the rule is checked</label>
+              <select id="in-points" class="lab-select"><option value="20">20</option><option value="60" selected>60</option><option value="150">150</option><option value="300">300</option></select>
+              <p class="lab-hint">New random points in every step. No measurements are needed there.</p>
+            </div>
+            <div class="lab-control">
+              <label for="in-find">One number in the rule is</label>
+              <select id="in-find" class="lab-select"><option value="0" selected>Known</option><option value="1">Unknown: the network must find it</option></select>
+            </div>
+          </fieldset>
+          <fieldset class="space-y-3 min-w-0">
+            <legend class="lab-legend">3. Network</legend>
+            <div class="lab-control">
+              <label for="in-layers">Layers</label>
+              <select id="in-layers" class="lab-select"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select>
+            </div>
+            <div class="lab-control">
+              <label for="in-width">Units in each layer</label>
+              <select id="in-width" class="lab-select"><option value="8">8</option><option value="20" selected>20</option><option value="32">32</option></select>
+            </div>
+            <div class="lab-control">
+              <label for="in-act">Activation</label>
+              <select id="in-act" class="lab-select"><option value="sine" selected>Sine</option><option value="tanh">Tanh</option><option value="sigmoid">Sigmoid</option></select>
+              <p class="lab-hint">ReLU is not offered: it is made of straight lines, and these rules need smooth curves.</p>
+            </div>
+          </fieldset>
+          <fieldset class="space-y-3 min-w-0">
+            <legend class="lab-legend">4. Training</legend>
+            <div class="lab-control">
+              <label for="in-steps">Steps</label>
+              <select id="in-steps" class="lab-select"><option value="1000">1,000</option><option value="2000">2,000</option><option value="4000" selected>4,000</option><option value="6000">6,000</option><option value="10000">10,000</option></select>
+            </div>
+            <div class="lab-control">
+              <label for="in-rate">Learning rate</label>
+              <select id="in-rate" class="lab-select"><option value="0.001">0.001 (slow)</option><option value="0.005" selected>0.005 (normal)</option><option value="0.015">0.015 (fast)</option><option value="0.05">0.05 (very fast)</option></select>
+            </div>
+          </fieldset>
+        </form>
+
+        <div class="lg:col-span-2 space-y-5 min-w-0">
+          <div class="lab-plot space-y-3">
+            <div class="cnn-run flex flex-wrap items-center gap-3">
+              <button id="pinnTrain" type="button" class="inline-flex items-center gap-2 bg-indigo-700 text-white font-semibold px-5 py-2.5 rounded-xl shadow hover:bg-indigo-800 transition disabled:opacity-60"><i class="fas fa-play" aria-hidden="true"></i> Train the network</button>
+              <button id="pinnStop" type="button" class="inline-flex items-center gap-2 bg-indigo-700 text-white font-semibold px-5 py-2.5 rounded-xl shadow hover:bg-indigo-800 transition disabled:opacity-60" hidden><i class="fas fa-stop" aria-hidden="true"></i> Stop</button>
+              <progress id="pinnProgress" class="flex-1 min-w-32" max="1" value="0" aria-label="Training progress" hidden></progress>
+            </div>
+            <p id="pinnStatus" class="text-sm font-semibold text-gray-800" role="status"></p>
+            <p id="pinnFacts" class="text-sm text-gray-700"></p>
+          </div>
+          <div class="lab-plot">
+            <h2 id="answerTitle" class="lab-plot-title"></h2>
+            <canvas id="cvAnswer" class="w-full h-72" role="img" aria-label="The network’s answer"></canvas>
+          </div>
+          <div class="lab-plot space-y-3">
+            <h2 class="lab-plot-title">Two checks in every step</h2>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div class="pinn-check" style="border-color:#ea580c"><p class="font-semibold text-gray-900">1. Does it match the measurements?</p><p>Miss: <strong id="missData" class="tabular-nums">–</strong></p></div>
+              <div class="pinn-check border-indigo-600"><p class="font-semibold text-gray-900">2. Does it obey the physics?</p><p>Miss: <strong id="missPhysics" class="tabular-nums">–</strong></p><p id="missNote"></p></div>
+            </div>
+            <p class="text-sm text-gray-700">The network then changes its numbers a little to make both misses smaller. A normal network uses only the first check.</p>
+          </div>
+          <div class="grid gap-5 md:grid-cols-2">
+            <div class="lab-plot">
+              <h2 class="lab-plot-title">How far off it is <span>(lower is better)</span></h2>
+              <canvas id="cvLoss" class="w-full h-56" role="img" aria-label="Graph of both misses during training. The latest values are given in the text above."></canvas>
+            </div>
+            <div class="lab-plot">
+              <h2 class="lab-plot-title">The problem</h2>
+              <div id="about" class="text-sm text-gray-700 space-y-2 leading-relaxed"></div>
+            </div>
+            <div id="findBox" class="lab-plot md:col-span-2" hidden>
+              <h2 id="findTitle" class="lab-plot-title"></h2>
+              <canvas id="cvFind" class="w-full h-48" role="img" aria-label="Graph of the network’s value for the unknown number during training. The final value is given in the text above."></canvas>
+            </div>
+          </div>
+          <div id="runsBox" class="lab-plot" hidden>
+            <h2 class="lab-plot-title">Compare your runs</h2>
+            <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Table of your runs"><table class="w-full text-sm text-gray-700"><thead><tr class="text-left text-gray-900"><th scope="col" class="py-2 pr-3">Settings</th><th scope="col" class="py-2 px-3 text-right">Steps</th><th scope="col" class="py-2 px-3 text-right">Number found</th><th scope="col" class="py-2 pl-3 text-right">Error</th></tr></thead><tbody id="runs"></tbody></table></div>
+            <p class="lab-hint">The error compares the network with the true answer at all times, also where nothing was measured. Predicting zero everywhere would give 100%.</p>
+          </div>
+          <div id="labShare" class="lab-share"></div>
+        </div>
+      </div>
+
+      <section class="lab-extra grid gap-6 md:grid-cols-2" aria-label="More about this lab">
+        <div class="item space-y-3">
+          <h2 class="section-title text-xl"><i class="fas fa-lightbulb text-indigo-500" aria-hidden="true"></i> Things to try</h2>
+          <ol class="list-decimal pl-5 space-y-2 text-gray-700 text-sm leading-relaxed">
+            <li><strong>Train the spring with “Measurements only”, then “With physics”.</strong> Both match the measurements. Only the second one knows what happens later. In my tests its error was about 4%. Without physics it was over 100%.</li>
+            <li><strong>Do the same for the Sun.</strong> With physics, the network predicts how the magnetic poles grow after the measurements end.</li>
+            <li><strong>Find a hidden number.</strong> Press “Find the flow speed”. The network starts from 4 m/s and moves close to the true 10 m/s.</li>
+            <li><strong>Set the physics strength to 100.</strong> Now the network mostly ignores the measurements. “Nothing moves” also obeys the spring’s rule, so the line can become almost flat. The two checks need a good balance.</li>
+            <li><strong>Change sine to tanh or sigmoid.</strong> For these wave-like problems, they learn more slowly.</li>
+          </ol>
+          <p class="text-xs text-gray-600">Your results will differ a little, because every network starts from new random numbers.</p>
+        </div>
+        <div class="item space-y-3">
+          <h2 class="section-title text-xl"><i class="fas fa-scale-balanced text-indigo-500" aria-hidden="true"></i> When is a PINN useful?</h2>
+          <ul class="list-disc pl-5 space-y-2 text-gray-700 text-sm leading-relaxed">
+            <li><strong>Few or noisy measurements.</strong> The law of physics fills the gaps.</li>
+            <li><strong>A hidden number.</strong> The network can find a value that is hard to measure directly.</li>
+            <li><strong>Data and theory together.</strong> Both are used at the same time.</li>
+          </ul>
+          <p class="text-sm text-gray-700 leading-relaxed"><strong>But it has limits.</strong> If you know the equation and the starting point exactly, a normal computer solution is usually faster and more accurate. A PINN can also fail to learn, and a wrong rule gives a wrong answer.</p>
+        </div>
+        <div class="item space-y-3">
+          <h2 class="section-title text-xl"><i class="fas fa-gears text-indigo-500" aria-hidden="true"></i> How this lab works</h2>
+          <p class="text-sm text-gray-700 leading-relaxed">This is a real network that learns on your own device. It gives a value for any place and time, and also the exact slopes of that value. The slopes are put into the equation, and the result should be zero. Anything else is a miss.</p>
+          <p class="text-sm text-gray-700 leading-relaxed">The measurements are <strong>made up</strong>: they are taken from the true answer, with a small random error added. The true answer comes from a formula for the spring, and from a separate computer solution for the Sun. The network never sees it.</p>
+        </div>
+        <div class="item space-y-3">
+          <h2 class="section-title text-xl"><i class="fas fa-sun text-indigo-500" aria-hidden="true"></i> PINNs in my research</h2>
+          <p class="text-sm text-gray-700 leading-relaxed">I use PINNs with real magnetic maps of the Sun to study how its polar field builds up. The polar field helps to predict the next solar cycle. The Sun problem here is a small, simple version: it has no new sunspots and only four years of time.</p>
+          <p class="text-sm text-gray-700 leading-relaxed">Paper: Athalathil, Talafha &amp; Vaidya (2026), <em>The Astrophysical Journal</em>, 1000(1), 79. <a class="text-indigo-700 underline hover:no-underline" href="https://doi.org/10.3847/1538-4357/ae469c" target="_blank" rel="noopener">doi:10.3847/1538-4357/ae469c</a></p>
+          <p class="text-sm"><a href="Research.html#machine-learning" class="font-semibold text-indigo-700 hover:underline">Read about this research <span aria-hidden="true">→</span></a></p>
+          <p class="text-sm"><a href="Cnn.html" class="font-semibold text-indigo-700 hover:underline">New to neural networks? Try the CNN Builder <span aria-hidden="true">→</span></a></p>
+        </div>
+      </section>
+      <noscript><p class="text-gray-700">This lab needs JavaScript to run.</p></noscript>
+    </div>
+  </main>
+
+  <!-- layout:footer -->
+  <footer class="border-t border-gray-200 bg-white/90">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-600">
+      <p class="text-center md:text-start">&copy; 2026 Mohammed H. Talafha ·
+        <a href="files/Mohammed_Talafha_CV.pdf" download="Mohammed_Talafha_CV.pdf" class="font-semibold text-indigo-700 hover:underline"><i class="fas fa-file-arrow-down" aria-hidden="true"></i> Download CV (PDF)</a>
+      </p>
+      <nav aria-label="Profiles elsewhere">
+        <ul class="flex flex-wrap justify-center gap-1">
+          <li><a href="https://scholar.google.com/citations?user=68b4W24AAAAJ" target="_blank" rel="noopener" class="icon-btn" aria-label="Google Scholar" title="Google Scholar"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i></a></li>
+          <li><a href="https://orcid.org/0000-0003-4671-1759" target="_blank" rel="noopener" class="icon-btn" aria-label="ORCID" title="ORCID"><i class="fa-brands fa-orcid" aria-hidden="true"></i></a></li>
+          <li><a href="https://github.com/mtalafha90" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.linkedin.com/in/mohammed-talafha-356ba5104/" target="_blank" rel="noopener" class="icon-btn" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.youtube.com/@mohammedtalafha7495" target="_blank" rel="noopener" class="icon-btn" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.twitter.com/MohammedTalafh1" target="_blank" rel="noopener" class="icon-btn" aria-label="X (Twitter)" title="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.facebook.com/MTALAFHA90" target="_blank" rel="noopener" class="icon-btn" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <!-- /layout:footer -->
+</body>
+</html>
