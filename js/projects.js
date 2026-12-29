@@ -1,17 +1,24 @@
 // Projects page.
 //
 // CURATED holds the repositories with hand-written descriptions, in the
-// order they appear. Entries marked `private: true` are private on GitHub and
+// order they appear. `links` adds extra links to a card. Entries marked `private: true` are private on GitHub and
 // are not shown; delete that flag once a repository is made public.
 // Any other public repository on GitHub is added after them automatically
 // (newest first), using its GitHub description, unless it is listed in HIDDEN. If GitHub cannot be reached, only CURATED is shown.
 (function () {
   var USER = 'mtalafha90';
-  var HIDDEN = ['website', 'rv_code', 'OS', 'rvorbitwebpage', 'Input_tutorials_RV_Orbits', 'CV'];
+  var HIDDEN = ['website', 'rv_code', 'OS', 'rvorbitwebpage', 'Input_tutorials_RV_Orbits', 'CV',
+    'CoAtNet-Weights']; // downloads for CoAtNet_Mathematica, linked from its card
 
   var CURATED = [
     { name: 'NucNetPy', tag: 'Nuclear Astrophysics',
       description: 'A pure-Python nuclear reaction-network package that reproduces the main scientific workflows of the original C/C++ NucNet Tools ecosystem using a Python-native interface and JINA XML data.' },
+    { name: 'CoAtNet_Mathematica', tag: 'Deep Learning / Wolfram',
+      description: 'A Wolfram Language package that builds, trains and uses CoAtNet networks for images. Convolution finds local detail, and attention links distant parts of the image. It offers six pretrained networks, four of them converted from the PyTorch library timm.',
+      links: [
+        { text: 'Install from the Wolfram Paclet Repository', url: 'https://resources.wolframcloud.com/PacletRepository/resources/MohammedTalafha/CoAtNet/' },
+        { text: 'Pretrained weights', url: 'https://github.com/mtalafha90/CoAtNet-Weights' }
+      ] },
     { name: 'PINNS_WSO_SFT', private: true, tag: 'PINNs / Solar Physics',
       description: 'Physics-informed neural-network and source-informed surface flux transport framework for reconstructing, validating, and forecasting large-scale solar surface magnetic-field evolution across Solar Cycles 21–25.' },
     { name: 'PINNs_WSO', tag: 'PINNs / Solar Physics',
@@ -50,15 +57,18 @@
 
   function card(p) {
     var url = 'https://github.com/' + USER + '/' + encodeURIComponent(p.name);
-    return '<li class="bg-gray-50 rounded-2xl shadow-sm p-6 border border-gray-200 hover:shadow-lg transition flex flex-col">' +
+    return '<li class="min-w-0 bg-gray-50 rounded-2xl shadow-sm p-6 border border-gray-200 hover:shadow-lg transition flex flex-col">' +
       '<div class="flex items-start justify-between gap-3 mb-4">' +
         '<div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl" aria-hidden="true"><i class="fa-brands fa-github"></i></div>' +
         '<span class="text-xs font-semibold bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full">' + esc(p.tag || 'GitHub') + '</span>' +
       '</div>' +
       '<h3 class="text-xl font-bold text-gray-900 mb-2 break-words">' + esc(p.name) + '</h3>' +
       '<p class="text-gray-600 mb-5 flex-grow">' + esc(p.description || 'No description yet.') + '</p>' +
+      (p.links ? '<ul class="mb-5 space-y-1 text-sm">' + p.links.map(function (l) {
+        return '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener" class="font-semibold text-indigo-700 hover:underline">' + esc(l.text) + '</a></li>';
+      }).join('') + '</ul>' : '') +
       '<a href="' + esc(url) + '" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-gray-900 text-white font-semibold px-4 py-3 rounded-xl hover:bg-black transition">' +
-        'Open ' + esc(p.name) + ' on GitHub <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>' +
+        '<span class="min-w-0 break-words">Open ' + esc(p.name) + ' on GitHub</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>' +
     '</li>';
   }
 
